@@ -126,6 +126,9 @@ services:
         reservations:
           cpus: '0.1'
           memory: 64M
+    # 브라우저가 JS/CSS와 /_next/image 를 직접 받으므로 포트 노출 (NEXT_PUBLIC_STATIC_URL=http://localhost:3000)
+    ports:
+      - "3000:3000"
     environment:
       - NODE_ENV=production
       - NODE_OPTIONS=--max-old-space-size=100

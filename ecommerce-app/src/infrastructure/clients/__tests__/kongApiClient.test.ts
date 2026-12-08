@@ -78,6 +78,20 @@ describe('KongApiClient', () => {
       });
     });
 
+    it('should use same-origin relative URL when NEXT_PUBLIC_PROXY_API_URL is empty', () => {
+      (global as any).window = {};
+      process.env.NEXT_PUBLIC_PROXY_API_URL = '';
+
+      new KongApiClient();
+
+      expect(HttpClient).toHaveBeenCalledWith('', {
+        timeout: 5000,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+    });
+
     it('should use default URLs when environment variables are not set', () => {
       delete process.env.KONG_GATEWAY_URL;
       delete process.env.NEXT_PUBLIC_PROXY_API_URL;
