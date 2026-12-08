@@ -75,7 +75,7 @@ export class AppModule implements NestModule {
     // NestJS 메트릭 미들웨어 활성화
     consumer
       .apply(MetricsMiddleware)
-      .forRoutes('*'); // 모든 라우트에 적용
+      .forRoutes('{*splat}'); // 모든 라우트에 적용 (Nest 11 / Express 5 와일드카드 문법)
     
     console.log('✅ Product Domain Server: NestJS 메트릭 시스템 활성화');
     

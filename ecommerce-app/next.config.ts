@@ -167,6 +167,11 @@ const nextConfig: NextConfig = {
   },
 
   // 실험적 기능
+  // 빌드 타입 검사에서 테스트 파일 제외 (테스트는 jest가 따로 검사)
+  typescript: {
+    tsconfigPath: './tsconfig.build.json',
+  },
+
   experimental: {
     // 패키지 import 최적화 (Tree shaking)
     optimizePackageImports: [
