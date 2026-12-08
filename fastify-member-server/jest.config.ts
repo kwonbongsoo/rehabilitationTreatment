@@ -1,15 +1,21 @@
-import rootConfig from '../jest.config';
+import type { Config } from 'jest';
 
-export default {
-  ...rootConfig,
+const config: Config = {
+  preset: 'ts-jest',
+  testEnvironment: 'node',
   roots: ['<rootDir>/src'],
-  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-  globals: {
-    'ts-jest': {
-      tsconfig: 'tsconfig.json',
-    },
+  testMatch: ['**/__tests__/**/*.test.ts'],
+  transform: {
+    '^.+\.tsx?$': [
+      'ts-jest',
+      {
+        tsconfig: 'tsconfig.json',
+      },
+    ],
   },
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
 };
+
+export default config;

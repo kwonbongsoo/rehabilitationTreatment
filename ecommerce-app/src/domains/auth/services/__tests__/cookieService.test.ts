@@ -53,7 +53,7 @@ describe('CookieService', () => {
   });
 
   afterEach(() => {
-    process.env.NODE_ENV = originalEnv;
+    (process.env as Record<string, string | undefined>).NODE_ENV = originalEnv;
     global.window = originalWindow;
     global.document = originalDocument;
   });
@@ -84,7 +84,7 @@ describe('CookieService', () => {
     });
 
     it('프로덕션 환경에서 Secure 플래그를 추가한다', () => {
-      process.env.NODE_ENV = 'production';
+      (process.env as Record<string, string | undefined>).NODE_ENV = 'production';
 
       const tokenResult: TokenResult = {
         success: true,
@@ -103,7 +103,7 @@ describe('CookieService', () => {
     });
 
     it('개발 환경에서 Secure 플래그를 추가하지 않는다', () => {
-      process.env.NODE_ENV = 'development';
+      (process.env as Record<string, string | undefined>).NODE_ENV = 'development';
 
       const tokenResult: TokenResult = {
         success: true,
@@ -300,7 +300,6 @@ describe('CookieService', () => {
     it('로그인 응답 데이터로 쿠키를 설정한다', () => {
       const mockRes = createMockNextApiResponse();
       const loginResponse: ProxyLoginResponse = {
-        success: true,
         data: {
           access_token: 'login-token',
           role: 'user' as UserRole,
@@ -386,7 +385,7 @@ describe('CookieService', () => {
     });
 
     it('프로덕션 환경에서 secure 옵션을 설정한다', () => {
-      process.env.NODE_ENV = 'production';
+      (process.env as Record<string, string | undefined>).NODE_ENV = 'production';
 
       const mockResponse = createMockNextResponse();
       const tokenData = {

@@ -248,11 +248,11 @@ describe('TokenService', () => {
     });
 
     afterEach(() => {
-      process.env.NODE_ENV = originalEnv;
+      (process.env as Record<string, string | undefined>).NODE_ENV = originalEnv;
     });
 
     it('프로덕션 환경에서 에러 로그를 출력하지 않는다', async () => {
-      process.env.NODE_ENV = 'production';
+      (process.env as Record<string, string | undefined>).NODE_ENV = 'production';
 
       mockFetch.mockRejectedValue(new Error('Test error'));
 
@@ -264,7 +264,7 @@ describe('TokenService', () => {
     });
 
     it('개발 환경에서 에러 로그를 출력한다', async () => {
-      process.env.NODE_ENV = 'development';
+      (process.env as Record<string, string | undefined>).NODE_ENV = 'development';
 
       mockFetch.mockRejectedValue(new Error('Test error'));
 

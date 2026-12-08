@@ -7,7 +7,9 @@
 
 import { renderHook, waitFor } from '@testing-library/react';
 import { useProductCategories } from '../useProductCategories';
-import type { CategoryOption } from '@/domains/category/services/categoriesService';
+import type { Category } from '@/domains/category/types/categories';
+
+type CategoryOption = Pick<Category, 'id' | 'name' | 'slug' | 'iconCode'>;
 
 // 외부 서비스 모킹
 jest.mock('@/domains/category/services/categoriesService', () => ({
