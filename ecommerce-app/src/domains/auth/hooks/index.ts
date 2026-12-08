@@ -6,9 +6,9 @@ export { useLogoutForm } from './useLogoutForm';
 export { useCurrentUser } from './useCurrentUser';
 
 // 새로운 공통 Auth 폼 훅들
-export { 
-  useAuthForm, 
-  useLoginForm as useCommonLoginForm, 
-  useRegisterForm as useCommonRegisterForm, 
-  useForgotPasswordForm as useCommonForgotPasswordForm 
+export {
+  useAuthForm,
+  useLoginForm as useCommonLoginForm,
+  useRegisterForm as useCommonRegisterForm,
+  useForgotPasswordForm as useCommonForgotPasswordForm,
 } from './useAuthForm';

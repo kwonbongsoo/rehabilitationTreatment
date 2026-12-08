@@ -31,7 +31,10 @@ async function loadMetrics() {
       return null;
     }
   } catch (error) {
-    console.warn('Failed to load metrics in Member Server:', error instanceof Error ? error.message : error);
+    console.warn(
+      'Failed to load metrics in Member Server:',
+      error instanceof Error ? error.message : error,
+    );
     console.log('Member Server continues without metrics');
     return null;
   }

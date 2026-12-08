@@ -6,8 +6,7 @@
 
 import { renderHook, act } from '@testing-library/react';
 import { useForgotPasswordForm } from '../useForgotPasswordForm';
-import { forgotPassword as forgotPasswordAction } from '../../services';
-import { authValidationService } from '../../services';
+import { forgotPassword as forgotPasswordAction, authValidationService } from '../../services';
 import { ErrorHandler } from '@/utils/errorHandling';
 
 // Mock dependencies

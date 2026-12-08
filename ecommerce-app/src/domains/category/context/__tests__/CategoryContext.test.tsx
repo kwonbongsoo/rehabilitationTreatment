@@ -1,6 +1,6 @@
 /**
  * CategoryContext 테스트
- * 
+ *
  * 카테고리 컨텍스트의 상태 관리, URL 파라미터 파싱, 이벤트 핸들러를 테스트합니다.
  */
 
@@ -20,15 +20,15 @@ const mockUseSearchParams = useSearchParams as jest.MockedFunction<typeof useSea
 // Mock search params 헬퍼
 const createMockSearchParams = (params: Record<string, string> = {}) =>
   ({
-  get: (key: string) => params[key] || null,
-  has: (key: string) => key in params,
-  keys: () => Object.keys(params)[Symbol.iterator](),
-  values: () => Object.values(params)[Symbol.iterator](),
-  entries: () => Object.entries(params)[Symbol.iterator](),
-  forEach: (fn: (value: string, key: string) => void) => {
-    Object.entries(params).forEach(([key, value]) => fn(value, key));
-  },
-  toString: () => new URLSearchParams(params).toString(),
+    get: (key: string) => params[key] || null,
+    has: (key: string) => key in params,
+    keys: () => Object.keys(params)[Symbol.iterator](),
+    values: () => Object.values(params)[Symbol.iterator](),
+    entries: () => Object.entries(params)[Symbol.iterator](),
+    forEach: (fn: (value: string, key: string) => void) => {
+      Object.entries(params).forEach(([key, value]) => fn(value, key));
+    },
+    toString: () => new URLSearchParams(params).toString(),
   }) as unknown as ReturnType<typeof useSearchParams>;
 
 describe('CategoryContext', () => {
@@ -54,7 +54,7 @@ describe('CategoryContext', () => {
       render(
         <CategoryProvider>
           <TestComponent />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       expect(screen.getByTestId('categoryId')).toHaveTextContent('0');
@@ -70,7 +70,7 @@ describe('CategoryContext', () => {
           filter: '할인상품',
           sort: 'price-low',
           view: 'list',
-        })
+        }),
       );
 
       const TestComponent = () => {
@@ -88,7 +88,7 @@ describe('CategoryContext', () => {
       render(
         <CategoryProvider>
           <TestComponent />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       expect(screen.getByTestId('categoryId')).toHaveTextContent('5');
@@ -101,7 +101,7 @@ describe('CategoryContext', () => {
       mockUseSearchParams.mockReturnValue(
         createMockSearchParams({
           category: '10',
-        })
+        }),
       );
 
       const TestComponent = () => {
@@ -112,7 +112,7 @@ describe('CategoryContext', () => {
       render(
         <CategoryProvider initialCategoryFilter="7">
           <TestComponent />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       expect(screen.getByTestId('categoryId')).toHaveTextContent('7');
@@ -122,16 +122,13 @@ describe('CategoryContext', () => {
   describe('CategoryProvider 액션 핸들러', () => {
     it('handleCategoryClick이 카테고리 ID를 올바르게 업데이트해야 한다', async () => {
       const user = userEvent.setup();
-      
+
       const TestComponent = () => {
         const context = useCategoryContext();
         return (
           <div>
             <div data-testid="categoryId">{context.selectedCategoryId}</div>
-            <button 
-              onClick={() => context.handleCategoryClick(3)}
-              data-testid="categoryButton"
-            >
+            <button onClick={() => context.handleCategoryClick(3)} data-testid="categoryButton">
               카테고리 3 선택
             </button>
           </div>
@@ -141,7 +138,7 @@ describe('CategoryContext', () => {
       render(
         <CategoryProvider>
           <TestComponent />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       expect(screen.getByTestId('categoryId')).toHaveTextContent('0');
@@ -155,16 +152,13 @@ describe('CategoryContext', () => {
 
     it('handleFilterChange가 필터를 올바르게 업데이트해야 한다', async () => {
       const user = userEvent.setup();
-      
+
       const TestComponent = () => {
         const context = useCategoryContext();
         return (
           <div>
             <div data-testid="filter">{context.currentFilter}</div>
-            <button 
-              onClick={() => context.handleFilterChange('신상품')}
-              data-testid="filterButton"
-            >
+            <button onClick={() => context.handleFilterChange('신상품')} data-testid="filterButton">
               신상품 필터
             </button>
           </div>
@@ -174,7 +168,7 @@ describe('CategoryContext', () => {
       render(
         <CategoryProvider>
           <TestComponent />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       expect(screen.getByTestId('filter')).toHaveTextContent('전체');
@@ -188,16 +182,13 @@ describe('CategoryContext', () => {
 
     it('handleSortChange가 정렬을 올바르게 업데이트해야 한다', async () => {
       const user = userEvent.setup();
-      
+
       const TestComponent = () => {
         const context = useCategoryContext();
         return (
           <div>
             <div data-testid="sort">{context.currentSort}</div>
-            <button 
-              onClick={() => context.handleSortChange('price-high')}
-              data-testid="sortButton"
-            >
+            <button onClick={() => context.handleSortChange('price-high')} data-testid="sortButton">
               높은 가격순
             </button>
           </div>
@@ -207,7 +198,7 @@ describe('CategoryContext', () => {
       render(
         <CategoryProvider>
           <TestComponent />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       expect(screen.getByTestId('sort')).toHaveTextContent('popular');
@@ -221,13 +212,13 @@ describe('CategoryContext', () => {
 
     it('handleViewModeChange가 뷰 모드를 올바르게 업데이트해야 한다', async () => {
       const user = userEvent.setup();
-      
+
       const TestComponent = () => {
         const context = useCategoryContext();
         return (
           <div>
             <div data-testid="viewMode">{context.viewMode}</div>
-            <button 
+            <button
               onClick={() => context.handleViewModeChange('list')}
               data-testid="viewModeButton"
             >
@@ -240,7 +231,7 @@ describe('CategoryContext', () => {
       render(
         <CategoryProvider>
           <TestComponent />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       expect(screen.getByTestId('viewMode')).toHaveTextContent('grid');
@@ -265,7 +256,7 @@ describe('CategoryContext', () => {
 
       expect(result.current).toBeInstanceOf(Error);
       expect((result.current as Error).message).toBe(
-        'useCategoryContext must be used within a CategoryProvider'
+        'useCategoryContext must be used within a CategoryProvider',
       );
     });
 
@@ -296,7 +287,7 @@ describe('CategoryContext', () => {
 
       const TestComponent = ({ trigger }: { trigger: boolean }) => {
         const context = useCategoryContext();
-        
+
         if (!trigger) {
           initialHandlers = {
             handleCategoryClick: context.handleCategoryClick,
@@ -319,13 +310,13 @@ describe('CategoryContext', () => {
       const { rerender } = render(
         <CategoryProvider>
           <TestComponent trigger={false} />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       rerender(
         <CategoryProvider>
           <TestComponent trigger={true} />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       expect(initialHandlers.handleCategoryClick).toBe(rerenderedHandlers.handleCategoryClick);
@@ -341,7 +332,7 @@ describe('CategoryContext', () => {
         createMockSearchParams({
           category: 'invalid-number',
           view: 'invalid-view-mode' as any,
-        })
+        }),
       );
 
       const TestComponent = () => {
@@ -357,7 +348,7 @@ describe('CategoryContext', () => {
       render(
         <CategoryProvider>
           <TestComponent />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       // parseInt('invalid-number')는 NaN을 반환하지만 isNaN 체크로 0으로 fallback
@@ -375,7 +366,7 @@ describe('CategoryContext', () => {
       render(
         <CategoryProvider initialCategoryFilter="">
           <TestComponent />
-        </CategoryProvider>
+        </CategoryProvider>,
       );
 
       expect(screen.getByTestId('categoryId')).toHaveTextContent('0');

@@ -1,6 +1,6 @@
 /**
  * useProductSpecifications 훅 테스트
- * 
+ *
  * 상품 사양 관리 로직을 테스트합니다.
  * 사이드이펙트 방지를 위해 Date.now를 모킹합니다.
  */
@@ -21,7 +21,7 @@ describe('useProductSpecifications', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    
+
     // Date.now를 모킹하여 일관된 키 생성
     Date.now = mockDateNow;
     mockDateNow.mockReturnValue(1234567890123);
@@ -134,9 +134,9 @@ describe('useProductSpecifications', () => {
       });
 
       expect(result.current.specifications).toEqual({
-        'spec_1111111111111': '',
-        'spec_2222222222222': '',
-        'spec_3333333333333': '',
+        spec_1111111111111: '',
+        spec_2222222222222: '',
+        spec_3333333333333: '',
       });
     });
 
@@ -251,7 +251,7 @@ describe('useProductSpecifications', () => {
       });
 
       const addedKey = Object.keys(result.current.specifications)[0]!;
-      
+
       // 추가된 사양 수정
       act(() => {
         result.current.handleSpecificationChange(addedKey!, 'modified value');
@@ -301,7 +301,9 @@ describe('useProductSpecifications', () => {
 
       rerender();
 
-      expect(result.current.handleSpecificationChange).toBe(firstRenderHandlers.handleSpecificationChange);
+      expect(result.current.handleSpecificationChange).toBe(
+        firstRenderHandlers.handleSpecificationChange,
+      );
       expect(result.current.removeSpecification).toBe(firstRenderHandlers.removeSpecification);
       expect(result.current.resetSpecifications).toBe(firstRenderHandlers.resetSpecifications);
     });
@@ -360,9 +362,7 @@ describe('useProductSpecifications', () => {
       const { result } = renderHook(() => useProductSpecifications());
 
       // 연속된 다른 타임스탬프 모킹
-      mockDateNow
-        .mockReturnValueOnce(1000)
-        .mockReturnValueOnce(2000);
+      mockDateNow.mockReturnValueOnce(1000).mockReturnValueOnce(2000);
 
       act(() => {
         result.current.addSpecification();

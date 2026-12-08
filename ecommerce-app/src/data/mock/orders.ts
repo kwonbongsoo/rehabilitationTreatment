@@ -171,16 +171,16 @@ export const getOrdersByStatus = (status: MockOrder['status']): MockOrder[] => {
 };
 
 export const getRecentOrders = (limit = 5): MockOrder[] => {
-  return MOCK_ORDERS
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, limit);
+  return MOCK_ORDERS.sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  ).slice(0, limit);
 };
 
 export const calculateOrderTotal = (
   subtotal: number,
   shipping: number,
   tax: number,
-  discount: number
+  discount: number,
 ): number => {
   return subtotal + shipping + tax - discount;
 };
@@ -194,7 +194,7 @@ export const getOrderStatusColor = (status: MockOrder['status']): string => {
     delivered: '#28a745',
     cancelled: '#dc3545',
   };
-  
+
   return statusColors[status] || '#6c757d';
 };
 
@@ -205,6 +205,6 @@ export const getPaymentStatusColor = (status: MockOrder['paymentStatus']): strin
     failed: '#dc3545',
     refunded: '#6c757d',
   };
-  
+
   return statusColors[status] || '#6c757d';
 };

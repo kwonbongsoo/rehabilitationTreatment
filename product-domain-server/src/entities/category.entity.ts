@@ -25,7 +25,6 @@ export class Category {
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
 
-
   @CreateDateColumn()
   createdAt: Date;
 

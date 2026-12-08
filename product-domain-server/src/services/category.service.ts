@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  ConflictException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Category } from '@entities/category.entity';
@@ -41,9 +37,7 @@ export class CategoryService {
     });
 
     if (!category) {
-      throw new NotFoundException(
-        `ID ${id}에 해당하는 카테고리를 찾을 수 없습니다.`,
-      );
+      throw new NotFoundException(`ID ${id}에 해당하는 카테고리를 찾을 수 없습니다.`);
     }
 
     return category;
@@ -55,18 +49,13 @@ export class CategoryService {
     });
 
     if (!category) {
-      throw new NotFoundException(
-        `슬러그 ${slug}에 해당하는 카테고리를 찾을 수 없습니다.`,
-      );
+      throw new NotFoundException(`슬러그 ${slug}에 해당하는 카테고리를 찾을 수 없습니다.`);
     }
 
     return category;
   }
 
-  async update(
-    id: number,
-    updateCategoryDto: UpdateCategoryDto,
-  ): Promise<Category> {
+  async update(id: number, updateCategoryDto: UpdateCategoryDto): Promise<Category> {
     const category = await this.findOne(id);
 
     if (updateCategoryDto.slug && updateCategoryDto.slug !== category.slug) {

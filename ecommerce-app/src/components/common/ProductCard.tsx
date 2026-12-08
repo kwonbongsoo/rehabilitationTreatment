@@ -23,19 +23,16 @@ export default function ProductCard({
   priority = false,
   lazy = false,
 }: ProductCardProps): ReactElement {
-
   const handleWishlistClick = (e: React.MouseEvent): void => {
     e.preventDefault();
     e.stopPropagation();
-
 
     if (onWishlistToggle) {
       onWishlistToggle(product.id);
     }
   };
 
-  const handleProductClick = (): void => {
-  };
+  const handleProductClick = (): void => {};
 
   const formatPrice = (price: number): string => {
     return `${price.toLocaleString('ko-KR')}원`;

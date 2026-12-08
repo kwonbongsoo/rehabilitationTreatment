@@ -112,7 +112,9 @@ export async function createApp(): Promise<Koa> {
     }
   } catch (error) {
     console.error('Router setup error:', error);
-    throw new Error(`라우터를 설정할 수 없습니다: ${error instanceof Error ? error.message : error}`);
+    throw new Error(
+      `라우터를 설정할 수 없습니다: ${error instanceof Error ? error.message : error}`,
+    );
   }
 
   // 404 핸들러

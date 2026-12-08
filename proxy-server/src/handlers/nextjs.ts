@@ -38,7 +38,7 @@ export class NextJsHandler extends BaseProxyHandler {
       let requestBody = undefined;
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         const contentType = req.headers.get('content-type') || '';
-        
+
         if (contentType.includes('multipart/form-data')) {
           console.log('🔄 Next.js multipart request detected in proxy');
           // multipart 요청은 body를 그대로 전달 (stream 유지)
@@ -49,7 +49,7 @@ export class NextJsHandler extends BaseProxyHandler {
         }
       }
 
-      // 헤더 로깅 (디버깅용)  
+      // 헤더 로깅 (디버깅용)
       const modifiedRequest = new Request(targetUrl, {
         method: req.method,
         headers,
@@ -77,35 +77,41 @@ export class NextJsHandler extends BaseProxyHandler {
       return response;
     } catch (error) {
       console.error('NextJS handler error:', error);
-      
+
       if (error instanceof BaseError) {
         throw error;
       }
-      
+
       // 네트워크 에러 등 기타 에러 처리
       if (error instanceof TypeError && error.message.includes('fetch')) {
         throw new BaseError(
           ErrorCode.EXTERNAL_SERVICE_UNAVAILABLE,
           'Next.js server is unavailable',
           { context: { url: targetUrl, method: req.method } },
-          503
+          503,
         );
       }
-      
+
       if (error instanceof Error && error.message.includes('timeout')) {
         throw new BaseError(
           ErrorCode.EXTERNAL_SERVICE_TIMEOUT,
           'Next.js server request timeout',
           { context: { url: targetUrl, method: req.method } },
-          504
+          504,
         );
       }
-      
+
       throw new BaseError(
         ErrorCode.EXTERNAL_SERVICE_ERROR,
         'Failed to process Next.js request',
-        { context: { url: targetUrl, method: req.method, error: error instanceof Error ? error.message : 'Unknown error' } },
-        502
+        {
+          context: {
+            url: targetUrl,
+            method: req.method,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          },
+        },
+        502,
       );
     }
   }
@@ -115,18 +121,18 @@ export class NextJsHandler extends BaseProxyHandler {
     if (!response.ok) {
       return false;
     }
-    
+
     // Content-Type이 HTML인지 확인
     const contentType = response.headers.get('content-type') || '';
     if (!contentType.includes('text/html')) {
       return false;
     }
-    
+
     // Next.js 에러 페이지나 404 페이지는 캐시하지 않음
     if (response.status === 404 || response.status >= 400) {
       return false;
     }
-    
+
     return true;
   }
 }

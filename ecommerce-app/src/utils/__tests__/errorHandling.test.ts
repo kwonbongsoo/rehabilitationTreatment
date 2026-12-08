@@ -120,13 +120,13 @@ describe('에러 핸들러', () => {
     it('로깅과 함께 API 에러를 처리한다', () => {
       const apiError = new Error('API request failed');
       const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-      
+
       const result = ErrorHandler.handleApiError(apiError, 'user API');
 
       expect(result.type).toBe(ErrorType.UNKNOWN);
       expect(result.message).toBe('user API: API request failed');
       expect(consoleSpy).toHaveBeenCalled();
-      
+
       consoleSpy.mockRestore();
     });
   });

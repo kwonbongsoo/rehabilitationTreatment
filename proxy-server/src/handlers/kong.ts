@@ -26,11 +26,11 @@ export class KongHandler extends BaseProxyHandler {
       return await this.proxyRequest(modifiedRequest, targetUrl);
     } catch (error) {
       console.error('Kong handler error:', error);
-      
+
       if (error instanceof BaseError) {
         throw error;
       }
-      
+
       // Kong Gateway 특화 에러 처리
       if (error instanceof Error) {
         if (error.message.includes('ECONNREFUSED')) {
@@ -38,25 +38,31 @@ export class KongHandler extends BaseProxyHandler {
             ErrorCode.EXTERNAL_SERVICE_UNAVAILABLE,
             'Kong Gateway is unavailable',
             { context: { targetUrl, method: req.method } },
-            503
+            503,
           );
         }
-        
+
         if (error.message.includes('timeout')) {
           throw new BaseError(
             ErrorCode.EXTERNAL_SERVICE_TIMEOUT,
             'Kong Gateway request timeout',
             { context: { targetUrl, method: req.method } },
-            504
+            504,
           );
         }
       }
-      
+
       throw new BaseError(
         ErrorCode.EXTERNAL_SERVICE_ERROR,
         'Failed to process Kong Gateway request',
-        { context: { targetUrl, method: req.method, error: error instanceof Error ? error.message : 'Unknown error' } },
-        502
+        {
+          context: {
+            targetUrl,
+            method: req.method,
+            error: error instanceof Error ? error.message : 'Unknown error',
+          },
+        },
+        502,
       );
     }
   }

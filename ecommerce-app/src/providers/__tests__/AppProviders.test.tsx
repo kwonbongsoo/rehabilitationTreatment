@@ -17,5 +17,3 @@ describe('AppProviders', () => {
     expect(screen.getByText('hello')).toBeInTheDocument();
   });
 });
-
-

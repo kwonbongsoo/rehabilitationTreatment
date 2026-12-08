@@ -9,7 +9,7 @@ interface UseProductSpecificationsReturn {
 }
 
 export function useProductSpecifications(
-  initialSpecs: Record<string, string> = {}
+  initialSpecs: Record<string, string> = {},
 ): UseProductSpecificationsReturn {
   const [specifications, setSpecifications] = useState<Record<string, string>>(initialSpecs);
 

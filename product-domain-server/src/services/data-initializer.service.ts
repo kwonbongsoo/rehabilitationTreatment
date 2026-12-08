@@ -24,16 +24,12 @@ export class DataInitializerService {
       let retries = 5;
       while (retries > 0) {
         try {
-          await this.categoryRepository.query(
-            'SELECT 1 FROM categories LIMIT 1',
-          );
+          await this.categoryRepository.query('SELECT 1 FROM categories LIMIT 1');
           break; // 테이블이 존재하면 루프 종료
         } catch (error) {
           retries--;
           if (retries === 0) {
-            this.logger.error(
-              '테이블이 생성되지 않았습니다. synchronize 설정을 확인하세요.',
-            );
+            this.logger.error('테이블이 생성되지 않았습니다. synchronize 설정을 확인하세요.');
             throw new Error('Database tables not found');
           }
           this.logger.log(`테이블 생성 대기 중... (${retries}회 재시도 남음)`);
@@ -68,15 +64,8 @@ export class DataInitializerService {
   private async initializeCategories(): Promise<void> {
     try {
       // BFF 서버에서 카테고리 데이터 가져오기
-      const categoriesPath = path.join(
-        __dirname,
-        '..',
-        'data',
-        'categories.json',
-      );
-      const categoriesData = JSON.parse(
-        fs.readFileSync(categoriesPath, 'utf8'),
-      );
+      const categoriesPath = path.join(__dirname, '..', 'data', 'categories.json');
+      const categoriesData = JSON.parse(fs.readFileSync(categoriesPath, 'utf8'));
 
       for (const categoryData of categoriesData) {
         const category = this.categoryRepository.create({
@@ -90,9 +79,7 @@ export class DataInitializerService {
         await this.categoryRepository.save(category);
       }
 
-      this.logger.log(
-        `${categoriesData.length}개의 카테고리가 생성되었습니다.`,
-      );
+      this.logger.log(`${categoriesData.length}개의 카테고리가 생성되었습니다.`);
     } catch (error) {
       this.logger.error('카테고리 초기화 중 오류:', error);
       throw error;

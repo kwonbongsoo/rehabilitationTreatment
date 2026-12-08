@@ -4,12 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { MulterModule } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import { getDatabaseConfig } from '@config/database.config';
-import {
-  Product,
-  Category,
-  ProductOption,
-  ProductImage,
-} from '@entities/index';
+import { Product, Category, ProductOption, ProductImage } from '@entities/index';
 import { ProductController } from '@controllers/product.controller';
 import { CategoryController } from '@controllers/category.controller';
 import { MetricsController } from '@controllers/metrics.controller';
@@ -51,12 +46,7 @@ const { MetricsMiddleware, ProductMetricsService } = require('/app/monitoring/ne
         if (allowedTypes.includes(file.mimetype)) {
           cb(null, true);
         } else {
-          cb(
-            new Error(
-              `지원하지 않는 이미지 형식입니다. (형식: ${file.mimetype})`,
-            ),
-            false,
-          );
+          cb(new Error(`지원하지 않는 이미지 형식입니다. (형식: ${file.mimetype})`), false);
         }
       },
     }),
@@ -73,12 +63,10 @@ const { MetricsMiddleware, ProductMetricsService } = require('/app/monitoring/ne
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
     // NestJS 메트릭 미들웨어 활성화
-    consumer
-      .apply(MetricsMiddleware)
-      .forRoutes('{*splat}'); // 모든 라우트에 적용 (Nest 11 / Express 5 와일드카드 문법)
-    
+    consumer.apply(MetricsMiddleware).forRoutes('{*splat}'); // 모든 라우트에 적용 (Nest 11 / Express 5 와일드카드 문법)
+
     console.log('✅ Product Domain Server: NestJS 메트릭 시스템 활성화');
-    
+
     // Event Loop Lag 정기 측정 시작
     const productMetricsService = new ProductMetricsService();
     productMetricsService.startEventLoopLagMeasurement('product-server', 5000);

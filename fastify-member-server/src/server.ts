@@ -41,7 +41,7 @@ async function start() {
       const { metrics } = require('/app/monitoring/member-metrics.js');
       const intervalId = metrics.startEventLoopLagMeasurement('member-server', 5000);
       console.log('📈 Member Server Event Loop Lag 측정 시작됨');
-      
+
       // 서버 종료시 interval 정리
       const gracefulShutdown = () => {
         if (intervalId) clearInterval(intervalId);
@@ -50,7 +50,7 @@ async function start() {
           process.exit(0);
         });
       };
-      
+
       process.on('SIGTERM', gracefulShutdown);
       process.on('SIGINT', gracefulShutdown);
     } catch (error) {

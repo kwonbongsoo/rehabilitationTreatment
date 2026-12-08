@@ -7,7 +7,7 @@ import {
 } from '../serverActionErrorHandler';
 import { BaseError, ErrorCode } from '@ecommerce/common';
 
-// Mock console.error to avoid noise in tests  
+// Mock console.error to avoid noise in tests
 const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
 // Clean up after all tests
@@ -25,7 +25,7 @@ describe('handleServerActionError', () => {
         code: 'CUSTOM_ERROR',
       };
       Object.setPrototypeOf(baseError, BaseError.prototype);
-      
+
       const result = handleServerActionError(baseError);
 
       expect(result).toEqual({
@@ -67,7 +67,7 @@ describe('handleServerActionError', () => {
     authErrorCases.forEach((errorMessage) => {
       it(`should detect auth error: "${errorMessage}"`, () => {
         const error = new Error(errorMessage);
-        
+
         const result = handleServerActionError(error);
 
         expect(result).toEqual({
@@ -91,7 +91,7 @@ describe('handleServerActionError', () => {
     networkErrorCases.forEach((errorMessage) => {
       it(`should detect network error: "${errorMessage}"`, () => {
         const error = new Error(errorMessage);
-        
+
         const result = handleServerActionError(error);
 
         expect(result).toEqual({
@@ -114,7 +114,7 @@ describe('handleServerActionError', () => {
     validationErrorCases.forEach((errorMessage) => {
       it(`should detect validation error: "${errorMessage}"`, () => {
         const error = new Error(errorMessage);
-        
+
         const result = handleServerActionError(error);
 
         expect(result).toEqual({
@@ -130,7 +130,7 @@ describe('handleServerActionError', () => {
   describe('general error handling', () => {
     it('should handle general Error instances', () => {
       const error = new Error('Something unexpected happened');
-      
+
       const result = handleServerActionError(error);
 
       expect(result).toEqual({
@@ -144,7 +144,7 @@ describe('handleServerActionError', () => {
     it('should handle non-Error types with context', () => {
       const unknownError = 'String error';
       const context = 'product creation';
-      
+
       const result = handleServerActionError(unknownError, context);
 
       expect(result).toEqual({
@@ -157,7 +157,7 @@ describe('handleServerActionError', () => {
 
     it('should handle non-Error types without context', () => {
       const unknownError = { message: 'Object error' };
-      
+
       const result = handleServerActionError(unknownError);
 
       expect(result).toEqual({
@@ -313,7 +313,7 @@ describe('withServerActionErrorHandling', () => {
     const wrappedAction = withServerActionErrorHandling(mockAction, 'test context');
 
     await expect(wrappedAction('arg1')).rejects.toThrow('Action failed');
-    
+
     expect(consoleSpy).toHaveBeenCalledWith('[ServerAction:test context] Error:', error);
   });
 
@@ -323,7 +323,7 @@ describe('withServerActionErrorHandling', () => {
     const wrappedAction = withServerActionErrorHandling(mockAction);
 
     await expect(wrappedAction()).rejects.toThrow('Action failed');
-    
+
     expect(consoleSpy).toHaveBeenCalledWith('[ServerAction:Unknown] Error:', error);
   });
 });
@@ -351,7 +351,7 @@ describe('safeServerAction', () => {
       statusCode: 500,
       code: ErrorCode.INTERNAL_ERROR,
     });
-    
+
     expect(consoleSpy).toHaveBeenCalledWith('[SafeServerAction:safe context] Error:', error);
   });
 
@@ -372,7 +372,7 @@ describe('safeServerAction', () => {
       code: ErrorCode.VALIDATION_ERROR,
     };
     Object.setPrototypeOf(baseError, BaseError.prototype);
-    
+
     const mockAction = jest.fn().mockRejectedValue(baseError);
 
     const result = await safeServerAction(mockAction);

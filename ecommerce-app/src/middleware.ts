@@ -51,7 +51,7 @@ async function recordHttpMetric(
     // Edge Runtime에서는 절대 URL이 필요
     const baseUrl = new URL(request.url).origin;
     const metricUrl = `${baseUrl}/api/metrics/record`;
-    
+
     // API 엔드포인트로 메트릭 전송 (백그라운드)
     if (typeof fetch !== 'undefined') {
       fetch(metricUrl, {
@@ -68,7 +68,7 @@ async function recordHttpMetric(
         // 메트릭 기록 실패는 조용히 무시
       });
     }
-    
+
     // 개발 환경에서 로그 출력
     if (process.env.NODE_ENV === 'development') {
       console.log(`📊 Next.js Metric: ${method} ${route} - ${status} (${duration.toFixed(3)}s)`);
@@ -172,9 +172,11 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
     const normalizedRoute = pathname.replace(/\/\d+/g, '/:id'); // ID를 일반화
 
     // 백그라운드에서 메트릭 기록 (블로킹하지 않음)
-    recordHttpMetric(method, normalizedRoute, response.status || 200, duration, request).catch(() => {
-      // 메트릭 기록 실패는 조용히 무시
-    });
+    recordHttpMetric(method, normalizedRoute, response.status || 200, duration, request).catch(
+      () => {
+        // 메트릭 기록 실패는 조용히 무시
+      },
+    );
 
     return response;
   } catch {

@@ -51,14 +51,14 @@ export function useProductForm(): {
     setFieldError,
   } = useProductFormData();
 
-  const { 
-    images, 
-    imagePreviews, 
-    isCompressing, 
-    compressionProgress, 
-    handleImageUpload, 
-    removeImage, 
-    resetImages 
+  const {
+    images,
+    imagePreviews,
+    isCompressing,
+    compressionProgress,
+    handleImageUpload,
+    removeImage,
+    resetImages,
   } = useProductImages();
 
   const { options, handleOptionChange, addOption, removeOption, moveOption, resetOptions } =

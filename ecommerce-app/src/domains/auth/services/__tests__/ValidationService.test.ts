@@ -1,7 +1,12 @@
 /**
  * AuthValidationService 단위 테스트
  */
-import { AuthValidationService, type LoginFormData, type RegisterFormData, type ForgotPasswordFormData } from '../ValidationService';
+import {
+  AuthValidationService,
+  type LoginFormData,
+  type RegisterFormData,
+  type ForgotPasswordFormData,
+} from '../ValidationService';
 import * as ValidationUtils from '@/utils/validation';
 import { REGISTER_CONSTANTS } from '../../constants/registerConstants';
 
@@ -32,10 +37,18 @@ describe('AuthValidationService', () => {
 
   beforeEach(() => {
     validationService = new AuthValidationService();
-    mockEmailValidator = ValidationUtils.EmailValidator as jest.Mocked<typeof ValidationUtils.EmailValidator>;
-    mockPasswordValidator = ValidationUtils.PasswordValidator as jest.Mocked<typeof ValidationUtils.PasswordValidator>;
-    mockIdValidator = ValidationUtils.IdValidator as jest.Mocked<typeof ValidationUtils.IdValidator>;
-    mockNameValidator = ValidationUtils.NameValidator as jest.Mocked<typeof ValidationUtils.NameValidator>;
+    mockEmailValidator = ValidationUtils.EmailValidator as jest.Mocked<
+      typeof ValidationUtils.EmailValidator
+    >;
+    mockPasswordValidator = ValidationUtils.PasswordValidator as jest.Mocked<
+      typeof ValidationUtils.PasswordValidator
+    >;
+    mockIdValidator = ValidationUtils.IdValidator as jest.Mocked<
+      typeof ValidationUtils.IdValidator
+    >;
+    mockNameValidator = ValidationUtils.NameValidator as jest.Mocked<
+      typeof ValidationUtils.NameValidator
+    >;
     jest.clearAllMocks();
   });
 
@@ -53,8 +66,14 @@ describe('AuthValidationService', () => {
 
       expect(result.isValid).toBe(true);
       expect(result.errors).toEqual([]);
-      expect(mockIdValidator.validate).toHaveBeenCalledWith(validLoginData.id, REGISTER_CONSTANTS.MIN_LOGIN_ID_LENGTH);
-      expect(mockPasswordValidator.validate).toHaveBeenCalledWith(validLoginData.password, REGISTER_CONSTANTS.MIN_LOGIN_PASSWORD_LENGTH);
+      expect(mockIdValidator.validate).toHaveBeenCalledWith(
+        validLoginData.id,
+        REGISTER_CONSTANTS.MIN_LOGIN_ID_LENGTH,
+      );
+      expect(mockPasswordValidator.validate).toHaveBeenCalledWith(
+        validLoginData.password,
+        REGISTER_CONSTANTS.MIN_LOGIN_PASSWORD_LENGTH,
+      );
     });
 
     it('아이디가 비어있으면 에러를 반환한다', () => {
@@ -88,9 +107,9 @@ describe('AuthValidationService', () => {
     });
 
     it('아이디 검증 실패 시 에러를 포함한다', () => {
-      mockIdValidator.validate.mockReturnValue({ 
-        isValid: false, 
-        errors: ['아이디는 최소 4자 이상이어야 합니다.'] 
+      mockIdValidator.validate.mockReturnValue({
+        isValid: false,
+        errors: ['아이디는 최소 4자 이상이어야 합니다.'],
       });
       mockPasswordValidator.validate.mockReturnValue({ isValid: true, errors: [] });
 
@@ -102,9 +121,9 @@ describe('AuthValidationService', () => {
 
     it('비밀번호 검증 실패 시 에러를 포함한다', () => {
       mockIdValidator.validate.mockReturnValue({ isValid: true, errors: [] });
-      mockPasswordValidator.validate.mockReturnValue({ 
-        isValid: false, 
-        errors: ['비밀번호는 최소 6자 이상이어야 합니다.'] 
+      mockPasswordValidator.validate.mockReturnValue({
+        isValid: false,
+        errors: ['비밀번호는 최소 6자 이상이어야 합니다.'],
       });
 
       const result = validationService.validateLoginCredentials(validLoginData);
@@ -119,10 +138,7 @@ describe('AuthValidationService', () => {
       const result = validationService.validateLoginCredentials(invalidData);
 
       expect(result.isValid).toBe(false);
-      expect(result.errors).toEqual([
-        '아이디를 입력해주세요.',
-        '비밀번호를 입력해주세요.'
-      ]);
+      expect(result.errors).toEqual(['아이디를 입력해주세요.', '비밀번호를 입력해주세요.']);
     });
   });
 
@@ -149,17 +165,29 @@ describe('AuthValidationService', () => {
 
       expect(result.isValid).toBe(true);
       expect(result.errors).toEqual([]);
-      expect(mockIdValidator.validate).toHaveBeenCalledWith(validRegisterData.id, REGISTER_CONSTANTS.MIN_ID_LENGTH);
-      expect(mockNameValidator.validate).toHaveBeenCalledWith(validRegisterData.name, REGISTER_CONSTANTS.MIN_NAME_LENGTH);
+      expect(mockIdValidator.validate).toHaveBeenCalledWith(
+        validRegisterData.id,
+        REGISTER_CONSTANTS.MIN_ID_LENGTH,
+      );
+      expect(mockNameValidator.validate).toHaveBeenCalledWith(
+        validRegisterData.name,
+        REGISTER_CONSTANTS.MIN_NAME_LENGTH,
+      );
       expect(mockEmailValidator.validate).toHaveBeenCalledWith(validRegisterData.email);
-      expect(mockPasswordValidator.validate).toHaveBeenCalledWith(validRegisterData.password, REGISTER_CONSTANTS.MIN_PASSWORD_LENGTH);
-      expect(mockPasswordValidator.validateConfirmation).toHaveBeenCalledWith(validRegisterData.password, validRegisterData.confirmPassword);
+      expect(mockPasswordValidator.validate).toHaveBeenCalledWith(
+        validRegisterData.password,
+        REGISTER_CONSTANTS.MIN_PASSWORD_LENGTH,
+      );
+      expect(mockPasswordValidator.validateConfirmation).toHaveBeenCalledWith(
+        validRegisterData.password,
+        validRegisterData.confirmPassword,
+      );
     });
 
     it('아이디 검증 실패 시 에러를 포함한다', () => {
-      mockIdValidator.validate.mockReturnValue({ 
-        isValid: false, 
-        errors: ['아이디는 영문자로 시작해야 합니다.'] 
+      mockIdValidator.validate.mockReturnValue({
+        isValid: false,
+        errors: ['아이디는 영문자로 시작해야 합니다.'],
       });
 
       const result = validationService.validateRegisterForm(validRegisterData);
@@ -169,9 +197,9 @@ describe('AuthValidationService', () => {
     });
 
     it('이름 검증 실패 시 에러를 포함한다', () => {
-      mockNameValidator.validate.mockReturnValue({ 
-        isValid: false, 
-        errors: ['이름은 최소 2자 이상이어야 합니다.'] 
+      mockNameValidator.validate.mockReturnValue({
+        isValid: false,
+        errors: ['이름은 최소 2자 이상이어야 합니다.'],
       });
 
       const result = validationService.validateRegisterForm(validRegisterData);
@@ -181,9 +209,9 @@ describe('AuthValidationService', () => {
     });
 
     it('이메일 검증 실패 시 에러를 포함한다', () => {
-      mockEmailValidator.validate.mockReturnValue({ 
-        isValid: false, 
-        errors: ['올바른 이메일 형식이 아닙니다.'] 
+      mockEmailValidator.validate.mockReturnValue({
+        isValid: false,
+        errors: ['올바른 이메일 형식이 아닙니다.'],
       });
 
       const result = validationService.validateRegisterForm(validRegisterData);
@@ -193,9 +221,9 @@ describe('AuthValidationService', () => {
     });
 
     it('비밀번호 검증 실패 시 에러를 포함한다', () => {
-      mockPasswordValidator.validate.mockReturnValue({ 
-        isValid: false, 
-        errors: ['비밀번호는 특수문자를 포함해야 합니다.'] 
+      mockPasswordValidator.validate.mockReturnValue({
+        isValid: false,
+        errors: ['비밀번호는 특수문자를 포함해야 합니다.'],
       });
 
       const result = validationService.validateRegisterForm(validRegisterData);
@@ -205,9 +233,9 @@ describe('AuthValidationService', () => {
     });
 
     it('비밀번호 확인 검증 실패 시 에러를 포함한다', () => {
-      mockPasswordValidator.validateConfirmation.mockReturnValue({ 
-        isValid: false, 
-        errors: ['비밀번호가 일치하지 않습니다.'] 
+      mockPasswordValidator.validateConfirmation.mockReturnValue({
+        isValid: false,
+        errors: ['비밀번호가 일치하지 않습니다.'],
       });
 
       const result = validationService.validateRegisterForm(validRegisterData);
@@ -217,13 +245,13 @@ describe('AuthValidationService', () => {
     });
 
     it('여러 검증 실패 시 모든 에러를 포함한다', () => {
-      mockIdValidator.validate.mockReturnValue({ 
-        isValid: false, 
-        errors: ['아이디 오류'] 
+      mockIdValidator.validate.mockReturnValue({
+        isValid: false,
+        errors: ['아이디 오류'],
       });
-      mockEmailValidator.validate.mockReturnValue({ 
-        isValid: false, 
-        errors: ['이메일 오류'] 
+      mockEmailValidator.validate.mockReturnValue({
+        isValid: false,
+        errors: ['이메일 오류'],
       });
 
       const result = validationService.validateRegisterForm(validRegisterData);
@@ -250,9 +278,9 @@ describe('AuthValidationService', () => {
     });
 
     it('이메일 검증 실패 시 에러를 반환한다', () => {
-      const expectedResult = { 
-        isValid: false, 
-        errors: ['올바른 이메일 형식이 아닙니다.'] 
+      const expectedResult = {
+        isValid: false,
+        errors: ['올바른 이메일 형식이 아닙니다.'],
       };
       mockEmailValidator.validate.mockReturnValue(expectedResult);
 
@@ -289,11 +317,23 @@ describe('AuthValidationService', () => {
       expect(result).toHaveProperty('password');
       expect(result).toHaveProperty('confirmPassword');
 
-      expect(mockIdValidator.validate).toHaveBeenCalledWith(validRegisterData.id, REGISTER_CONSTANTS.MIN_ID_LENGTH);
-      expect(mockNameValidator.validate).toHaveBeenCalledWith(validRegisterData.name, REGISTER_CONSTANTS.MIN_NAME_LENGTH);
+      expect(mockIdValidator.validate).toHaveBeenCalledWith(
+        validRegisterData.id,
+        REGISTER_CONSTANTS.MIN_ID_LENGTH,
+      );
+      expect(mockNameValidator.validate).toHaveBeenCalledWith(
+        validRegisterData.name,
+        REGISTER_CONSTANTS.MIN_NAME_LENGTH,
+      );
       expect(mockEmailValidator.validate).toHaveBeenCalledWith(validRegisterData.email);
-      expect(mockPasswordValidator.validate).toHaveBeenCalledWith(validRegisterData.password, REGISTER_CONSTANTS.MIN_PASSWORD_LENGTH);
-      expect(mockPasswordValidator.validateConfirmation).toHaveBeenCalledWith(validRegisterData.password, validRegisterData.confirmPassword);
+      expect(mockPasswordValidator.validate).toHaveBeenCalledWith(
+        validRegisterData.password,
+        REGISTER_CONSTANTS.MIN_PASSWORD_LENGTH,
+      );
+      expect(mockPasswordValidator.validateConfirmation).toHaveBeenCalledWith(
+        validRegisterData.password,
+        validRegisterData.confirmPassword,
+      );
     });
   });
 
@@ -347,9 +387,9 @@ describe('AuthValidationService', () => {
     });
 
     it('유효하지 않은 결과에 대해 에러 메시지와 함께 예외를 발생시킨다', () => {
-      const invalidResult = { 
-        isValid: false, 
-        errors: ['에러1', '에러2'] 
+      const invalidResult = {
+        isValid: false,
+        errors: ['에러1', '에러2'],
       };
 
       expect(() => {
@@ -358,9 +398,9 @@ describe('AuthValidationService', () => {
     });
 
     it('빈 에러 배열로 유효하지 않은 결과에 대해 빈 문자열로 예외를 발생시킨다', () => {
-      const invalidResult = { 
-        isValid: false, 
-        errors: [] 
+      const invalidResult = {
+        isValid: false,
+        errors: [],
       };
 
       expect(() => {
@@ -373,13 +413,13 @@ describe('AuthValidationService', () => {
 describe('AuthValidationService 싱글톤과 별칭', () => {
   it('authValidationService 인스턴스가 올바르게 생성된다', () => {
     const { authValidationService } = require('../ValidationService');
-    
+
     expect(authValidationService).toBeInstanceOf(AuthValidationService);
   });
 
   it('ValidationService 별칭이 AuthValidationService 클래스를 참조한다', () => {
     const { ValidationService } = require('../ValidationService');
-    
+
     expect(ValidationService).toBe(AuthValidationService);
   });
 });

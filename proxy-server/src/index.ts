@@ -20,13 +20,13 @@ async function loadMetrics() {
       createMetricsMiddleware = metricsModule.createMetricsMiddleware;
       metricsHandler = metricsModule.metricsHandler;
       healthHandler = metricsModule.healthHandler;
-      
+
       // 전역 객체에 ProxyMetrics 저장하여 캐시 서비스에서 접근 가능하도록 설정
       if (typeof globalThis !== 'undefined') {
         globalThis.ProxyMetrics = ProxyMetrics;
         console.log('✅ ProxyMetrics set to globalThis for cache service access');
       }
-      
+
       console.log('✅ Proxy Server metrics system loaded successfully');
     } else {
       console.log('Proxy Server metrics disabled by METRICS_ENABLED flag');
@@ -98,41 +98,41 @@ const server = Bun.serve({
 
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
-    
+
     // 메트릭 엔드포인트 라우팅
     if (url.pathname === '/metrics' && metricsHandler) {
       return await metricsHandler(req);
     }
-    
+
     if (url.pathname === '/health' && healthHandler) {
       return await healthHandler(req);
     }
-    
+
     // 메트릭 미들웨어 적용
     let metricsMiddleware = null;
     if (createMetricsMiddleware && ProxyMetrics) {
       metricsMiddleware = createMetricsMiddleware();
     }
-    
+
     // 메트릭 수집 시작
     if (metricsMiddleware) {
       metricsMiddleware.onRequest(req);
     }
-    
+
     try {
       // 모든 요청을 프록시 핸들러로 처리 (토큰 검증 포함)
       const response = await withErrorHandling(proxyHandler.handleRequest.bind(proxyHandler))(req);
-      
+
       // 메트릭 수집 완료
       if (metricsMiddleware) {
         metricsMiddleware.onResponse(req, response);
       }
-      
+
       // Keep-alive 헤더 추가
       const headers = new Headers(response.headers);
       headers.set('Connection', 'keep-alive');
       headers.set('Keep-Alive', 'timeout=60, max=1000');
-      
+
       return new Response(response.body, {
         status: response.status,
         statusText: response.statusText,

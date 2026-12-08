@@ -160,7 +160,7 @@ describe('useErrorStore', () => {
 
     it('다양한 타입의 토스트를 추가한다', () => {
       const { result } = renderHook(() => useErrorStore());
-      const types: ToastError['type'][] = ['error', 'warning', 'info', 'success'];
+      const types: Array<ToastError['type']> = ['error', 'warning', 'info', 'success'];
 
       types.forEach((type, index) => {
         act(() => {

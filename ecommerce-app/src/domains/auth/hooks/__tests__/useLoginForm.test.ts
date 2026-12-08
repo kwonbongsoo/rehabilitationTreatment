@@ -6,8 +6,7 @@
 
 import { renderHook, act } from '@testing-library/react';
 import { useLoginForm } from '../useLoginForm';
-import { login as loginAction } from '../../services';
-import { authValidationService } from '../../services';
+import { login as loginAction, authValidationService } from '../../services';
 import { useIdempotentMutation } from '@/hooks/useIdempotentMutation';
 import { NotificationManager } from '@/utils/notifications';
 import { ErrorHandler } from '@/utils/errorHandling';

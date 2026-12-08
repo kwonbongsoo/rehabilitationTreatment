@@ -300,7 +300,7 @@ export class HtmlCacheService {
    */
   private recordCacheMetrics(result: 'hit' | 'miss', cacheKey: string): void {
     this.cacheStats.totalRequests++;
-    
+
     if (result === 'hit') {
       this.cacheStats.hits++;
     } else {
@@ -320,8 +320,8 @@ export class HtmlCacheService {
       // 동적 import 대신 전역 객체 사용 (프로덕션 환경 안정성)
       if (typeof globalThis !== 'undefined' && globalThis.ProxyMetrics) {
         const ProxyMetrics = globalThis.ProxyMetrics;
-        const responseTime = Date.now() % 500 + 50; // 50-550ms 시뮬레이션
-        
+        const responseTime = (Date.now() % 500) + 50; // 50-550ms 시뮬레이션
+
         if (result === 'hit') {
           ProxyMetrics.recordCacheHit('html', cacheKey, responseTime);
           console.log(`✅ Recorded cache HIT for: ${cacheKey}`);
@@ -331,16 +331,19 @@ export class HtmlCacheService {
         }
 
         // 히트율 계산 및 업데이트
-        const hitRatio = this.cacheStats.totalRequests > 0 
-          ? this.cacheStats.hits / this.cacheStats.totalRequests 
-          : 0;
-        
+        const hitRatio =
+          this.cacheStats.totalRequests > 0
+            ? this.cacheStats.hits / this.cacheStats.totalRequests
+            : 0;
+
         ProxyMetrics.updateCacheStats({
           totalKeys: this.cacheKeyMap.size,
           hitRatio: hitRatio,
         });
-        
-        console.log(`📊 Cache stats updated: hitRatio=${hitRatio.toFixed(3)}, totalKeys=${this.cacheKeyMap.size}, hits=${this.cacheStats.hits}, misses=${this.cacheStats.misses}`);
+
+        console.log(
+          `📊 Cache stats updated: hitRatio=${hitRatio.toFixed(3)}, totalKeys=${this.cacheKeyMap.size}, hits=${this.cacheStats.hits}, misses=${this.cacheStats.misses}`,
+        );
         return;
       }
 
@@ -348,17 +351,17 @@ export class HtmlCacheService {
       try {
         const metricsModule = await import('/app/monitoring/bun-proxy-metrics.js');
         const ProxyMetrics = metricsModule.ProxyMetrics;
-        
+
         if (!ProxyMetrics) {
           console.warn('⚠️ ProxyMetrics not available from module import');
           return;
         }
-        
+
         // 전역 객체에 저장하여 향후 사용 최적화
         globalThis.ProxyMetrics = ProxyMetrics;
-        
-        const responseTime = Date.now() % 500 + 50; // 50-550ms 시뮬레이션
-        
+
+        const responseTime = (Date.now() % 500) + 50; // 50-550ms 시뮬레이션
+
         if (result === 'hit') {
           ProxyMetrics.recordCacheHit('html', cacheKey, responseTime);
           console.log(`✅ Recorded cache HIT for: ${cacheKey}`);
@@ -368,24 +371,31 @@ export class HtmlCacheService {
         }
 
         // 히트율 계산 및 업데이트
-        const hitRatio = this.cacheStats.totalRequests > 0 
-          ? this.cacheStats.hits / this.cacheStats.totalRequests 
-          : 0;
-        
+        const hitRatio =
+          this.cacheStats.totalRequests > 0
+            ? this.cacheStats.hits / this.cacheStats.totalRequests
+            : 0;
+
         ProxyMetrics.updateCacheStats({
           totalKeys: this.cacheKeyMap.size,
           hitRatio: hitRatio,
         });
-        
-        console.log(`📊 Cache stats updated: hitRatio=${hitRatio.toFixed(3)}, totalKeys=${this.cacheKeyMap.size}, hits=${this.cacheStats.hits}, misses=${this.cacheStats.misses}`);
 
+        console.log(
+          `📊 Cache stats updated: hitRatio=${hitRatio.toFixed(3)}, totalKeys=${this.cacheKeyMap.size}, hits=${this.cacheStats.hits}, misses=${this.cacheStats.misses}`,
+        );
       } catch (importError) {
-        console.warn('⚠️ Failed to import metrics module:', importError instanceof Error ? importError.message : importError);
+        console.warn(
+          '⚠️ Failed to import metrics module:',
+          importError instanceof Error ? importError.message : importError,
+        );
       }
-
     } catch (error) {
       // 메트릭 전송 실패는 캐시 동작에 영향을 주지 않음
-      console.warn('⚠️ Failed to send cache metrics:', error instanceof Error ? error.message : error);
+      console.warn(
+        '⚠️ Failed to send cache metrics:',
+        error instanceof Error ? error.message : error,
+      );
     }
   }
 
@@ -393,9 +403,8 @@ export class HtmlCacheService {
    * 캐시 통계 반환 (모니터링용)
    */
   getCacheStats() {
-    const hitRatio = this.cacheStats.totalRequests > 0 
-      ? this.cacheStats.hits / this.cacheStats.totalRequests 
-      : 0;
+    const hitRatio =
+      this.cacheStats.totalRequests > 0 ? this.cacheStats.hits / this.cacheStats.totalRequests : 0;
 
     return {
       ...this.cacheStats,

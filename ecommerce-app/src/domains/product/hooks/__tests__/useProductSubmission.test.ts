@@ -60,15 +60,17 @@ describe('useProductSubmission', () => {
     isFeatured: false,
     discountPercentage: 10,
     images: [new File([''], 'test.jpg', { type: 'image/jpeg' })],
-    options: [{ 
-      optionType: 'color', 
-      optionName: '색상',
-      optionValue: 'red',
-      additionalPrice: 0,
-      stock: 10,
-      isActive: true,
-      sortOrder: 1
-    }],
+    options: [
+      {
+        optionType: 'color',
+        optionName: '색상',
+        optionValue: 'red',
+        additionalPrice: 0,
+        stock: 10,
+        isActive: true,
+        sortOrder: 1,
+      },
+    ],
     specifications: { material: 'cotton' },
   };
 

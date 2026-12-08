@@ -17,7 +17,7 @@ export function EmailVerificationForm({
 }: EmailVerificationFormProps): ReactElement {
   const [verificationCode, setVerificationCode] = useState(['', '', '', '', '', '']);
   const [isResending, setIsResending] = useState(false);
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   useEffect(() => {
     // Focus on first input on mount

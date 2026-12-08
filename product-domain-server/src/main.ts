@@ -52,9 +52,7 @@ async function bootstrap() {
     }
   }, 2000); // 2초 후 실행
 
-  console.log(
-    `🚀 Product Domain Server is running on: http://localhost:${port}`,
-  );
+  console.log(`🚀 Product Domain Server is running on: http://localhost:${port}`);
   console.log(`📚 API Documentation: http://localhost:${port}/api-docs`);
 }
 

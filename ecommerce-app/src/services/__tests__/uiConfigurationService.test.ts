@@ -10,7 +10,7 @@ describe('UIConfigurationService', () => {
   describe('createConfiguration', () => {
     it('creates UI configuration with default settings', () => {
       const config = service.createConfiguration();
-      
+
       expect(config).toBeDefined();
       expect(config.queryClient).toBeDefined();
       expect(config.toastConfig).toBeDefined();
@@ -27,7 +27,7 @@ describe('UIConfigurationService', () => {
       };
 
       const config = service.createConfiguration(customQueryConfig);
-      
+
       expect(config).toBeDefined();
       expect(config.queryClient).toBeDefined();
     });
@@ -36,7 +36,7 @@ describe('UIConfigurationService', () => {
   describe('toast configuration', () => {
     it('provides valid toast configuration', () => {
       const config = service.createConfiguration();
-      
+
       expect(config.toastConfig).toBeDefined();
       expect(config.toastConfig.position).toBeDefined();
       expect(typeof config.toastConfig.autoClose).toBe('number');
@@ -47,7 +47,7 @@ describe('UIConfigurationService', () => {
   describe('devtools configuration', () => {
     it('provides valid devtools configuration', () => {
       const config = service.createConfiguration();
-      
+
       expect(config.devtoolsConfig).toBeDefined();
       expect(typeof config.devtoolsConfig.enabled).toBe('boolean');
       expect(typeof config.devtoolsConfig.initialIsOpen).toBe('boolean');
@@ -57,7 +57,7 @@ describe('UIConfigurationService', () => {
   describe('query client configuration', () => {
     it('creates query client with default options', () => {
       const config = service.createConfiguration();
-      
+
       expect(config.queryClient).toBeDefined();
       expect(config.queryClient.getQueryCache()).toBeDefined();
       expect(config.queryClient.getMutationCache()).toBeDefined();
@@ -74,7 +74,7 @@ describe('UIConfigurationService', () => {
       };
 
       const config = service.createConfiguration(customConfig);
-      
+
       expect(config.queryClient).toBeDefined();
       // Query client should be created with custom options
       expect(config.queryClient.getDefaultOptions().queries?.staleTime).toBe(60000);
