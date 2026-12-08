@@ -1,7 +1,7 @@
 # =========================================
 # 공통 패키지 빌드 스테이지
 # =========================================
-FROM node:20-alpine AS common-builder
+FROM node:22-alpine AS common-builder
 WORKDIR /common
 COPY common/package*.json ./
 RUN npm ci
@@ -13,7 +13,7 @@ RUN npm run build
 # =========================================
 # 빌드 스테이지
 # =========================================
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 
 # product-domain-server 의존성 설치
@@ -31,7 +31,7 @@ RUN npm run build && npm run copy-data
 # =========================================
 # 실행 스테이지
 # =========================================
-FROM node:20-alpine AS production
+FROM node:22-alpine AS production
 WORKDIR /app
 
 RUN addgroup -g 1001 -S nodejs \

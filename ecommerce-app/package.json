@@ -39,10 +39,9 @@
     "zustand": "^5.0.5"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.1",
-    "@eslint/js": "^9.28.0",
+    "@eslint/js": "^9.39.5",
     "@next/bundle-analyzer": "^16.5.1",
-    "@size-limit/preset-app": "^11.0.0",
+    "@size-limit/file": "^11.0.0",
     "@testing-library/jest-dom": "^6.5.0",
     "@testing-library/react": "^16.0.1",
     "@testing-library/user-event": "^14.5.2",
@@ -50,19 +49,19 @@
     "@types/node": "^22.15.21",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "@typescript-eslint/parser": "^7.18.0",
-    "eslint": "^8.57.1",
+    "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-jest": "^28.9.0",
-    "eslint-plugin-prettier": "^5.2.1",
-    "eslint-plugin-testing-library": "^6.4.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-jest": "^29.17.2",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-testing-library": "^7.16.3",
+    "globals": "^17.15.0",
     "jest": "30.0.5",
     "jest-environment-jsdom": "29.7.0",
     "prettier": "^3.6.2",
     "size-limit": "^11.0.0",
-    "ts-jest": "^29.4.1"
+    "ts-jest": "^29.4.1",
+    "typescript-eslint": "^8.75.0"
   },
   "size-limit": [
     {
@@ -74,11 +73,6 @@
       "limit": "200 KB"
     }
   ],
-  "overrides": {
-    "eslint": "^8.57.1",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "@typescript-eslint/parser": "^7.18.0"
-  },
   "browserslist": {
     "production": [
       "chrome >= 91",

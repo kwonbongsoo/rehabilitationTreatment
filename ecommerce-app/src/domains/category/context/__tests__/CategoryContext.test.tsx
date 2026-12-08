@@ -18,7 +18,8 @@ jest.mock('next/navigation', () => ({
 const mockUseSearchParams = useSearchParams as jest.MockedFunction<typeof useSearchParams>;
 
 // Mock search params 헬퍼
-const createMockSearchParams = (params: Record<string, string> = {}) => ({
+const createMockSearchParams = (params: Record<string, string> = {}) =>
+  ({
   get: (key: string) => params[key] || null,
   has: (key: string) => key in params,
   keys: () => Object.keys(params)[Symbol.iterator](),
@@ -28,7 +29,7 @@ const createMockSearchParams = (params: Record<string, string> = {}) => ({
     Object.entries(params).forEach(([key, value]) => fn(value, key));
   },
   toString: () => new URLSearchParams(params).toString(),
-});
+  }) as unknown as ReturnType<typeof useSearchParams>;
 
 describe('CategoryContext', () => {
   beforeEach(() => {

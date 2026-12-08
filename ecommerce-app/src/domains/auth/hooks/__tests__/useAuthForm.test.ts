@@ -44,7 +44,7 @@ describe('useAuthForm', () => {
       isValid: true,
       handleChange: jest.fn(),
       handleBlur: jest.fn(),
-      handleSubmit: jest.fn((callback) => async (e) => {
+      handleSubmit: jest.fn((callback) => async (e?: { preventDefault?: () => void }) => {
         e?.preventDefault?.();
         await callback({ id: 'test', password: 'test123' });
       }),
@@ -233,7 +233,7 @@ describe('useAuthForm', () => {
         isValid: true,
         handleChange: jest.fn(),
         handleBlur: jest.fn(),
-        handleSubmit: jest.fn(() => (e) => {
+        handleSubmit: jest.fn(() => (e?: { preventDefault?: () => void }) => {
           e?.preventDefault?.();
           throw validationError;
         }),

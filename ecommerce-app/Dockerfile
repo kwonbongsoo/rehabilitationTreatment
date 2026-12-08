@@ -2,7 +2,7 @@
 # =========================================
 # 공통 패키지 빌드 스테이지
 # =========================================
-FROM node:20-alpine AS common-builder
+FROM node:22-alpine AS common-builder
 WORKDIR /common
 COPY common/package*.json ./
 RUN npm ci
@@ -16,7 +16,7 @@ RUN npm run build
 # =========================================
 
 # Node.js LTS 이미지 사용
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 
 # 앱 디렉토리 생성
 WORKDIR /app
@@ -47,7 +47,7 @@ RUN npm run build
 # =========================================
 # 실행 스테이지
 # =========================================
-FROM node:20-alpine AS run
+FROM node:22-alpine AS run
 
 WORKDIR /app
 

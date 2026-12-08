@@ -8,6 +8,8 @@ import { renderHook, act } from '@testing-library/react';
 import { useErrorHandler } from '../useErrorHandler';
 import { BaseError, AuthenticationError, ValidationError, NotFoundError } from '@ecommerce/common';
 
+type ErrorCode = ConstructorParameters<typeof BaseError>[0];
+
 // useErrorStore 모킹
 const mockSetGlobalError = jest.fn();
 const mockClearGlobalError = jest.fn();
@@ -107,7 +109,7 @@ describe('useErrorHandler', () => {
 
     it('일반 BaseError를 올바르게 처리해야 한다', () => {
       const { result } = renderHook(() => useErrorHandler());
-      const baseError = new BaseError('GENERIC_ERROR', '기본 에러');
+      const baseError = new BaseError('GENERIC_ERROR' as ErrorCode, '기본 에러');
 
       act(() => {
         result.current.handleError(baseError);
@@ -167,7 +169,7 @@ describe('useErrorHandler', () => {
   describe('handleApiError', () => {
     it('BaseError를 handleError로 위임해야 한다', () => {
       const { result } = renderHook(() => useErrorHandler());
-      const baseError = new BaseError('API_ERROR', 'API 에러');
+      const baseError = new BaseError('API_ERROR' as ErrorCode, 'API 에러');
 
       act(() => {
         result.current.handleApiError(baseError);
@@ -260,7 +262,7 @@ describe('useErrorHandler', () => {
         { error: new AuthenticationError('인증 오류'), expectedType: 'error' },
         { error: new ValidationError('검증 오류'), expectedType: 'warning' },
         { error: new NotFoundError('404 오류'), expectedType: 'info' },
-        { error: new BaseError('GENERIC_ERROR', '기본 오류'), expectedType: 'error' },
+        { error: new BaseError('GENERIC_ERROR' as ErrorCode, '기본 오류'), expectedType: 'error' },
         { error: new Error('일반 오류'), expectedType: 'error' },
       ];
 
