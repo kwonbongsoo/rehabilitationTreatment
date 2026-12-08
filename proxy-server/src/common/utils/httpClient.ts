@@ -142,10 +142,12 @@ class HttpClient {
       }
 
       // 연결 오류인지 확인
-      if (error instanceof Error && 
-          (error.message.includes('ECONNREFUSED') || 
-           error.message.includes('ENOTFOUND') ||
-           error.message.includes('ECONNRESET'))) {
+      if (
+        error instanceof Error &&
+        (error.message.includes('ECONNREFUSED') ||
+          error.message.includes('ENOTFOUND') ||
+          error.message.includes('ECONNRESET'))
+      ) {
         throw new BaseError(
           ErrorCode.CONNECTION_ERROR,
           `Connection error: ${error.message}`,

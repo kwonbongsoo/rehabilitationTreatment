@@ -60,7 +60,6 @@ class RedisClient {
 
       // 연결 시도
       await this.client.connect();
-      
     } catch (error) {
       console.error('Failed to connect to Redis:', error);
       this.isConnected = false;
@@ -146,9 +145,9 @@ class RedisClient {
       // SET key value NX EX ttl - 키가 존재하지 않을 때만 설정
       const result = await this.client!.set(lockKey, lockValue, {
         NX: true, // Only set if key doesn't exist
-        EX: ttl   // Expire after ttl seconds
+        EX: ttl, // Expire after ttl seconds
       });
-      
+
       return result === 'OK';
     } catch (error) {
       console.error('Lock acquisition error:', error);
@@ -170,12 +169,12 @@ class RedisClient {
           return 0
         end
       `;
-      
+
       const result = await this.client!.eval(luaScript, {
         keys: [lockKey],
-        arguments: [lockValue]
+        arguments: [lockValue],
       });
-      
+
       return result === 1;
     } catch (error) {
       console.error('Lock release error:', error);
@@ -217,9 +216,11 @@ class RedisClient {
   }
 
   private isConnectionError(error: any): boolean {
-    return error?.code === 'ECONNRESET' || 
-           error?.code === 'ECONNREFUSED' || 
-           error?.message?.includes('connection');
+    return (
+      error?.code === 'ECONNRESET' ||
+      error?.code === 'ECONNREFUSED' ||
+      error?.message?.includes('connection')
+    );
   }
 
   private handleConnectionError(): void {
@@ -247,7 +248,7 @@ class RedisClient {
     return {
       connected: this.isConnected,
       ready: this.client?.isReady === true,
-      attempts: this.reconnectAttempts
+      attempts: this.reconnectAttempts,
     };
   }
 }

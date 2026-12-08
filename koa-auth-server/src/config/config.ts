@@ -5,23 +5,17 @@ dotenv.config();
 
 // 환경변수 검증
 EnvValidator.validate({
-  required: [
-    'JWT_SECRET',
-    'REDIS_URL',
-    'REDIS_PASSWORD',
-    'MEMBER_SERVICE_URL',
-    'AUTH_BASIC_KEY'
-  ],
+  required: ['JWT_SECRET', 'REDIS_URL', 'REDIS_PASSWORD', 'MEMBER_SERVICE_URL', 'AUTH_BASIC_KEY'],
   optional: {
-    'NODE_ENV': 'development',
-    'PORT': '4000',
-    'REDIS_PORT': '6379',
-    'JWT_EXPIRES_IN': '3600',
-    'MEMBER_SERVICE_TIMEOUT': '3000'
+    NODE_ENV: 'development',
+    PORT: '4000',
+    REDIS_PORT: '6379',
+    JWT_EXPIRES_IN: '3600',
+    MEMBER_SERVICE_TIMEOUT: '3000',
   },
   production: [
-    'NODE_ENV' // 프로덕션에서는 NODE_ENV가 반드시 설정되어야 함
-  ]
+    'NODE_ENV', // 프로덕션에서는 NODE_ENV가 반드시 설정되어야 함
+  ],
 });
 
 // 보안 중요 환경변수 추가 검증

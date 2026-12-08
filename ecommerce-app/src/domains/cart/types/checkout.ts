@@ -67,7 +67,7 @@ export interface CheckoutData {
  * 체크아웃 요청 인터페이스
  */
 export interface CheckoutRequest {
-  cartItems: import('./cart').CartItem[];
+  cartItems: Array<import('./cart').CartItem>;
   checkoutData: CheckoutData;
   couponCode?: string;
   loyaltyPoints?: number;

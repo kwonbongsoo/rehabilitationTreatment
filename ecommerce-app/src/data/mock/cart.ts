@@ -68,7 +68,7 @@ export const getCartItemCount = (items: MockCartItem[]): number => {
 
 export const addToCart = (items: MockCartItem[], newItem: MockCartItem): MockCartItem[] => {
   const existingItemIndex = items.findIndex((item) => item.id === newItem.id);
-  
+
   if (existingItemIndex >= 0) {
     const updatedItems = [...items];
     const existingItem = updatedItems[existingItemIndex];
@@ -77,7 +77,7 @@ export const addToCart = (items: MockCartItem[], newItem: MockCartItem): MockCar
     }
     return updatedItems;
   }
-  
+
   return [...items, newItem];
 };
 
@@ -88,9 +88,9 @@ export const removeFromCart = (items: MockCartItem[], itemId: string): MockCartI
 export const updateCartItemQuantity = (
   items: MockCartItem[],
   itemId: string,
-  quantity: number
+  quantity: number,
 ): MockCartItem[] => {
-  return items.map((item) =>
-    item.id === itemId ? { ...item, quantity: Math.max(0, quantity) } : item
-  ).filter((item) => item.quantity > 0);
+  return items
+    .map((item) => (item.id === itemId ? { ...item, quantity: Math.max(0, quantity) } : item))
+    .filter((item) => item.quantity > 0);
 };

@@ -56,7 +56,7 @@ describe('Auth Store Index', () => {
 
     expect(indexExports).toHaveProperty('useAuthStore');
     expect(indexExports).toHaveProperty('useAuth');
-    
+
     // 타입 exports는 런타임에 존재하지 않으므로 함수만 확인
     expect(typeof indexExports.useAuthStore).toBe('function');
     expect(typeof indexExports.useAuth).toBe('function');

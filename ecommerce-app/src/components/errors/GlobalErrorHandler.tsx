@@ -9,7 +9,7 @@ export const GlobalErrorHandler: React.FC = () => {
   React.useEffect(() => {
     if (globalError) {
       const normalizedError = normalizeError(globalError);
-      
+
       // 401 에러 감지 시 새로고침
       if (normalizedError.statusCode === 401) {
         window.location.reload();

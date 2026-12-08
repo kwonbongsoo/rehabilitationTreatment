@@ -1,9 +1,9 @@
-import { FastifyInstance } from 'fastify'
+import { FastifyInstance } from 'fastify';
 
 declare module 'fastify' {
-    interface FastifyInstance {
-        diContainer: {
-            resolve<T>(key: string): T;
-        };
-    }
+  interface FastifyInstance {
+    diContainer: {
+      resolve<T>(key: string): T;
+    };
+  }
 }

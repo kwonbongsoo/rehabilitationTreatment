@@ -131,10 +131,7 @@ describe('포맷터 유틸리티', () => {
 
       const result = omitDeep(obj, ['password']);
       expect(result).toEqual({
-        users: [
-          { name: 'user1' },
-          { name: 'user2' },
-        ],
+        users: [{ name: 'user1' }, { name: 'user2' }],
       });
     });
   });

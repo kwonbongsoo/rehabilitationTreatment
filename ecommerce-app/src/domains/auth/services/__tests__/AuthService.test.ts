@@ -4,11 +4,7 @@
 import { AuthService } from '../AuthService';
 import { TokenService } from '../TokenService';
 import { AuthValidationService } from '../ValidationService';
-import type {
-  LoginRequest,
-  RegisterRequest,
-  ForgotPasswordRequest,
-} from '../../types/auth';
+import type { LoginRequest, RegisterRequest, ForgotPasswordRequest } from '../../types/auth';
 
 // Mock 의존성
 jest.mock('../TokenService');
@@ -46,11 +42,11 @@ describe('AuthService', () => {
       });
 
       expect(() => authService.login(validLoginRequest)).toThrow(
-        '로그인 로직은 서버 액션에서 처리됩니다.'
+        '로그인 로직은 서버 액션에서 처리됩니다.',
       );
 
       expect(mockValidationService.validateLoginCredentials).toHaveBeenCalledWith(
-        validLoginRequest
+        validLoginRequest,
       );
       expect(mockValidationService.validateLoginCredentials).toHaveBeenCalledTimes(1);
     });
@@ -63,7 +59,7 @@ describe('AuthService', () => {
 
       expect(() => authService.login(validLoginRequest)).toThrow(validationError);
       expect(mockValidationService.validateLoginCredentials).toHaveBeenCalledWith(
-        validLoginRequest
+        validLoginRequest,
       );
     });
   });
@@ -84,12 +80,10 @@ describe('AuthService', () => {
       });
 
       expect(() => authService.register(validRegisterRequest)).toThrow(
-        '회원가입 로직은 서버 액션에서 처리됩니다.'
+        '회원가입 로직은 서버 액션에서 처리됩니다.',
       );
 
-      expect(mockValidationService.validateRegisterForm).toHaveBeenCalledWith(
-        validRegisterRequest
-      );
+      expect(mockValidationService.validateRegisterForm).toHaveBeenCalledWith(validRegisterRequest);
       expect(mockValidationService.validateRegisterForm).toHaveBeenCalledTimes(1);
     });
 
@@ -100,9 +94,7 @@ describe('AuthService', () => {
       });
 
       expect(() => authService.register(validRegisterRequest)).toThrow(validationError);
-      expect(mockValidationService.validateRegisterForm).toHaveBeenCalledWith(
-        validRegisterRequest
-      );
+      expect(mockValidationService.validateRegisterForm).toHaveBeenCalledWith(validRegisterRequest);
     });
   });
 
@@ -118,11 +110,11 @@ describe('AuthService', () => {
       });
 
       expect(() => authService.forgotPassword(validForgotPasswordRequest)).toThrow(
-        '비밀번호 찾기 로직은 서버 액션에서 처리됩니다.'
+        '비밀번호 찾기 로직은 서버 액션에서 처리됩니다.',
       );
 
       expect(mockValidationService.validateForgotPasswordForm).toHaveBeenCalledWith(
-        validForgotPasswordRequest
+        validForgotPasswordRequest,
       );
       expect(mockValidationService.validateForgotPasswordForm).toHaveBeenCalledTimes(1);
     });
@@ -133,11 +125,9 @@ describe('AuthService', () => {
         throw validationError;
       });
 
-      expect(() => authService.forgotPassword(validForgotPasswordRequest)).toThrow(
-        validationError
-      );
+      expect(() => authService.forgotPassword(validForgotPasswordRequest)).toThrow(validationError);
       expect(mockValidationService.validateForgotPasswordForm).toHaveBeenCalledWith(
-        validForgotPasswordRequest
+        validForgotPasswordRequest,
       );
     });
   });
@@ -157,7 +147,7 @@ describe('AuthService 싱글톤', () => {
   it('authService 인스턴스가 올바르게 생성된다', () => {
     // authService는 AuthService.ts에서 export된 싱글톤 인스턴스
     const { authService } = require('../AuthService');
-    
+
     expect(authService).toBeInstanceOf(AuthService);
     expect(authService.tokens).toBeInstanceOf(TokenService);
     expect(authService.validation).toBeInstanceOf(AuthValidationService);

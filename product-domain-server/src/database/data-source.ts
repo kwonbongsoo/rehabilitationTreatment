@@ -1,10 +1,5 @@
 import { DataSource } from 'typeorm';
-import {
-  Product,
-  Category,
-  ProductOption,
-  ProductImage,
-} from '../entities/index';
+import { Product, Category, ProductOption, ProductImage } from '../entities/index';
 import * as dotenv from 'dotenv';
 
 dotenv.config();

@@ -5,14 +5,14 @@ import { useCategoryContext } from '@/domains/category/context/CategoryContext';
 import { ReactElement } from 'react';
 
 interface ProductFiltersRendererProps {
-  filterOptions: {
+  filterOptions: Array<{
     value: string;
     label: string;
-  }[];
-  sortOptions: {
+  }>;
+  sortOptions: Array<{
     value: string;
     label: string;
-  }[];
+  }>;
 }
 
 export default function ProductFiltersRenderer({

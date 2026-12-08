@@ -55,7 +55,6 @@ export class QueryProductDto {
   @IsBoolean()
   isFeatured?: boolean;
 
-
   @ApiPropertyOptional({
     description: '정렬 기준',
     example: 'createdAt',

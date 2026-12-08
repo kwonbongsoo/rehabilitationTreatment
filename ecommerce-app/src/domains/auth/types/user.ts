@@ -103,7 +103,7 @@ export interface UserPrivateInfo {
   phoneVerified: boolean;
   hasPassword: boolean;
   twoFactorEnabled: boolean;
-  authMethods: ('password' | 'google' | 'facebook' | 'apple')[];
+  authMethods: Array<'password' | 'google' | 'facebook' | 'apple'>;
   lastPasswordChangeAt?: string;
   passwordExpiresAt?: string;
   accountStatus: UserStatus;

@@ -2,11 +2,7 @@
  * Wishlist 도메인 상태 관리 (기존 코드 기반)
  */
 import { create } from 'zustand';
-import type {
-  WishlistState,
-  WishlistActions,
-  WishlistSummary,
-} from '../types/wishlist';
+import type { WishlistState, WishlistActions, WishlistSummary } from '../types/wishlist';
 import wishlistData from '@/mocks/wishlist-items.json';
 
 // Zustand 스토어 타입 (내부 구현 + 퍼블릭 인터페이스)

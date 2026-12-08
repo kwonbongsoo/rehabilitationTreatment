@@ -210,7 +210,7 @@ export default function ProductTypePage({ params }: ProductTypePageProps): React
 }
 
 // 정적 경로 생성 (선택사항)
-export function generateStaticParams(): { type: string }[] {
+export function generateStaticParams(): Array<{ type: string }> {
   return VALID_PRODUCT_TYPES.map((type) => ({
     type,
   }));

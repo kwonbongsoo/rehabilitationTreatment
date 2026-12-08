@@ -12,7 +12,7 @@
 /**
  * 에러 타입 열거형
  */
-/* eslint-disable no-unused-vars */
+
 export enum ErrorType {
   VALIDATION = 'validation',
   AUTHENTICATION = 'authentication',
@@ -21,7 +21,6 @@ export enum ErrorType {
   SERVER = 'server',
   UNKNOWN = 'unknown',
 }
-/* eslint-enable no-unused-vars */
 
 /**
  * 표준화된 에러 인터페이스
@@ -159,7 +158,6 @@ export class ErrorLogger {
     }
   }
 
-  // eslint-disable-next-line no-unused-vars
   private static sendToExternalLogger(_: StandardError): void {
     // TODO: 외부 로깅 서비스 (Sentry, LogRocket 등) 연동
     // 현재는 콘솔 로그만 출력
@@ -251,7 +249,10 @@ export class ErrorHandler {
 /**
  * 에러 처리 데코레이터 (함수 래핑용)
  */
-export function withErrorHandling<T extends (...args: readonly unknown[]) => unknown>(fn: T, context?: string): T {
+export function withErrorHandling<T extends (...args: readonly unknown[]) => unknown>(
+  fn: T,
+  context?: string,
+): T {
   return ((...args: Parameters<T>) => {
     try {
       const result = fn(...args);

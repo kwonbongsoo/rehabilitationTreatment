@@ -22,7 +22,7 @@ export interface BaseUIComponent {
 export interface BannerComponent extends BaseUIComponent {
   type: 'banner';
   data: {
-    slides: {
+    slides: Array<{
       id: number;
       src: string;
       alt: string;
@@ -30,7 +30,7 @@ export interface BannerComponent extends BaseUIComponent {
       title?: string;
       description?: string;
       backgroundColor?: string;
-    }[];
+    }>;
   };
 }
 
@@ -76,14 +76,14 @@ export interface PromotionComponent extends BaseUIComponent {
 export interface ReviewsComponent extends BaseUIComponent {
   type: 'reviews';
   data: {
-    reviews: {
+    reviews: Array<{
       id: number;
       name: string;
       initials: string;
       rating: number;
       text: string;
       product: string;
-    }[];
+    }>;
   };
 }
 
@@ -91,11 +91,11 @@ export interface ReviewsComponent extends BaseUIComponent {
 export interface BrandsComponent extends BaseUIComponent {
   type: 'brands';
   data: {
-    logos: {
+    logos: Array<{
       id: number;
       name: string;
       image?: string;
-    }[];
+    }>;
   };
 }
 
@@ -103,7 +103,7 @@ export interface BrandsComponent extends BaseUIComponent {
 export interface CategoryGridComponent extends BaseUIComponent {
   type: 'categoryGrid';
   data: {
-    categories: {
+    categories: Array<{
       id: number;
       link: string;
       name: string;
@@ -112,7 +112,7 @@ export interface CategoryGridComponent extends BaseUIComponent {
       order: number;
       isActive: boolean;
       products: Product[];
-    }[];
+    }>;
   };
 }
 
@@ -120,14 +120,14 @@ export interface CategoryGridComponent extends BaseUIComponent {
 export interface ProductFiltersComponent extends BaseUIComponent {
   type: 'productFilters';
   data: {
-    filterOptions: {
+    filterOptions: Array<{
       value: string;
       label: string;
-    }[];
-    sortOptions: {
+    }>;
+    sortOptions: Array<{
       value: string;
       label: string;
-    }[];
+    }>;
   };
 }
 

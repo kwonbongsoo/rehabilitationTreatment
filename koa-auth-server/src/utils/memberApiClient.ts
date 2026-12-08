@@ -116,7 +116,7 @@ export class MemberApiClient {
     // BaseError (공통 HttpClient 에러) 처리
     if (error instanceof BaseError) {
       const statusCode = error.statusCode || 500;
-      let message = error.message;
+      const message = error.message;
 
       // ErrorCode에 따른 처리
       switch (error.code) {

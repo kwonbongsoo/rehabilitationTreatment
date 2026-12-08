@@ -52,7 +52,7 @@ async function startServer() {
       const { metrics } = require('/app/monitoring/bff-metrics.js');
       const intervalId = metrics.startEventLoopLagMeasurement('bff-server', 5000);
       console.log('📈 BFF Server Event Loop Lag 측정 시작됨');
-      
+
       // 서버 종료시 interval 정리
       process.on('SIGTERM', () => {
         if (intervalId) clearInterval(intervalId);

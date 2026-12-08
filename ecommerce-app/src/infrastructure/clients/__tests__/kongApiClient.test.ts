@@ -1,14 +1,13 @@
 // Mock the HttpClient before importing anything
 jest.mock('@ecommerce/common', () => ({
-  HttpClient: jest.fn().mockImplementation(function(this: any) {
+  HttpClient: jest.fn().mockImplementation(function (this: any) {
     this.get = jest.fn();
     this.post = jest.fn();
     return this;
   }),
 }));
 
-import { KongApiClient } from '../kongApiClient';
-import kongApiClient from '../kongApiClient';
+import kongApiClient, { KongApiClient } from '../kongApiClient';
 import { HttpClient } from '@ecommerce/common';
 
 // Get mock functions after import
@@ -26,19 +25,19 @@ describe('KongApiClient', () => {
     jest.clearAllMocks();
     // Reset environment variables
     process.env = { ...originalEnv };
-    
+
     // Get fresh mock functions
     mockGet = jest.fn();
     mockPost = jest.fn();
-    
+
     // Create a proper mock instance
     mockHttpClient = {
       get: mockGet,
       post: mockPost,
     };
-    
+
     // Update the mock implementation to return the mock instance
-    MockedHttpClient.mockImplementation(function(this: any) {
+    MockedHttpClient.mockImplementation(function (this: any) {
       Object.assign(this, mockHttpClient);
       return this;
     });

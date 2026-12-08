@@ -5,7 +5,7 @@ import styles from '@/styles/home/Reviews.module.css';
 
 interface ReviewsProps {
   title?: string;
-  reviews: {
+  reviews: Array<{
     id: number;
     name: string;
     initials: string;
@@ -13,7 +13,7 @@ interface ReviewsProps {
     text: string;
     product: string;
     avatar?: string; // 리뷰어 아바타 이미지 URL (선택적)
-  }[];
+  }>;
 }
 
 export default function Reviews({ title, reviews }: ReviewsProps): ReactElement {

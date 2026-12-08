@@ -6,14 +6,13 @@
  */
 'use client';
 
-import { RegisterRequest } from '@/domains/auth/types/auth';
+import { RegisterRequest, RegisterFormData } from '@/domains/auth/types/auth';
 import { ErrorHandler } from '@/utils/errorHandling';
 import { NotificationManager } from '@/utils/notifications';
 import { useRouter } from 'next/navigation';
 import { useCallback, useMemo } from 'react';
 import { register as registerAction } from '@/domains/auth/services';
 import { useIdempotentMutation } from '@/hooks/useIdempotentMutation';
-import { RegisterFormData } from '../types/auth';
 import { REGISTER_CONSTANTS } from '../constants/registerConstants';
 
 /**

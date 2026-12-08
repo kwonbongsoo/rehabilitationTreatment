@@ -116,7 +116,7 @@ export default function CollectionPage({ params }: CollectionPageProps): ReactEl
 }
 
 // 정적 경로 생성
-export function generateStaticParams(): { collection: string }[] {
+export function generateStaticParams(): Array<{ collection: string }> {
   return VALID_COLLECTIONS.map((collection) => ({
     collection,
   }));

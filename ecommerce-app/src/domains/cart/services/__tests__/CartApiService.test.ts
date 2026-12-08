@@ -1,6 +1,6 @@
 /**
  * CartApiService 테스트
- * 
+ *
  * 장바구니 API 통신 로직을 테스트합니다.
  * 사이드이펙트 방지를 위해 fetch를 모킹합니다.
  */
@@ -114,7 +114,7 @@ describe('CartApiService', () => {
       mockFetch.mockResolvedValue(mockResponse);
 
       await expect(CartApiService.getProductInfo('nonexistent')).rejects.toThrow(
-        '상품 정보를 가져올 수 없습니다.'
+        '상품 정보를 가져올 수 없습니다.',
       );
 
       expect(mockFetch).toHaveBeenCalledWith('/api/products/nonexistent');
@@ -180,7 +180,7 @@ describe('CartApiService', () => {
       mockFetch.mockResolvedValue(mockResponse);
 
       await expect(CartApiService.syncCart(mockCartItems)).rejects.toThrow(
-        '장바구니 동기화에 실패했습니다.'
+        '장바구니 동기화에 실패했습니다.',
       );
     });
 
@@ -231,7 +231,7 @@ describe('CartApiService', () => {
       mockFetch.mockResolvedValue(mockResponse);
 
       await expect(CartApiService.processCheckout(mockCheckoutRequest)).rejects.toThrow(
-        '주문 처리에 실패했습니다.'
+        '주문 처리에 실패했습니다.',
       );
     });
 
@@ -244,7 +244,7 @@ describe('CartApiService', () => {
       mockFetch.mockResolvedValue(mockResponse);
 
       await expect(CartApiService.processCheckout(mockCheckoutRequest)).rejects.toThrow(
-        '주문 처리에 실패했습니다.'
+        '주문 처리에 실패했습니다.',
       );
     });
 
@@ -304,7 +304,7 @@ describe('CartApiService', () => {
       mockFetch.mockResolvedValue(mockResponse);
 
       await expect(CartApiService.applyCoupon('INVALID', mockCartItems)).rejects.toThrow(
-        '쿠폰 적용에 실패했습니다.'
+        '쿠폰 적용에 실패했습니다.',
       );
     });
 
@@ -317,7 +317,7 @@ describe('CartApiService', () => {
       mockFetch.mockResolvedValue(mockResponse);
 
       await expect(CartApiService.applyCoupon('EXPIRED', mockCartItems)).rejects.toThrow(
-        '쿠폰 적용에 실패했습니다.'
+        '쿠폰 적용에 실패했습니다.',
       );
     });
 
@@ -330,7 +330,7 @@ describe('CartApiService', () => {
       mockFetch.mockResolvedValue(mockResponse);
 
       await expect(CartApiService.applyCoupon('', mockCartItems)).rejects.toThrow(
-        '쿠폰 적용에 실패했습니다.'
+        '쿠폰 적용에 실패했습니다.',
       );
 
       expect(mockFetch).toHaveBeenCalledWith('/api/cart/coupon', {
@@ -370,8 +370,12 @@ describe('CartApiService', () => {
 
       await expect(CartApiService.getProductInfo('123')).rejects.toThrow('Connection refused');
       await expect(CartApiService.syncCart(mockCartItems)).rejects.toThrow('Connection refused');
-      await expect(CartApiService.processCheckout(mockCheckoutRequest)).rejects.toThrow('Connection refused');
-      await expect(CartApiService.applyCoupon('TEST', mockCartItems)).rejects.toThrow('Connection refused');
+      await expect(CartApiService.processCheckout(mockCheckoutRequest)).rejects.toThrow(
+        'Connection refused',
+      );
+      await expect(CartApiService.applyCoupon('TEST', mockCartItems)).rejects.toThrow(
+        'Connection refused',
+      );
     });
 
     it('응답 JSON 파싱 실패시 원본 에러를 던져야 한다', async () => {
@@ -385,8 +389,12 @@ describe('CartApiService', () => {
 
       await expect(CartApiService.getProductInfo('123')).rejects.toThrow('Invalid JSON');
       await expect(CartApiService.syncCart(mockCartItems)).rejects.toThrow('Invalid JSON');
-      await expect(CartApiService.processCheckout(mockCheckoutRequest)).rejects.toThrow('Invalid JSON');
-      await expect(CartApiService.applyCoupon('TEST', mockCartItems)).rejects.toThrow('Invalid JSON');
+      await expect(CartApiService.processCheckout(mockCheckoutRequest)).rejects.toThrow(
+        'Invalid JSON',
+      );
+      await expect(CartApiService.applyCoupon('TEST', mockCartItems)).rejects.toThrow(
+        'Invalid JSON',
+      );
     });
   });
 
@@ -425,15 +433,15 @@ describe('CartApiService', () => {
       await CartApiService.applyCoupon('TEST', []).catch(() => {});
 
       const calls = mockFetch.mock.calls;
-      
+
       // syncCart 호출
       expect(calls[0]?.[1]?.headers).toEqual({ 'Content-Type': 'application/json' });
       expect(calls[0]?.[1]?.method).toBe('POST');
-      
+
       // processCheckout 호출
       expect(calls[1]?.[1]?.headers).toEqual({ 'Content-Type': 'application/json' });
       expect(calls[1]?.[1]?.method).toBe('POST');
-      
+
       // applyCoupon 호출
       expect(calls[2]?.[1]?.headers).toEqual({ 'Content-Type': 'application/json' });
       expect(calls[2]?.[1]?.method).toBe('POST');

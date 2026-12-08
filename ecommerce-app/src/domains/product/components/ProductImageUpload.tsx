@@ -57,10 +57,9 @@ export function ProductImageUpload({
         </div>
         <div className={styles.imageInfo}>
           <p className={styles.imageHint}>
-            최대 5개의 이미지를 업로드할 수 있습니다. 
-            (파일당 최대 10MB, 압축 후 2MB 이하)
+            최대 5개의 이미지를 업로드할 수 있습니다. (파일당 최대 10MB, 압축 후 2MB 이하)
           </p>
-          
+
           {isCompressing && (
             <div className={styles.compressionStatus}>
               <span>이미지 압축 중...</span>
@@ -72,10 +71,7 @@ export function ProductImageUpload({
                       <div key={key} className={styles.progressItem}>
                         <span className={styles.fileName}>{fileName}</span>
                         <div className={styles.progressBar}>
-                          <div 
-                            className={styles.progressFill}
-                            style={{ width: `${progress}%` }}
-                          />
+                          <div className={styles.progressFill} style={{ width: `${progress}%` }} />
                         </div>
                         <span className={styles.progressText}>{progress}%</span>
                       </div>
@@ -85,10 +81,11 @@ export function ProductImageUpload({
               )}
             </div>
           )}
-          
+
           {images.length > 0 && (
             <div className={styles.sizeInfo}>
-              총 용량: {(images.reduce((total, file) => total + file.size / 1024 / 1024, 0)).toFixed(1)}MB
+              총 용량:{' '}
+              {images.reduce((total, file) => total + file.size / 1024 / 1024, 0).toFixed(1)}MB
             </div>
           )}
         </div>

@@ -1,11 +1,10 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef, ReactElement } from 'react';
+import React, { useState, useEffect, useCallback, useRef, ReactElement } from 'react';
 import Link from 'next/link';
 import OptimizedImageNext from '@/components/common/OptimizedImageNext';
 import styles from '@/styles/home/Banner.module.css';
 import { BannerProps, DEFAULT_BANNER_CONFIG } from '@/types/banner.types';
-import React from 'react';
 
 export default function Banner({
   slides,

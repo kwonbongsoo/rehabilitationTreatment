@@ -24,7 +24,6 @@ function buildCdnUrl(src: string, width?: number, height?: number, format?: stri
   return `${cdnDomain}/?${params.toString()}`;
 }
 
-
 export default function OptimizedImage({
   src,
   fallbackSrc = 'https://www.kbs-cdn.shop/image/placeholder.webp',
@@ -37,12 +36,12 @@ export default function OptimizedImage({
 }: OptimizedImageProps): ReactElement {
   const w = width ? Number(width) : 500;
   const h = height ? Number(height) : 500;
-  
+
   // Build URLs for different formats
   const avifSrc = buildCdnUrl(src, w, h, 'avif');
   const webpSrc = buildCdnUrl(src, w, h, 'webp');
   const jpgSrc = buildCdnUrl(src, w, h, 'jpeg');
-  
+
   const optimizedFallbackSrc = buildCdnUrl(fallbackSrc, w, h, 'webp');
   const [hasError, setHasError] = useState(false);
 
@@ -71,7 +70,7 @@ export default function OptimizedImage({
     <picture>
       <source srcSet={avifSrc} type="image/avif" />
       <source srcSet={webpSrc} type="image/webp" />
-      <img 
+      <img
         src={jpgSrc}
         width={width}
         height={height}

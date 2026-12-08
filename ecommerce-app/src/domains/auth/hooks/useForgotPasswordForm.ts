@@ -5,10 +5,12 @@
  * 비밀번호 찾기 특화 로직만 유지
  */
 import { useState } from 'react';
-import { authValidationService } from '@/domains/auth/services';
+import {
+  authValidationService,
+  forgotPassword as forgotPasswordAction,
+} from '@/domains/auth/services';
 import { ErrorHandler } from '@/utils/errorHandling';
 import { useCallback } from 'react';
-import { forgotPassword as forgotPasswordAction } from '@/domains/auth/services';
 import { ForgotPasswordRequest } from '@/domains/auth/types/auth';
 
 /**

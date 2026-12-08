@@ -1,6 +1,6 @@
 /**
  * useProductOptions 훅 테스트
- * 
+ *
  * 상품 옵션 관리 로직을 테스트합니다.
  * 사이드이펙트 방지를 위해 독립적인 테스트 환경을 구성합니다.
  */
@@ -98,11 +98,11 @@ describe('useProductOptions', () => {
       act(() => {
         result.current.addOption();
       });
-      
+
       act(() => {
         result.current.addOption();
       });
-      
+
       act(() => {
         result.current.addOption();
       });
@@ -313,7 +313,7 @@ describe('useProductOptions', () => {
       act(() => {
         result.current.resetOptions();
       });
-      
+
       act(() => {
         result.current.addOption();
       });

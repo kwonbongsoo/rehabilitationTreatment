@@ -5,11 +5,10 @@
  * useIdempotentMutation을 활용하여 로그인 요청에 멱등성 보장
  */
 import { LoginRequest } from '../types/auth';
-import { authValidationService } from '@/domains/auth/services';
+import { authValidationService, login as loginAction } from '@/domains/auth/services';
 import { ErrorHandler } from '@/utils/errorHandling';
 import { NotificationManager } from '@/utils/notifications';
 import { useCallback, useMemo } from 'react';
-import { login as loginAction } from '@/domains/auth/services';
 import { useIdempotentMutation } from '@/hooks/useIdempotentMutation';
 
 /**

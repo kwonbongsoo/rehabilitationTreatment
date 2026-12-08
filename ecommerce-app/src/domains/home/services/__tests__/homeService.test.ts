@@ -1,6 +1,6 @@
 /**
  * HomeService 테스트
- * 
+ *
  * 홈페이지 데이터 서비스 로직을 테스트합니다.
  * 사이드이펙트 방지를 위해 외부 API 클라이언트를 모킹합니다.
  */
@@ -108,7 +108,7 @@ describe('HomeService', () => {
 
       const customHeaders = {
         'X-Custom-Header': 'test-value',
-        'Authorization': 'Bearer token123',
+        Authorization: 'Bearer token123',
       };
 
       mockKongApiClient.getHomePageData.mockResolvedValue(mockApiResponse);
@@ -191,41 +191,29 @@ describe('HomeService', () => {
       const apiError = new Error('API Error: 500 Internal Server Error');
       mockKongApiClient.getHomePageData.mockRejectedValue(apiError);
 
-      await expect(homeService.getHomePageData()).rejects.toThrow(
-        'Failed to fetch home page data'
-      );
+      await expect(homeService.getHomePageData()).rejects.toThrow('Failed to fetch home page data');
 
-      expect(mockConsoleError).toHaveBeenCalledWith(
-        'Failed to fetch home page data:',
-        apiError
-      );
+      expect(mockConsoleError).toHaveBeenCalledWith('Failed to fetch home page data:', apiError);
     });
 
     it('401 인증 에러도 적절히 처리해야 한다', async () => {
       const authError = new Error('Unauthorized');
       mockKongApiClient.getHomePageData.mockRejectedValue(authError);
 
-      await expect(homeService.getHomePageData()).rejects.toThrow(
-        'Failed to fetch home page data'
-      );
+      await expect(homeService.getHomePageData()).rejects.toThrow('Failed to fetch home page data');
 
-      expect(mockConsoleError).toHaveBeenCalledWith(
-        'Failed to fetch home page data:',
-        authError
-      );
+      expect(mockConsoleError).toHaveBeenCalledWith('Failed to fetch home page data:', authError);
     });
 
     it('네트워크 에러도 적절히 처리해야 한다', async () => {
       const networkError = new Error('Network Error');
       mockKongApiClient.getHomePageData.mockRejectedValue(networkError);
 
-      await expect(homeService.getHomePageData()).rejects.toThrow(
-        'Failed to fetch home page data'
-      );
+      await expect(homeService.getHomePageData()).rejects.toThrow('Failed to fetch home page data');
 
       expect(mockConsoleError).toHaveBeenCalledWith(
         'Failed to fetch home page data:',
-        networkError
+        networkError,
       );
     });
 
@@ -233,35 +221,26 @@ describe('HomeService', () => {
       const timeoutError = new Error('Request timeout');
       mockKongApiClient.getHomePageData.mockRejectedValue(timeoutError);
 
-      await expect(homeService.getHomePageData()).rejects.toThrow(
-        'Failed to fetch home page data'
-      );
+      await expect(homeService.getHomePageData()).rejects.toThrow('Failed to fetch home page data');
     });
 
     it('문자열 에러도 적절히 처리해야 한다', async () => {
       mockKongApiClient.getHomePageData.mockRejectedValue('String error');
 
-      await expect(homeService.getHomePageData()).rejects.toThrow(
-        'Failed to fetch home page data'
-      );
+      await expect(homeService.getHomePageData()).rejects.toThrow('Failed to fetch home page data');
 
       expect(mockConsoleError).toHaveBeenCalledWith(
         'Failed to fetch home page data:',
-        'String error'
+        'String error',
       );
     });
 
     it('null 에러도 적절히 처리해야 한다', async () => {
       mockKongApiClient.getHomePageData.mockRejectedValue(null);
 
-      await expect(homeService.getHomePageData()).rejects.toThrow(
-        'Failed to fetch home page data'
-      );
+      await expect(homeService.getHomePageData()).rejects.toThrow('Failed to fetch home page data');
 
-      expect(mockConsoleError).toHaveBeenCalledWith(
-        'Failed to fetch home page data:',
-        null
-      );
+      expect(mockConsoleError).toHaveBeenCalledWith('Failed to fetch home page data:', null);
     });
   });
 
@@ -371,14 +350,12 @@ describe('HomeService', () => {
       mockKongApiClient.getHomePageData.mockResolvedValue(mockApiResponse);
 
       // 여러 번 호출
-      const promises = Array.from({ length: 10 }, () => 
-        homeService.getHomePageData()
-      );
+      const promises = Array.from({ length: 10 }, () => homeService.getHomePageData());
 
       const results = await Promise.all(promises);
 
       // 모든 결과가 동일해야 함
-      results.forEach(result => {
+      results.forEach((result) => {
         expect(result).toEqual({
           components: mockComponentsData,
         });
@@ -389,13 +366,9 @@ describe('HomeService', () => {
 
     it('에러 발생 후에도 정상적으로 재호출할 수 있어야 한다', async () => {
       // 첫 번째 호출 - 실패
-      mockKongApiClient.getHomePageData.mockRejectedValueOnce(
-        new Error('First call failed')
-      );
+      mockKongApiClient.getHomePageData.mockRejectedValueOnce(new Error('First call failed'));
 
-      await expect(homeService.getHomePageData()).rejects.toThrow(
-        'Failed to fetch home page data'
-      );
+      await expect(homeService.getHomePageData()).rejects.toThrow('Failed to fetch home page data');
 
       // 두 번째 호출 - 성공
       const mockApiResponse = {
