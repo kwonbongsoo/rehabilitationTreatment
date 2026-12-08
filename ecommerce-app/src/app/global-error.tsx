@@ -81,6 +81,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps): ReactEl
               >
                 페이지 새로고침
               </button>
+              {/* 루트 레이아웃이 깨진 상태라 클라이언트 라우팅 대신 전체 새로고침으로 이동한다 */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
                 href="/"
                 className="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"

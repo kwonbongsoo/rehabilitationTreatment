@@ -3,8 +3,8 @@ import { BaseError, ErrorCode } from '../middlewares/errorMiddleware';
 import { RedisClient, redis } from '../utils/redisClient';
 
 export class SessionService {
-  private redisClient: RedisClient;
   private static instance: SessionService;
+  private redisClient: RedisClient;
 
   constructor() {
     try {

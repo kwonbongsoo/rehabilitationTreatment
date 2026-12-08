@@ -25,8 +25,8 @@ export async function getSessionInfo(): Promise<SessionInfoActionResult> {
     });
 
     const result = (await handleApiServerActionResponse(response)) as ProxySessionInfoResponse;
-    const { access_token: _access_token, ...data } = result.data;
-    void _access_token;
+    const { access_token: _accessToken, ...data } = result.data;
+    void _accessToken;
     return {
       success: true,
       data,

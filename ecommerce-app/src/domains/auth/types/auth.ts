@@ -174,9 +174,8 @@ export interface VerifyEmailRequest {
 /**
  * 로그아웃 요청 모델
  */
-export interface LogoutRequest {
-  // 필요시 추가
-}
+// 필요시 필드 추가
+export type LogoutRequest = Record<string, never>;
 
 /**
  * 로그아웃 응답 모델

@@ -15,6 +15,7 @@ import bcrypt from 'bcryptjs';
 
 export class MemberService implements IMemberService {
   private static instance: MemberService;
+
   private constructor(private readonly prisma: PrismaClient) {}
 
   public static getInstance(prisma?: PrismaClient): MemberService {
@@ -25,119 +26,6 @@ export class MemberService implements IMemberService {
       MemberService.instance = new MemberService(prisma);
     }
     return MemberService.instance;
-  }
-
-  // ===== 유틸리티 함수 (코드 상단으로 이동) =====
-  private async hashPassword(password: string): Promise<string> {
-    return await bcrypt.hash(password, 10);
-  }
-
-  private async comparePasswords(plainPassword: string, hashedPassword: string): Promise<boolean> {
-    return await bcrypt.compare(plainPassword, hashedPassword);
-  }
-
-  private isValidEmail(email: string): boolean {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  }
-
-  // 중복 검증 로직을 추출한 유틸리티 메서드
-  private validateField(
-    value: string | undefined,
-    minLength: number,
-    fieldName: string,
-    errors: Record<string, string>,
-    required = false,
-  ): void {
-    if (value === undefined) {
-      if (required) {
-        errors[fieldName.toLowerCase()] = `${fieldName} is required`;
-      }
-      return;
-    }
-
-    if (value.length < minLength) {
-      errors[fieldName.toLowerCase()] = `${fieldName} must be at least ${minLength} characters`;
-    }
-  }
-
-  // ===== 검증 메서드 =====
-  private validateCreateMember(data: MemberInput): void {
-    const validationErrors: Record<string, string> = {};
-
-    this.validateField(data.id, Constants.VALIDATION.MIN_ID_LENGTH, 'ID', validationErrors, true);
-    this.validateField(
-      data.name,
-      Constants.VALIDATION.MIN_NAME_LENGTH,
-      'Name',
-      validationErrors,
-      true,
-    );
-    this.validateField(
-      data.password,
-      Constants.VALIDATION.MIN_PASSWORD_LENGTH,
-      'Password',
-      validationErrors,
-      true,
-    );
-
-    if (!data.email) {
-      validationErrors.email = 'Email is required';
-    } else if (!this.isValidEmail(data.email)) {
-      validationErrors.email = 'Invalid email format';
-    }
-
-    if (Object.keys(validationErrors).length > 0) {
-      throw new ValidationError('Validation failed', validationErrors);
-    }
-  }
-
-  private validateUpdateMember(data: Partial<MemberInput>): void {
-    const validationErrors: Record<string, string> = {};
-
-    this.validateField(data.id, Constants.VALIDATION.MIN_ID_LENGTH, 'ID', validationErrors);
-    this.validateField(data.name, Constants.VALIDATION.MIN_NAME_LENGTH, 'Name', validationErrors);
-    this.validateField(
-      data.password,
-      Constants.VALIDATION.MIN_PASSWORD_LENGTH,
-      'Password',
-      validationErrors,
-    );
-
-    if (data.email !== undefined && !this.isValidEmail(data.email)) {
-      validationErrors.email = 'Invalid email format';
-    }
-
-    if (Object.keys(validationErrors).length > 0) {
-      throw new ValidationError('Validation failed', validationErrors);
-    }
-  }
-
-  private validatePasswordChange(newPassword: string): void {
-    const validationErrors: Record<string, string> = {};
-
-    this.validateField(
-      newPassword,
-      Constants.VALIDATION.MIN_PASSWORD_LENGTH,
-      'New password',
-      validationErrors,
-      true,
-    );
-
-    if (Object.keys(validationErrors).length > 0) {
-      throw new ValidationError('Validation failed', validationErrors);
-    }
-  }
-
-  private validateCredentials(id: string, password: string): void {
-    if (
-      typeof id !== 'string' ||
-      typeof password !== 'string' ||
-      id.trim().length === 0 ||
-      password.trim().length === 0
-    ) {
-      throw new ValidationError('Both ID and password are required');
-    }
   }
 
   async init() {
@@ -156,46 +44,43 @@ export class MemberService implements IMemberService {
   async create(data: MemberInput): Promise<MemberOutput> {
     const startTime = Date.now();
 
-    try {
-      // 1. 비즈니스 규칙 검증
-      this.validateCreateMember(data);
+    // 1. 비즈니스 규칙 검증
+    this.validateCreateMember(data);
 
-      // 트랜잭션으로 중복 검증과 생성을 원자적으로 처리
-      const result = await this.prisma.$transaction(async (tx) => {
-        // 2. 이메일과 ID 중복 확인 (단일 쿼리로 최적화)
-        const [existingEmail, existingId] = await Promise.all([
-          tx.member.findUnique({ where: { email: data.email } }),
-          tx.member.findUnique({ where: { id: data.id } }),
-        ]);
+    // 트랜잭션으로 중복 검증과 생성을 원자적으로 처리
+    const result = await this.prisma.$transaction(async (tx) => {
+      // 2. 이메일과 ID 중복 확인 (단일 쿼리로 최적화)
+      const [existingEmail, existingId] = await Promise.all([
+        tx.member.findUnique({ where: { email: data.email } }),
+        tx.member.findUnique({ where: { id: data.id } }),
+      ]);
 
-        // 3. 중복 검증
-        if (existingEmail) {
-          throw new DuplicateValueError('Email');
-        }
+      // 3. 중복 검증
+      if (existingEmail) {
+        throw new DuplicateValueError('Email');
+      }
 
-        if (existingId) {
-          throw new DuplicateValueError('ID');
-        }
+      if (existingId) {
+        throw new DuplicateValueError('ID');
+      }
 
-        // 4. 비밀번호 해싱
-        const hashedPassword = await this.hashPassword(data.password);
+      // 4. 비밀번호 해싱
+      const hashedPassword = await this.hashPassword(data.password);
 
-        // 5. 멤버 생성
-        return await tx.member.create({
-          data: {
-            ...data,
-            password: hashedPassword,
-          },
-        });
+      // 5. 멤버 생성
+      return await tx.member.create({
+        data: {
+          ...data,
+          password: hashedPassword,
+        },
       });
+    });
 
-      // ✅ 성공 메트릭 기록은 app 레벨에서 처리됩니다.
+    // ✅ 성공 메트릭 기록은 app 레벨에서 처리됩니다.
 
-      return result;
-    } catch (error) {
-      // ❌ 실패 메트릭 기록은 app 레벨에서 처리됩니다.
-      throw error;
-    }
+    // ❌ 실패 메트릭 기록도 app 레벨에서 처리되므로 오류는 그대로 전파합니다.
+
+    return result;
   }
 
   async findById(id: string): Promise<MemberOutput> {
@@ -379,5 +264,118 @@ export class MemberService implements IMemberService {
 
   async countAll(): Promise<number> {
     return await this.prisma.member.count();
+  }
+
+  // ===== 유틸리티 함수 (코드 상단으로 이동) =====
+  private async hashPassword(password: string): Promise<string> {
+    return await bcrypt.hash(password, 10);
+  }
+
+  private async comparePasswords(plainPassword: string, hashedPassword: string): Promise<boolean> {
+    return await bcrypt.compare(plainPassword, hashedPassword);
+  }
+
+  private isValidEmail(email: string): boolean {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
+
+  // 중복 검증 로직을 추출한 유틸리티 메서드
+  private validateField(
+    value: string | undefined,
+    minLength: number,
+    fieldName: string,
+    errors: Record<string, string>,
+    required = false,
+  ): void {
+    if (value === undefined) {
+      if (required) {
+        errors[fieldName.toLowerCase()] = `${fieldName} is required`;
+      }
+      return;
+    }
+
+    if (value.length < minLength) {
+      errors[fieldName.toLowerCase()] = `${fieldName} must be at least ${minLength} characters`;
+    }
+  }
+
+  // ===== 검증 메서드 =====
+  private validateCreateMember(data: MemberInput): void {
+    const validationErrors: Record<string, string> = {};
+
+    this.validateField(data.id, Constants.VALIDATION.MIN_ID_LENGTH, 'ID', validationErrors, true);
+    this.validateField(
+      data.name,
+      Constants.VALIDATION.MIN_NAME_LENGTH,
+      'Name',
+      validationErrors,
+      true,
+    );
+    this.validateField(
+      data.password,
+      Constants.VALIDATION.MIN_PASSWORD_LENGTH,
+      'Password',
+      validationErrors,
+      true,
+    );
+
+    if (!data.email) {
+      validationErrors.email = 'Email is required';
+    } else if (!this.isValidEmail(data.email)) {
+      validationErrors.email = 'Invalid email format';
+    }
+
+    if (Object.keys(validationErrors).length > 0) {
+      throw new ValidationError('Validation failed', validationErrors);
+    }
+  }
+
+  private validateUpdateMember(data: Partial<MemberInput>): void {
+    const validationErrors: Record<string, string> = {};
+
+    this.validateField(data.id, Constants.VALIDATION.MIN_ID_LENGTH, 'ID', validationErrors);
+    this.validateField(data.name, Constants.VALIDATION.MIN_NAME_LENGTH, 'Name', validationErrors);
+    this.validateField(
+      data.password,
+      Constants.VALIDATION.MIN_PASSWORD_LENGTH,
+      'Password',
+      validationErrors,
+    );
+
+    if (data.email !== undefined && !this.isValidEmail(data.email)) {
+      validationErrors.email = 'Invalid email format';
+    }
+
+    if (Object.keys(validationErrors).length > 0) {
+      throw new ValidationError('Validation failed', validationErrors);
+    }
+  }
+
+  private validatePasswordChange(newPassword: string): void {
+    const validationErrors: Record<string, string> = {};
+
+    this.validateField(
+      newPassword,
+      Constants.VALIDATION.MIN_PASSWORD_LENGTH,
+      'New password',
+      validationErrors,
+      true,
+    );
+
+    if (Object.keys(validationErrors).length > 0) {
+      throw new ValidationError('Validation failed', validationErrors);
+    }
+  }
+
+  private validateCredentials(id: string, password: string): void {
+    if (
+      typeof id !== 'string' ||
+      typeof password !== 'string' ||
+      id.trim().length === 0 ||
+      password.trim().length === 0
+    ) {
+      throw new ValidationError('Both ID and password are required');
+    }
   }
 }

@@ -2,22 +2,6 @@ import type { TokenData } from '../types';
 import { config } from '../config';
 
 export class CookieUtils {
-  private isProduction(): boolean {
-    return config.nodeEnv === 'production';
-  }
-
-  private getCookieOptions(maxAge: number): string {
-    const options = [
-      'HttpOnly',
-      'Path=/',
-      'SameSite=Strict',
-      ...(this.isProduction() ? ['Secure'] : []),
-      `Max-Age=${maxAge}`,
-    ];
-
-    return options.join('; ');
-  }
-
   setTokenCookies(response: Response, tokenData: TokenData): Response {
     const cookieOptions = this.getCookieOptions(tokenData.maxAge);
 
@@ -55,6 +39,22 @@ export class CookieUtils {
       }
     }
     return null;
+  }
+
+  private isProduction(): boolean {
+    return config.nodeEnv === 'production';
+  }
+
+  private getCookieOptions(maxAge: number): string {
+    const options = [
+      'HttpOnly',
+      'Path=/',
+      'SameSite=Strict',
+      ...(this.isProduction() ? ['Secure'] : []),
+      `Max-Age=${maxAge}`,
+    ];
+
+    return options.join('; ');
   }
 }
 

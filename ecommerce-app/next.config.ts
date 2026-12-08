@@ -70,6 +70,8 @@ const nextConfig: NextConfig = {
 
     // 번들 분석용 (환경변수로 활성화)
     if (process.env.ANALYZE === 'true') {
+      // ANALYZE=true 일 때만 필요한 개발 의존성이라 조건부로 불러온다.
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
       config.plugins.push(
         new BundleAnalyzerPlugin({

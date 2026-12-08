@@ -24,7 +24,7 @@ function recordMetric(
   const now = Date.now();
 
   switch (type) {
-    case 'request':
+    case 'request': {
       // 기존 요청 카운터
       metricsStore.requests.set(key, (metricsStore.requests.get(key) || 0) + 1);
 
@@ -52,6 +52,7 @@ function recordMetric(
         }
       }
       break;
+    }
     case 'response_time':
       if (value !== undefined) {
         const times = metricsStore.responseTime.get(key) || [];

@@ -39,6 +39,86 @@ class HomePageService {
     }
   }
 
+  // 메인 메서드: 모든 데이터를 변환하여 홈페이지 데이터 반환
+  public async getHomePageData() {
+    try {
+      // Product domain에서 데이터 가져오기
+      const [rawBanners, domainCategories, products, rawPromotions, rawReviews] = await Promise.all(
+        [
+          this.getRawBannerData(),
+          this.getCategoriesFromProductDomain(),
+          this.getProductsFromProductDomain(),
+          this.getRawPromotionData(),
+          this.getRawReviewData(),
+        ],
+      );
+
+      const components = [];
+
+      // 배너 컴포넌트
+      const bannerComponent = this.transformBannerData(rawBanners);
+      if (bannerComponent.data.slides.length > 0) {
+        components.push(bannerComponent);
+      }
+
+      // 카테고리 컴포넌트
+      const categoryComponent = this.transformCategoryData(domainCategories);
+      if (categoryComponent.data.categories.length > 0) {
+        components.push(categoryComponent);
+      }
+
+      // 추천 상품 컴포넌트
+      const featuredProductComponent = this.transformProductData(
+        products,
+        'featuredProducts-1',
+        'featuredProducts',
+        '추천 상품',
+      );
+
+      if (featuredProductComponent.data.products.length > 0) {
+        components.push(featuredProductComponent);
+      }
+
+      // 프로모션 컴포넌트
+      const promotionComponent = this.transformPromotionData(rawPromotions);
+      if (promotionComponent) {
+        components.push(promotionComponent);
+      }
+
+      // 신상품 컴포넌트
+      const newArrivalsComponent = this.transformProductData(
+        products,
+        'newArrivals-1',
+        'newArrivals',
+        '신상품',
+      );
+
+      if (newArrivalsComponent.data.products.length > 0) {
+        components.push(newArrivalsComponent);
+      }
+
+      // 리뷰 컴포넌트
+      const reviewComponent = this.transformReviewData(rawReviews);
+      if (reviewComponent.data.reviews.length > 0) {
+        components.push(reviewComponent);
+      }
+
+      return {
+        components,
+      };
+    } catch (error) {
+      if (error instanceof BaseError) {
+        throw error;
+      }
+      throw new BaseError(
+        ErrorCode.INTERNAL_ERROR,
+        'Failed to generate home page data',
+        { context: error instanceof Error ? error.message : 'Unknown error' },
+        500,
+      );
+    }
+  }
+
   // JSON 파일 읽기 헬퍼 메서드
   private readJsonFile<T>(fileName: string): T {
     try {
@@ -238,86 +318,6 @@ class HomePageService {
           }),
       },
     };
-  }
-
-  // 메인 메서드: 모든 데이터를 변환하여 홈페이지 데이터 반환
-  public async getHomePageData() {
-    try {
-      // Product domain에서 데이터 가져오기
-      const [rawBanners, domainCategories, products, rawPromotions, rawReviews] = await Promise.all(
-        [
-          this.getRawBannerData(),
-          this.getCategoriesFromProductDomain(),
-          this.getProductsFromProductDomain(),
-          this.getRawPromotionData(),
-          this.getRawReviewData(),
-        ],
-      );
-
-      const components = [];
-
-      // 배너 컴포넌트
-      const bannerComponent = this.transformBannerData(rawBanners);
-      if (bannerComponent.data.slides.length > 0) {
-        components.push(bannerComponent);
-      }
-
-      // 카테고리 컴포넌트
-      const categoryComponent = this.transformCategoryData(domainCategories);
-      if (categoryComponent.data.categories.length > 0) {
-        components.push(categoryComponent);
-      }
-
-      // 추천 상품 컴포넌트
-      const featuredProductComponent = this.transformProductData(
-        products,
-        'featuredProducts-1',
-        'featuredProducts',
-        '추천 상품',
-      );
-
-      if (featuredProductComponent.data.products.length > 0) {
-        components.push(featuredProductComponent);
-      }
-
-      // 프로모션 컴포넌트
-      const promotionComponent = this.transformPromotionData(rawPromotions);
-      if (promotionComponent) {
-        components.push(promotionComponent);
-      }
-
-      // 신상품 컴포넌트
-      const newArrivalsComponent = this.transformProductData(
-        products,
-        'newArrivals-1',
-        'newArrivals',
-        '신상품',
-      );
-
-      if (newArrivalsComponent.data.products.length > 0) {
-        components.push(newArrivalsComponent);
-      }
-
-      // 리뷰 컴포넌트
-      const reviewComponent = this.transformReviewData(rawReviews);
-      if (reviewComponent.data.reviews.length > 0) {
-        components.push(reviewComponent);
-      }
-
-      return {
-        components,
-      };
-    } catch (error) {
-      if (error instanceof BaseError) {
-        throw error;
-      }
-      throw new BaseError(
-        ErrorCode.INTERNAL_ERROR,
-        'Failed to generate home page data',
-        { context: error instanceof Error ? error.message : 'Unknown error' },
-        500,
-      );
-    }
   }
 }
 

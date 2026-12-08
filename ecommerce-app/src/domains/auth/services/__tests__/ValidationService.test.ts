@@ -412,13 +412,13 @@ describe('AuthValidationService', () => {
 
 describe('AuthValidationService 싱글톤과 별칭', () => {
   it('authValidationService 인스턴스가 올바르게 생성된다', () => {
-    const { authValidationService } = require('../ValidationService');
+    const { authValidationService } = jest.requireActual('../ValidationService');
 
     expect(authValidationService).toBeInstanceOf(AuthValidationService);
   });
 
   it('ValidationService 별칭이 AuthValidationService 클래스를 참조한다', () => {
-    const { ValidationService } = require('../ValidationService');
+    const { ValidationService } = jest.requireActual('../ValidationService');
 
     expect(ValidationService).toBe(AuthValidationService);
   });

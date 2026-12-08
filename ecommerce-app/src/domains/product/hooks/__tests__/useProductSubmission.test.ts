@@ -44,9 +44,11 @@ const mockElement = {
 jest.spyOn(document, 'querySelector').mockReturnValue(mockElement as any);
 
 describe('useProductSubmission', () => {
-  const mockCreateProduct = require('@/domains/product/services').createProduct;
-  const mockValidateForm = require('@/domains/product/utils/productValidation').validateForm;
-  const mockUseAuth = require('@/domains/auth/stores/useAuthStore').useAuth;
+  const mockCreateProduct = jest.requireMock('@/domains/product/services').createProduct;
+  const mockValidateForm = jest.requireMock(
+    '@/domains/product/utils/productValidation',
+  ).validateForm;
+  const mockUseAuth = jest.requireMock('@/domains/auth/stores/useAuthStore').useAuth;
 
   const mockSubmissionData = {
     name: '테스트 상품',
@@ -112,7 +114,7 @@ describe('useProductSubmission', () => {
 
     it('성공 시 새로운 idempotency key가 생성되어야 한다', async () => {
       // uuid 모킹을 동적으로 변경
-      const mockV4 = require('uuid').v4;
+      const mockV4 = jest.requireMock('uuid').v4;
       mockV4.mockReturnValueOnce('initial-uuid').mockReturnValueOnce('new-uuid-after-success');
 
       const { result, rerender } = renderHook(() => useProductSubmission());

@@ -64,68 +64,6 @@ const COOKIE_NAMES = {
  */
 export class CookieService {
   /**
-   * 프로덕션 환경 여부 확인
-   */
-  private isProduction(): boolean {
-    return process.env.NODE_ENV === 'production';
-  }
-
-  /**
-   * 기본 쿠키 옵션 생성
-   */
-  private createBaseCookieOptions(): string[] {
-    return [
-      'HttpOnly',
-      `Path=${COOKIE_CONFIG.PATH}`,
-      `SameSite=${COOKIE_CONFIG.SAME_SITE}`,
-      ...(this.isProduction() ? ['Secure'] : []),
-    ];
-  }
-
-  /**
-   * 개별 쿠키 문자열 생성
-   */
-  private createCookie(name: string, value: string, maxAge?: number, httpOnly = true): string {
-    const baseOptions = httpOnly
-      ? this.createBaseCookieOptions()
-      : this.createBaseCookieOptions().filter((o) => o !== 'HttpOnly');
-    const options = [`${name}=${encodeURIComponent(value)}`, ...baseOptions];
-
-    if (maxAge && maxAge > 0) {
-      options.push(`Max-Age=${maxAge}`);
-    }
-
-    return options.join('; ');
-  }
-
-  /**
-   * 토큰 만료 시간 계산
-   */
-  private calculateMaxAge(tokenResult: TokenResult): number | undefined {
-    if (!tokenResult.data?.exp) return undefined;
-
-    const currentTimeInSeconds = Math.floor(Date.now() / 1000);
-    let maxAge: number;
-
-    if (tokenResult.data.iat) {
-      const tokenLifetime = tokenResult.data.exp - tokenResult.data.iat;
-      const elapsedTime = currentTimeInSeconds - tokenResult.data.iat;
-      const remainingTime = Math.max(0, tokenLifetime - elapsedTime);
-      maxAge = Math.max(0, remainingTime - 60); // 1분(60초) 일찍 만료
-    } else {
-      const remainingTime = tokenResult.data.exp - currentTimeInSeconds;
-      maxAge = Math.max(0, remainingTime - 60); // 1분(60초) 일찍 만료
-    }
-
-    if (maxAge <= 0) {
-      console.error('❌ 토큰이 이미 만료되었습니다:', { maxAge });
-      return undefined; // Let the caller handle expired tokens
-    }
-
-    return maxAge;
-  }
-
-  /**
    * 토큰 쿠키 배열 생성
    */
   createTokenCookies(tokenResult: TokenResult): string[] {
@@ -142,50 +80,6 @@ export class CookieService {
     }
 
     return cookies;
-  }
-
-  /**
-   * 쿠키 문자열 파싱
-   */
-  private parseCookieString(cookieString: string): [string, string] {
-    const [key, value] = cookieString.trim().split('=');
-    return [key || '', value || ''];
-  }
-
-  /**
-   * 쿠키 헤더를 파싱하여 객체로 변환
-   */
-  private parseServerCookies(cookieHeader: string): Record<string, string> {
-    return cookieHeader
-      .split(';')
-      .map((cookie) => this.parseCookieString(cookie))
-      .reduce(
-        (acc, [key, value]) => {
-          if (key && value) {
-            acc[key] = decodeURIComponent(value);
-          }
-          return acc;
-        },
-        {} as Record<string, string>,
-      );
-  }
-
-  /**
-   * 클라이언트 쿠키에서 특정 쿠키 찾기
-   */
-  private findClientCookie(cookieName: string): string | null {
-    // 서버 사이드에서는 document가 없으므로 null 반환
-    if (typeof window === 'undefined' || typeof document === 'undefined') return null;
-
-    const cookies = document.cookie.split(';');
-    const targetCookie = cookies.find((cookie) => cookie.trim().startsWith(`${cookieName}=`));
-
-    if (targetCookie) {
-      const [, value] = targetCookie.split('=');
-      return value || null;
-    }
-
-    return null;
   }
 
   /**
@@ -340,6 +234,112 @@ export class CookieService {
         message: error instanceof Error ? error.message : '알 수 없는 오류',
       };
     }
+  }
+
+  /**
+   * 프로덕션 환경 여부 확인
+   */
+  private isProduction(): boolean {
+    return process.env.NODE_ENV === 'production';
+  }
+
+  /**
+   * 기본 쿠키 옵션 생성
+   */
+  private createBaseCookieOptions(): string[] {
+    return [
+      'HttpOnly',
+      `Path=${COOKIE_CONFIG.PATH}`,
+      `SameSite=${COOKIE_CONFIG.SAME_SITE}`,
+      ...(this.isProduction() ? ['Secure'] : []),
+    ];
+  }
+
+  /**
+   * 개별 쿠키 문자열 생성
+   */
+  private createCookie(name: string, value: string, maxAge?: number, httpOnly = true): string {
+    const baseOptions = httpOnly
+      ? this.createBaseCookieOptions()
+      : this.createBaseCookieOptions().filter((o) => o !== 'HttpOnly');
+    const options = [`${name}=${encodeURIComponent(value)}`, ...baseOptions];
+
+    if (maxAge && maxAge > 0) {
+      options.push(`Max-Age=${maxAge}`);
+    }
+
+    return options.join('; ');
+  }
+
+  /**
+   * 토큰 만료 시간 계산
+   */
+  private calculateMaxAge(tokenResult: TokenResult): number | undefined {
+    if (!tokenResult.data?.exp) return undefined;
+
+    const currentTimeInSeconds = Math.floor(Date.now() / 1000);
+    let maxAge: number;
+
+    if (tokenResult.data.iat) {
+      const tokenLifetime = tokenResult.data.exp - tokenResult.data.iat;
+      const elapsedTime = currentTimeInSeconds - tokenResult.data.iat;
+      const remainingTime = Math.max(0, tokenLifetime - elapsedTime);
+      maxAge = Math.max(0, remainingTime - 60); // 1분(60초) 일찍 만료
+    } else {
+      const remainingTime = tokenResult.data.exp - currentTimeInSeconds;
+      maxAge = Math.max(0, remainingTime - 60); // 1분(60초) 일찍 만료
+    }
+
+    if (maxAge <= 0) {
+      console.error('❌ 토큰이 이미 만료되었습니다:', { maxAge });
+      return undefined; // Let the caller handle expired tokens
+    }
+
+    return maxAge;
+  }
+
+  /**
+   * 쿠키 문자열 파싱
+   */
+  private parseCookieString(cookieString: string): [string, string] {
+    const [key, value] = cookieString.trim().split('=');
+    return [key || '', value || ''];
+  }
+
+  /**
+   * 쿠키 헤더를 파싱하여 객체로 변환
+   */
+  private parseServerCookies(cookieHeader: string): Record<string, string> {
+    return cookieHeader
+      .split(';')
+      .map((cookie) => this.parseCookieString(cookie))
+      .reduce(
+        (acc, [key, value]) => {
+          if (key && value) {
+            acc[key] = decodeURIComponent(value);
+          }
+          return acc;
+        },
+        {} as Record<string, string>,
+      );
+  }
+
+  /**
+   * 클라이언트 쿠키에서 특정 쿠키 찾기
+   */
+  private findClientCookie(cookieName: string): string | null {
+    // 서버 사이드에서는 document가 없으므로 null 반환
+    if (typeof window === 'undefined' || typeof document === 'undefined') return null;
+
+    const cookies = document.cookie.split(';');
+    const targetCookie = cookies.find((cookie) => cookie.trim().startsWith(`${cookieName}=`));
+
+    if (targetCookie) {
+      const [, value] = targetCookie.split('=');
+      return value || null;
+    }
+
+    return null;
   }
 }
 

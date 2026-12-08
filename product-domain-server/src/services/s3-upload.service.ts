@@ -117,6 +117,10 @@ export class S3UploadService {
     return getSignedUrl(this.s3Client, command, { expiresIn });
   }
 
+  getFileUrl(key: string): string {
+    return this.buildPublicUrl(key);
+  }
+
   private validateFile(file: Express.Multer.File): void {
     if (!file) {
       throw new BadRequestException('파일이 제공되지 않았습니다.');
@@ -146,10 +150,6 @@ export class S3UploadService {
 
   private getFileExtension(fileName: string): string {
     return fileName.split('.').pop() || '';
-  }
-
-  getFileUrl(key: string): string {
-    return this.buildPublicUrl(key);
   }
 
   private buildPublicUrl(key: string): string {

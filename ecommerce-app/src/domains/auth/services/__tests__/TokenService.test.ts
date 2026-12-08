@@ -279,7 +279,7 @@ describe('TokenService', () => {
 
 describe('TokenService 싱글톤', () => {
   it('tokenService 인스턴스가 올바르게 생성된다', () => {
-    const { tokenService } = require('../TokenService');
+    const { tokenService } = jest.requireActual('../TokenService');
 
     expect(tokenService).toBeInstanceOf(TokenService);
   });

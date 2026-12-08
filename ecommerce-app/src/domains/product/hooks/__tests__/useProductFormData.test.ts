@@ -132,7 +132,7 @@ describe('useProductFormData', () => {
 
     it('실시간 검증이 텍스트 입력에서 실행되어야 한다', () => {
       const { result } = renderHook(() => useProductFormData());
-      const { validateField } = require('@/domains/product/utils/productValidation');
+      const { validateField } = jest.requireMock('@/domains/product/utils/productValidation');
 
       const mockEvent = {
         target: {
@@ -152,7 +152,7 @@ describe('useProductFormData', () => {
 
     it('체크박스는 실시간 검증에서 제외되어야 한다', () => {
       const { result } = renderHook(() => useProductFormData());
-      const { validateField } = require('@/domains/product/utils/productValidation');
+      const { validateField } = jest.requireMock('@/domains/product/utils/productValidation');
 
       const mockEvent = {
         target: {

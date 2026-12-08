@@ -9,4 +9,4 @@ export interface NavItem {
   isActive: boolean;
 }
 
-export interface BottomNavigationProps {}
+export type BottomNavigationProps = Record<string, never>;

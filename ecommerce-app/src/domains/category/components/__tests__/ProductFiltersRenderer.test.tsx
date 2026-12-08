@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ReadonlyURLSearchParams, useSearchParams } from 'next/navigation';
 import ProductFiltersRenderer from '../ProductFiltersRenderer';
@@ -201,9 +201,7 @@ describe('ProductFiltersRenderer', () => {
 
       expect(screen.getByTestId('default-filter')).toHaveTextContent('전체');
 
-      await act(async () => {
-        await user.click(screen.getByTestId('filter-할인상품'));
-      });
+      await user.click(screen.getByTestId('filter-할인상품'));
 
       expect(screen.getByTestId('default-filter')).toHaveTextContent('할인상품');
     });
@@ -213,15 +211,11 @@ describe('ProductFiltersRenderer', () => {
       renderWithProvider();
 
       // 할인상품 선택
-      await act(async () => {
-        await user.click(screen.getByTestId('filter-할인상품'));
-      });
+      await user.click(screen.getByTestId('filter-할인상품'));
       expect(screen.getByTestId('default-filter')).toHaveTextContent('할인상품');
 
       // 신상품 선택
-      await act(async () => {
-        await user.click(screen.getByTestId('filter-신상품'));
-      });
+      await user.click(screen.getByTestId('filter-신상품'));
       expect(screen.getByTestId('default-filter')).toHaveTextContent('신상품');
     });
 
@@ -229,14 +223,10 @@ describe('ProductFiltersRenderer', () => {
       const user = userEvent.setup();
       renderWithProvider();
 
-      await act(async () => {
-        await user.click(screen.getByTestId('filter-인기상품'));
-      });
+      await user.click(screen.getByTestId('filter-인기상품'));
       expect(screen.getByTestId('default-filter')).toHaveTextContent('인기상품');
 
-      await act(async () => {
-        await user.click(screen.getByTestId('filter-인기상품'));
-      });
+      await user.click(screen.getByTestId('filter-인기상품'));
       expect(screen.getByTestId('default-filter')).toHaveTextContent('인기상품');
     });
   });
@@ -248,9 +238,7 @@ describe('ProductFiltersRenderer', () => {
 
       expect(screen.getByTestId('default-sort')).toHaveTextContent('popular');
 
-      await act(async () => {
-        await user.click(screen.getByTestId('sort-price-low'));
-      });
+      await user.click(screen.getByTestId('sort-price-low'));
 
       expect(screen.getByTestId('default-sort')).toHaveTextContent('price-low');
     });
@@ -260,15 +248,11 @@ describe('ProductFiltersRenderer', () => {
       renderWithProvider();
 
       // 높은 가격순 선택
-      await act(async () => {
-        await user.click(screen.getByTestId('sort-price-high'));
-      });
+      await user.click(screen.getByTestId('sort-price-high'));
       expect(screen.getByTestId('default-sort')).toHaveTextContent('price-high');
 
       // 평점순 선택
-      await act(async () => {
-        await user.click(screen.getByTestId('sort-rating'));
-      });
+      await user.click(screen.getByTestId('sort-rating'));
       expect(screen.getByTestId('default-sort')).toHaveTextContent('rating');
     });
   });
@@ -280,9 +264,7 @@ describe('ProductFiltersRenderer', () => {
 
       expect(screen.getByTestId('default-view-mode')).toHaveTextContent('list');
 
-      await act(async () => {
-        await user.click(screen.getByTestId('view-mode-grid'));
-      });
+      await user.click(screen.getByTestId('view-mode-grid'));
 
       expect(screen.getByTestId('default-view-mode')).toHaveTextContent('grid');
     });
@@ -293,9 +275,7 @@ describe('ProductFiltersRenderer', () => {
 
       expect(screen.getByTestId('default-view-mode')).toHaveTextContent('grid');
 
-      await act(async () => {
-        await user.click(screen.getByTestId('view-mode-list'));
-      });
+      await user.click(screen.getByTestId('view-mode-list'));
 
       expect(screen.getByTestId('default-view-mode')).toHaveTextContent('list');
     });
@@ -312,11 +292,9 @@ describe('ProductFiltersRenderer', () => {
       expect(screen.getByTestId('default-view-mode')).toHaveTextContent('grid');
 
       // 모든 상태 변경
-      await act(async () => {
-        await user.click(screen.getByTestId('filter-할인상품'));
-        await user.click(screen.getByTestId('sort-price-low'));
-        await user.click(screen.getByTestId('view-mode-list'));
-      });
+      await user.click(screen.getByTestId('filter-할인상품'));
+      await user.click(screen.getByTestId('sort-price-low'));
+      await user.click(screen.getByTestId('view-mode-list'));
 
       expect(screen.getByTestId('default-filter')).toHaveTextContent('할인상품');
       expect(screen.getByTestId('default-sort')).toHaveTextContent('price-low');

@@ -10,9 +10,9 @@ import { Config } from '../config/config';
 import { AuthenticationError, BaseError, ErrorCode } from '../middlewares/errorMiddleware';
 
 export class TokenService {
-  constructor(private readonly config: Config) {}
-
   private static instance: TokenService;
+
+  constructor(private readonly config: Config) {}
 
   public static getInstance(config: Config): TokenService {
     if (!TokenService.instance) {

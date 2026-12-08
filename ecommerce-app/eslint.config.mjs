@@ -39,7 +39,9 @@ const config = [
       curly: ['error', 'all'],
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       'import/no-duplicates': 'error',
-      'require-await': 'error',
+      // Fastify 플러그인·훅, Next 라우트 핸들러, Nest 컨트롤러처럼 프레임워크가 async 함수를
+      // 요구하는 자리가 많아, await 가 없다는 이유만으로 막지 않는다.
+      'require-await': 'off',
       'no-await-in-loop': 'error',
       'no-restricted-imports': [
         'error',
@@ -98,6 +100,14 @@ const config = [
           ],
         },
       ],
+    },
+  },
+
+  {
+    // jest.config.js, jest.setup.js 는 CommonJS 파일이다.
+    files: ['**/*.{js,cjs}'],
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
     },
   },
 

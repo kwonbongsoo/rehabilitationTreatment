@@ -70,7 +70,7 @@ export class ProductController {
       // 1. multipart 데이터 파싱
       const parsedData = await this.multipartParser.parse(request);
 
-      request.log.info('🔍 파싱된 데이터:', parsedData);
+      request.log.info({ parsedData }, '🔍 파싱된 데이터');
 
       // 2. 상품 데이터 변환
       const productData = this.transformToProductData(parsedData);
@@ -84,11 +84,78 @@ export class ProductController {
         message: '상품이 성공적으로 등록되었습니다.',
       });
     } catch (error) {
-      request.log.error('❌ 상품 등록 실패', {
-        error: error instanceof Error ? error.message : error,
-      });
+      request.log.error(
+        { error: error instanceof Error ? error.message : error },
+        '❌ 상품 등록 실패',
+      );
       return this.handleError(request, reply, error, '상품 등록');
     }
+  }
+
+  // TODO: 기존 상품에 이미지 업로드 - 미구현
+  async uploadProductImages(request: FastifyRequest, reply: FastifyReply) {
+    return reply.status(501).send({
+      success: false,
+      error: {
+        message: '상품 이미지 업로드 기능이 아직 구현되지 않았습니다.',
+        status: 501,
+      },
+    });
+  }
+
+  // TODO: 판매자별 상품 목록 조회 - 미구현
+  async getProductsBySeller(request: FastifyRequest, reply: FastifyReply) {
+    return reply.status(501).send({
+      success: false,
+      error: {
+        message: '판매자별 상품 목록 조회 기능이 아직 구현되지 않았습니다.',
+        status: 501,
+      },
+    });
+  }
+
+  // TODO: 상품 이미지 삭제 - 미구현
+  async deleteProductImage(request: FastifyRequest, reply: FastifyReply) {
+    return reply.status(501).send({
+      success: false,
+      error: {
+        message: '상품 이미지 삭제 기능이 아직 구현되지 않았습니다.',
+        status: 501,
+      },
+    });
+  }
+
+  // TODO: 상품 옵션 조회 - 미구현
+  async getProductOptions(request: FastifyRequest, reply: FastifyReply) {
+    return reply.status(501).send({
+      success: false,
+      error: {
+        message: '상품 옵션 조회 기능이 아직 구현되지 않았습니다.',
+        status: 501,
+      },
+    });
+  }
+
+  // TODO: 상품 옵션 수정 - 미구현
+  async updateProductOption(request: FastifyRequest, reply: FastifyReply) {
+    return reply.status(501).send({
+      success: false,
+      error: {
+        message: '상품 옵션 수정 기능이 아직 구현되지 않았습니다.',
+        status: 501,
+      },
+    });
+  }
+
+  // TODO: 상품 옵션 삭제 - 미구현
+  async deleteProductOption(request: FastifyRequest, reply: FastifyReply) {
+    return reply.status(501).send({
+      success: false,
+      error: {
+        message: '상품 옵션 삭제 기능이 아직 구현되지 않았습니다.',
+        status: 501,
+      },
+    });
   }
 
   private transformToProductData(parsedData: {
@@ -318,72 +385,6 @@ export class ProductController {
     }
 
     return 500;
-  }
-
-  // TODO: 기존 상품에 이미지 업로드 - 미구현
-  async uploadProductImages(request: FastifyRequest, reply: FastifyReply) {
-    return reply.status(501).send({
-      success: false,
-      error: {
-        message: '상품 이미지 업로드 기능이 아직 구현되지 않았습니다.',
-        status: 501,
-      },
-    });
-  }
-
-  // TODO: 판매자별 상품 목록 조회 - 미구현
-  async getProductsBySeller(request: FastifyRequest, reply: FastifyReply) {
-    return reply.status(501).send({
-      success: false,
-      error: {
-        message: '판매자별 상품 목록 조회 기능이 아직 구현되지 않았습니다.',
-        status: 501,
-      },
-    });
-  }
-
-  // TODO: 상품 이미지 삭제 - 미구현
-  async deleteProductImage(request: FastifyRequest, reply: FastifyReply) {
-    return reply.status(501).send({
-      success: false,
-      error: {
-        message: '상품 이미지 삭제 기능이 아직 구현되지 않았습니다.',
-        status: 501,
-      },
-    });
-  }
-
-  // TODO: 상품 옵션 조회 - 미구현
-  async getProductOptions(request: FastifyRequest, reply: FastifyReply) {
-    return reply.status(501).send({
-      success: false,
-      error: {
-        message: '상품 옵션 조회 기능이 아직 구현되지 않았습니다.',
-        status: 501,
-      },
-    });
-  }
-
-  // TODO: 상품 옵션 수정 - 미구현
-  async updateProductOption(request: FastifyRequest, reply: FastifyReply) {
-    return reply.status(501).send({
-      success: false,
-      error: {
-        message: '상품 옵션 수정 기능이 아직 구현되지 않았습니다.',
-        status: 501,
-      },
-    });
-  }
-
-  // TODO: 상품 옵션 삭제 - 미구현
-  async deleteProductOption(request: FastifyRequest, reply: FastifyReply) {
-    return reply.status(501).send({
-      success: false,
-      error: {
-        message: '상품 옵션 삭제 기능이 아직 구현되지 않았습니다.',
-        status: 501,
-      },
-    });
   }
 }
 

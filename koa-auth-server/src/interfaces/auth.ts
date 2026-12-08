@@ -35,7 +35,7 @@ export interface UserToken {
 }
 
 // 게스트 토큰 페이로드 (추가 속성 없음)
-export interface GuestTokenPayload extends BaseTokenPayload {}
+export type GuestTokenPayload = BaseTokenPayload;
 
 // TokenPayload는 유니온 타입으로 통합
 export type TokenPayload = UserTokenPayload | GuestTokenPayload;
