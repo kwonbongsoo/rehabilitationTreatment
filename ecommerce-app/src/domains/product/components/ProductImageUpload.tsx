@@ -31,6 +31,7 @@ export function ProductImageUpload({
         <div className={styles.imageGrid}>
           {imagePreviews.map((preview, index) => (
             <div key={index} className={styles.imagePreview}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- blob 미리보기 URL 은 next/image 최적화 대상이 아니다 */}
               <img src={preview} alt={`Preview ${index + 1}`} />
               <button
                 type="button"

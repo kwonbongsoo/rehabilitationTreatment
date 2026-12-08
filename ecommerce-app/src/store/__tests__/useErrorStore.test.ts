@@ -8,7 +8,7 @@ import type { ToastError } from '../useErrorStore';
 import { BaseError, ErrorCode } from '@ecommerce/common';
 
 // Zustand 스토어를 초기 상태로 리셋하는 헬퍼 함수
-const resetErrorStore = () => {
+const resetErrorStore = (): void => {
   act(() => {
     useErrorStore.getState().clearGlobalError();
     useErrorStore.getState().clearAllToastErrors();

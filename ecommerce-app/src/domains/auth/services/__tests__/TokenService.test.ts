@@ -15,7 +15,7 @@ global.fetch = jest.fn();
 const mockFetch = fetch as jest.MockedFunction<typeof fetch>;
 
 // Mock ServerResponse
-const createMockResponse = () => {
+const createMockResponse = (): ServerResponse => {
   const mockRes = {
     setHeader: jest.fn(),
   } as unknown as ServerResponse;

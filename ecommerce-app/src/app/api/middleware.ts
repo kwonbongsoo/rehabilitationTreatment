@@ -6,7 +6,7 @@ async function recordRequestMetric(
   route: string,
   status: number,
   duration: number,
-) {
+): Promise<void> {
   try {
     // 내부 API 호출이므로 async하게 처리 (응답 속도에 영향 주지 않음)
     fetch('/api/metrics/record', {
@@ -43,7 +43,7 @@ function normalizeRoute(route: string): string {
 }
 
 // Next.js API 라우트용 메트릭 미들웨어
-export function withMetrics<T extends any[], R>(
+export function withMetrics<T extends any[]>(
   handler: (...args: T) => Promise<NextResponse> | NextResponse,
 ) {
   return async (...args: T): Promise<NextResponse> => {
@@ -76,7 +76,7 @@ export function withMetrics<T extends any[], R>(
 // Higher-order function으로 사용할 수 있는 메트릭 래퍼
 export function metricsWrapper<T extends any[]>(
   handler: (...args: T) => Promise<NextResponse> | NextResponse,
-) {
+): (...args: T) => Promise<NextResponse> {
   return withMetrics(handler);
 }
 

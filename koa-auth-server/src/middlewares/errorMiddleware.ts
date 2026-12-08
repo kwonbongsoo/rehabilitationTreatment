@@ -3,7 +3,6 @@ import { JsonWebTokenError, TokenExpiredError } from 'jsonwebtoken';
 import {
   BaseError,
   ErrorCode,
-  ErrorResponse,
   AuthenticationError,
   ValidationError,
   NotFoundError,
@@ -117,41 +116,6 @@ export const errorMiddleware = async (ctx: Context, next: Next): Promise<void> =
     }
   }
 };
-
-/**
- * 객체가 JWT 에러 형식인지 확인하는 타입 가드
- */
-function isJwtError(err: unknown): err is { name: string; message: string } {
-  return (
-    typeof err === 'object' &&
-    err !== null &&
-    'name' in err &&
-    ((err as { name: string }).name === 'JsonWebTokenError' ||
-      (err as { name: string }).name === 'TokenExpiredError')
-  );
-}
-
-/**
- * 다양한 에러 타입에서 안전하게 메시지를 추출
- */
-function getErrorMessage(err: unknown): string {
-  if (err instanceof Error) {
-    return err.message;
-  }
-
-  if (typeof err === 'object' && err !== null && 'message' in err) {
-    const message = (err as { message: unknown }).message;
-    if (typeof message === 'string') {
-      return message;
-    }
-  }
-
-  if (typeof err === 'string') {
-    return err;
-  }
-
-  return 'Unknown error';
-}
 
 // === 로컬에서만 필요한 추가 에러 클래스들 ===
 // 기본 에러 클래스들은 @ecommerce/common 패키지에서 가져옵니다

@@ -1,4 +1,4 @@
-import { BaseError, ErrorCode, ErrorDetails, ErrorResponse } from '../common/errors';
+import { BaseError, ErrorCode } from '../common/errors';
 
 export interface ErrorContext {
   url: string;

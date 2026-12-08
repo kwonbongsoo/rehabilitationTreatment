@@ -2,12 +2,13 @@ import { Controller, Get, Res } from '@nestjs/common';
 import type { Response } from 'express';
 
 // NestJS 메트릭 시스템 import
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
 const { client } = require('/app/monitoring/nestjs-metrics.js');
 
 @Controller()
 export class MetricsController {
   @Get('metrics')
-  async getMetrics(@Res() res: Response) {
+  async getMetrics(@Res() res: Response): Promise<Response<any, Record<string, any>>> {
     try {
       // Prometheus 클라이언트에서 수집된 모든 메트릭 반환
       const metrics = await client.register.metrics();
@@ -51,7 +52,13 @@ nodejs_version_info{version="${process.version}",service="product-domain-server"
   }
 
   @Get('health')
-  async getHealth() {
+  async getHealth(): Promise<{
+    status: string;
+    timestamp: string;
+    service: string;
+    uptime: number;
+    memory: NodeJS.MemoryUsage;
+  }> {
     return {
       status: 'healthy',
       timestamp: new Date().toISOString(),

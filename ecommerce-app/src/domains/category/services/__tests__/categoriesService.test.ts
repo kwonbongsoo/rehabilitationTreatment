@@ -27,7 +27,7 @@ global.fetch = mockFetch;
 const mockConsoleError = jest.fn();
 const mockConsoleLog = jest.fn();
 global.console.error = mockConsoleError;
-global.console.log = mockConsoleLog;
+global.console.info = mockConsoleLog;
 
 describe('CategoriesService', () => {
   const mockKongApiClient = jest.requireMock('@/infrastructure/clients/kongApiClient').default;

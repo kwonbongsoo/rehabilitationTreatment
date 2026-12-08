@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   },
 
   // 빌드 최적화
-  webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {
+  webpack: (config, { dev, isServer, webpack }) => {
     // TypeScript 경로 매핑을 webpack 별칭으로 추가 (Docker 환경 대응)
     const srcPath = path.resolve(process.cwd(), 'src');
 

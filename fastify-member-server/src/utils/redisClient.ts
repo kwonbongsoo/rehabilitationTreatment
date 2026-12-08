@@ -15,7 +15,7 @@ export class RedisClient {
         retryStrategy: (times: number) => {
           const delay = Math.min(times * 500, 3000);
           if (process.env.NODE_ENV !== 'production') {
-            console.log(`Redis 연결 재시도... (${times}번째, ${delay}ms 후)`);
+            console.info(`Redis 연결 재시도... (${times}번째, ${delay}ms 후)`);
           }
           if (times > 10) return null; // 10번 시도 후 포기
           return delay;
@@ -36,25 +36,25 @@ export class RedisClient {
 
       this.client.on('connect', () => {
         if (process.env.NODE_ENV !== 'production') {
-          console.log('Redis 서버에 연결됨 (connect 이벤트)');
+          console.info('Redis 서버에 연결됨 (connect 이벤트)');
         }
       });
 
       this.client.on('ready', () => {
         if (process.env.NODE_ENV !== 'production') {
-          console.log('Redis 클라이언트 준비 완료 (ready 이벤트)');
+          console.info('Redis 클라이언트 준비 완료 (ready 이벤트)');
         }
       });
 
       this.client.on('reconnecting', () => {
         if (process.env.NODE_ENV !== 'production') {
-          console.log('Redis 재연결 중...');
+          console.info('Redis 재연결 중...');
         }
       });
 
       this.client.on('close', () => {
         if (process.env.NODE_ENV !== 'production') {
-          console.log('Redis 연결 종료됨');
+          console.info('Redis 연결 종료됨');
         }
       });
     } catch (error) {
@@ -158,7 +158,7 @@ export class RedisClient {
     try {
       const result = await this.client.ping();
       if (process.env.NODE_ENV !== 'production') {
-        console.log('Redis ping 성공:', result);
+        console.info('Redis ping 성공:', result);
       }
       return result;
     } catch (error) {
@@ -172,15 +172,15 @@ export class RedisClient {
   public async testConnection(): Promise<boolean> {
     try {
       if (process.env.NODE_ENV !== 'production') {
-        console.log('Redis 연결 테스트 시작...');
+        console.info('Redis 연결 테스트 시작...');
       }
 
       // lazyConnect가 true이므로 첫 번째 명령어로 연결 시도
       const result = await this.client.ping();
 
       if (process.env.NODE_ENV !== 'production') {
-        console.log('Redis 연결 성공! Ping 결과:', result);
-        console.log('Redis 연결 상태:', this.client.status);
+        console.info('Redis 연결 성공! Ping 결과:', result);
+        console.info('Redis 연결 상태:', this.client.status);
       }
 
       return true;

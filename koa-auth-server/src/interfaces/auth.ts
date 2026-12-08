@@ -1,5 +1,3 @@
-import { MemberBase } from './member';
-
 // 허용되는 역할 명시
 export type UserRole = 'guest' | 'user' | 'admin';
 

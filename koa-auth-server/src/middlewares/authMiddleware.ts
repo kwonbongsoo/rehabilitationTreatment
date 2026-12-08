@@ -29,7 +29,7 @@ export class AuthMiddleware {
   /**
    * Basic 키 검증 미들웨어
    */
-  public async verifyBasicAuth(ctx: Context, next: Next) {
+  public async verifyBasicAuth(ctx: Context, next: Next): Promise<void> {
     try {
       const authHeader = ctx.headers.authorization;
 

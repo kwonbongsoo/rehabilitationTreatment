@@ -31,12 +31,12 @@ export function validateConfig(): void {
 }
 
 export function logConfig(): void {
-  console.log('📋 Configuration:');
-  console.log(`   - Environment: ${config.nodeEnv}`);
-  console.log(`   - Port: ${config.port}`);
-  console.log(`   - Next.js Server: ${config.nextServer}`);
-  console.log(`   - Kong Gateway: ${config.kongGatewayUrl}`);
-  console.log(`   - Request Logging: ${config.enableRequestLogging}`);
-  console.log(`   - Log Level: ${config.logLevel}`);
-  console.log(`   - Auth Service: ${config.authServiceUrl ? 'Configured' : 'Missing'}`);
+  console.info('📋 Configuration:');
+  console.info(`   - Environment: ${config.nodeEnv}`);
+  console.info(`   - Port: ${config.port}`);
+  console.info(`   - Next.js Server: ${config.nextServer}`);
+  console.info(`   - Kong Gateway: ${config.kongGatewayUrl}`);
+  console.info(`   - Request Logging: ${config.enableRequestLogging}`);
+  console.info(`   - Log Level: ${config.logLevel}`);
+  console.info(`   - Auth Service: ${config.authServiceUrl ? 'Configured' : 'Missing'}`);
 }

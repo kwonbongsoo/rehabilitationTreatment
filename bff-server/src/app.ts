@@ -17,14 +17,15 @@ const metricsPath = '/app/monitoring/bff-metrics.js';
 let metricsModule: any = null;
 
 // BFF 메트릭 시스템 동적 로딩
-async function loadMetrics() {
+async function loadMetrics(): Promise<any> {
   try {
     if (process.env.METRICS_ENABLED === 'true') {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
       metricsModule = require(metricsPath);
-      console.log('BFF Server metrics system loaded successfully');
+      console.info('BFF Server metrics system loaded successfully');
       return metricsModule;
     } else {
-      console.log('BFF Server metrics disabled by METRICS_ENABLED flag');
+      console.info('BFF Server metrics disabled by METRICS_ENABLED flag');
       return null;
     }
   } catch (error) {
@@ -32,7 +33,7 @@ async function loadMetrics() {
       'Failed to load metrics in BFF Server:',
       error instanceof Error ? error.message : error,
     );
-    console.log('BFF Server continues without metrics');
+    console.info('BFF Server continues without metrics');
     return null;
   }
 }
@@ -51,7 +52,7 @@ export async function buildApp(): Promise<FastifyInstance> {
     await app.register(metrics.metricsPlugin, {
       serviceName: 'bff-server',
     });
-    console.log('📊 BFF Server metrics plugin registered');
+    console.info('📊 BFF Server metrics plugin registered');
   }
 
   // Register Swagger
@@ -124,7 +125,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   });
 
   // Health check endpoint
-  app.get('/health', async (request, reply) => {
+  app.get('/health', async () => {
     return {
       status: 'ok',
       timestamp: new Date().toISOString(),

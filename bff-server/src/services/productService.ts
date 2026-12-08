@@ -26,7 +26,7 @@ export class ProductService {
       }
 
       // 2단계: 상품 데이터 생성 (이미지 URL 포함)
-      console.log('🔍 2단계: 상품 생성 시작');
+      console.info('🔍 2단계: 상품 생성 시작');
       const { images, ...productDataWithoutImages } = productData;
       const productPayload = this.normalizeProductPayload({
         ...productDataWithoutImages,
@@ -126,7 +126,7 @@ export class ProductService {
   async updateProductOption(
     productId: number,
     optionId: number,
-    updateData: any,
+    _updateData: any,
   ): Promise<{ message: string }> {
     throw new BaseError(
       ErrorCode.INTERNAL_ERROR,

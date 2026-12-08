@@ -79,7 +79,7 @@ export async function fetchCategories(): Promise<CategoriesResponse> {
 
       // development 환경에서만 에러 데이터 로깅
       if (process.env.NODE_ENV === 'development') {
-        console.log(errorData);
+        console.info(errorData);
       }
 
       throw new BaseError(

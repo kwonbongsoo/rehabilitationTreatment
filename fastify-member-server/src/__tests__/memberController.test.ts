@@ -1,7 +1,7 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { MemberController } from '../controllers/memberController';
-import { ValidationError, AuthenticationError } from '@ecommerce/common';
-import { MemberParams, MemberBody, MemberInput, MemberOutput } from '../types/member';
+import { ValidationError } from '@ecommerce/common';
+import { MemberOutput } from '../types/member';
 import { IMemberService } from '../interfaces/memberService';
 
 // Mock MemberService

@@ -1,6 +1,5 @@
 import { authService } from '../services/auth';
 import { cookieUtils } from '../utils/cookie';
-import { LoggingUtils } from '../utils/logging';
 import type { TokenData } from '../types';
 
 export interface AuthResult {

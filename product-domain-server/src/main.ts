@@ -5,7 +5,7 @@ import { ConfigService } from '@nestjs/config';
 import { AppModule } from './app.module';
 import { DataInitializerService } from '@services/data-initializer.service';
 
-async function bootstrap() {
+async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
 
@@ -52,8 +52,8 @@ async function bootstrap() {
     }
   }, 2000); // 2초 후 실행
 
-  console.log(`🚀 Product Domain Server is running on: http://localhost:${port}`);
-  console.log(`📚 API Documentation: http://localhost:${port}/api-docs`);
+  console.info(`🚀 Product Domain Server is running on: http://localhost:${port}`);
+  console.info(`📚 API Documentation: http://localhost:${port}/api-docs`);
 }
 
 bootstrap();

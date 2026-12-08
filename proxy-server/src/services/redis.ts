@@ -24,7 +24,7 @@ class RedisClient {
               return false;
             }
             const delay = Math.min(retries * this.reconnectDelay, 5000);
-            console.log(`Redis reconnecting in ${delay}ms (attempt ${retries})`);
+            console.info(`Redis reconnecting in ${delay}ms (attempt ${retries})`);
             return delay;
           },
         },
@@ -37,23 +37,23 @@ class RedisClient {
       });
 
       this.client.on('connect', () => {
-        console.log('Redis connected');
+        console.info('Redis connected');
         this.isConnected = true;
         this.reconnectAttempts = 0;
       });
 
       this.client.on('ready', () => {
-        console.log('Redis ready');
+        console.info('Redis ready');
         this.isConnected = true;
       });
 
       this.client.on('disconnect', () => {
-        console.log('Redis disconnected');
+        console.info('Redis disconnected');
         this.isConnected = false;
       });
 
       this.client.on('reconnecting', () => {
-        console.log('Redis reconnecting...');
+        console.info('Redis reconnecting...');
         this.reconnectAttempts++;
       });
 
@@ -248,7 +248,7 @@ class RedisClient {
 
   private handleConnectionError(): void {
     this.isConnected = false;
-    console.log('Connection error detected, attempting reconnect...');
+    console.info('Connection error detected, attempting reconnect...');
   }
 }
 

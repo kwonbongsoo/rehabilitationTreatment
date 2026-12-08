@@ -615,7 +615,7 @@ describe('useProductImages', () => {
     it('파일명이 유니크하고 예측 불가능해야 한다', async () => {
       const { result } = renderHook(() => useProductImages());
       const fileNames: string[] = [];
-      const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      const delay = (ms: number): Promise<unknown> => new Promise((r) => setTimeout(r, ms));
 
       // 각 파일을 순차적으로 업로드하여 act() 겹침 방지
       for (let i = 0; i < 5; i++) {

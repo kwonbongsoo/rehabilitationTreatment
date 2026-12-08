@@ -38,20 +38,21 @@ try {
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3001;
 const HOST = process.env.HOST || '0.0.0.0';
 
-async function startServer() {
+async function startServer(): Promise<void> {
   const app = await buildApp();
 
   try {
     await app.listen({ port: PORT, host: HOST });
-    console.log(`🚀 BFF Server is running on ${HOST}:${PORT}`);
-    console.log(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);
-    console.log(`⚡ Using Fastify for optimal performance`);
+    console.info(`🚀 BFF Server is running on ${HOST}:${PORT}`);
+    console.info(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);
+    console.info(`⚡ Using Fastify for optimal performance`);
 
     // Event Loop Lag 측정 시작
     try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
       const { metrics } = require('/app/monitoring/bff-metrics.js');
       const intervalId = metrics.startEventLoopLagMeasurement('bff-server', 5000);
-      console.log('📈 BFF Server Event Loop Lag 측정 시작됨');
+      console.info('📈 BFF Server Event Loop Lag 측정 시작됨');
 
       // 서버 종료시 interval 정리
       process.on('SIGTERM', () => {
@@ -72,11 +73,11 @@ async function startServer() {
   }
 }
 
-async function gracefulShutdown(app: FastifyInstance) {
-  console.log('🛑 Shutting down BFF server gracefully...');
+async function gracefulShutdown(app: FastifyInstance): Promise<void> {
+  console.info('🛑 Shutting down BFF server gracefully...');
   try {
     await app.close();
-    console.log('✅ Server closed successfully');
+    console.info('✅ Server closed successfully');
   } catch (error) {
     console.error('❌ Error during shutdown:', error);
   }

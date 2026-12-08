@@ -37,7 +37,7 @@ export default function OptimizedImageNext({
     setHasError(false);
   }
 
-  const handleError = () => {
+  const handleError = (): void => {
     if (!hasError) {
       setHasError(true);
       setImgSrc(fallbackSrc);

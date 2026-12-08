@@ -10,7 +10,7 @@ export class SessionService {
     try {
       // config에서 Redis 설정을 가져오거나 기본 클라이언트 사용
       this.redisClient = redis;
-    } catch (error) {
+    } catch {
       throw new Error('세션 서비스를 초기화할 수 없습니다');
     }
   }
@@ -37,7 +37,7 @@ export class SessionService {
       // TTL이 이미 계산된 값이므로 그대로 사용
       await this.redisClient.set(sessionKey, sessionData, ttlSeconds);
       return data;
-    } catch (error) {
+    } catch {
       throw new BaseError(ErrorCode.INTERNAL_ERROR, 'Failed to store user session', undefined, 500);
     }
   }
@@ -55,7 +55,7 @@ export class SessionService {
       }
 
       return JSON.parse(sessionData) as TokenPayload;
-    } catch (error) {
+    } catch {
       throw new BaseError(
         ErrorCode.INTERNAL_ERROR,
         'Failed to retrieve user session',
@@ -72,7 +72,7 @@ export class SessionService {
     try {
       const sessionKey = `token:${token}`;
       await this.redisClient.del(sessionKey);
-    } catch (error) {
+    } catch {
       throw new BaseError(
         ErrorCode.INTERNAL_ERROR,
         'Failed to remove user session',

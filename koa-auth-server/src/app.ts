@@ -13,14 +13,15 @@ const metricsPath = '/app/monitoring/koa-metrics.js';
 let metricsModule: any = null;
 
 // 메트릭 시스템 동적 로딩
-async function loadMetrics() {
+async function loadMetrics(): Promise<any> {
   try {
     if (process.env.METRICS_ENABLED === 'true') {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
       metricsModule = require(metricsPath);
-      console.log('Auth Server metrics system loaded successfully');
+      console.info('Auth Server metrics system loaded successfully');
       return metricsModule;
     } else {
-      console.log('Auth Server metrics disabled by METRICS_ENABLED flag');
+      console.info('Auth Server metrics disabled by METRICS_ENABLED flag');
       return null;
     }
   } catch (error) {
@@ -28,7 +29,7 @@ async function loadMetrics() {
       'Failed to load metrics in Auth Server:',
       error instanceof Error ? error.message : error,
     );
-    console.log('Auth Server continues without metrics');
+    console.info('Auth Server continues without metrics');
     return null;
   }
 }
@@ -59,7 +60,7 @@ export async function createApp(): Promise<Koa> {
   const metrics = await loadMetrics();
   if (metrics && metrics.createMetricsMiddleware) {
     app.use(metrics.createMetricsMiddleware('auth-server'));
-    console.log('📊 Auth Server metrics middleware registered');
+    console.info('📊 Auth Server metrics middleware registered');
   }
 
   // 글로벌 에러 핸들러
@@ -108,7 +109,7 @@ export async function createApp(): Promise<Koa> {
       });
       app.use(metricsRouter.routes());
       app.use(metricsRouter.allowedMethods());
-      console.log('📊 Auth Server metrics endpoint registered');
+      console.info('📊 Auth Server metrics endpoint registered');
     }
   } catch (error) {
     console.error('Router setup error:', error);

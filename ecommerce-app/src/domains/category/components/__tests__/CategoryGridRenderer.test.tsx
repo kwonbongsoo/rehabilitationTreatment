@@ -7,7 +7,7 @@
 import React from 'react';
 import { fireEvent, render, screen, RenderResult } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useSearchParams } from 'next/navigation';
+import { ReadonlyURLSearchParams, useSearchParams } from 'next/navigation';
 import CategoryGridRenderer from '../CategoryGridRenderer';
 import { CategoryProvider } from '@/domains/category/context/CategoryContext';
 import { Category } from '@/domains/category/types/categories';
@@ -52,17 +52,18 @@ jest.mock('@/components/common/CategoryIconGrid', () => {
 const mockUseSearchParams = useSearchParams as jest.MockedFunction<typeof useSearchParams>;
 
 // Mock search params 헬퍼
-const createMockSearchParams = (params: Record<string, string> = {}) => ({
-  get: (key: string) => params[key] || null,
-  has: (key: string) => key in params,
-  keys: () => Object.keys(params)[Symbol.iterator](),
-  values: () => Object.values(params)[Symbol.iterator](),
-  entries: () => Object.entries(params)[Symbol.iterator](),
-  forEach: (fn: (value: string, key: string) => void) => {
-    Object.entries(params).forEach(([key, value]) => fn(value, key));
-  },
-  toString: () => new URLSearchParams(params).toString(),
-});
+const createMockSearchParams = (params: Record<string, string> = {}): ReadonlyURLSearchParams =>
+  ({
+    get: (key: string) => params[key] || null,
+    has: (key: string) => key in params,
+    keys: () => Object.keys(params)[Symbol.iterator](),
+    values: () => Object.values(params)[Symbol.iterator](),
+    entries: () => Object.entries(params)[Symbol.iterator](),
+    forEach: (fn: (value: string, key: string) => void) => {
+      Object.entries(params).forEach(([key, value]) => fn(value, key));
+    },
+    toString: () => new URLSearchParams(params).toString(),
+  }) as unknown as ReadonlyURLSearchParams;
 
 // 테스트용 카테고리 데이터
 const mockCategories: Category[] = [
@@ -246,7 +247,7 @@ describe('CategoryGridRenderer', () => {
     it('컨텍스트 상태 변경이 컴포넌트에 반영되어야 한다', async () => {
       const user = userEvent.setup();
 
-      const TestWrapper = () => {
+      const TestWrapper = (): React.JSX.Element => {
         return (
           <CategoryProvider>
             <CategoryGridRenderer categories={mockCategories} />

@@ -230,11 +230,7 @@ describe('CookieService', () => {
     });
 
     describe('getUserRole', () => {
-      it.skip('클라이언트에서 사용자 역할을 올바르게 조회한다 (requires real browser environment)', () => {
-        // This test requires a real browser environment where document.cookie works properly
-        // JSDOM doesn't fully emulate browser cookie behavior
-        // This functionality is tested through E2E tests instead
-      });
+      // 값이 있는 경우는 JSDOM 이 document.cookie 를 온전히 흉내 내지 못해 E2E 테스트에서 확인한다.
 
       it('역할이 없으면 null을 반환한다', () => {
         mockDocument._cookie = 'access_token=token; other=value';
@@ -246,11 +242,7 @@ describe('CookieService', () => {
     });
 
     describe('hasToken', () => {
-      it.skip('토큰이 있으면 true를 반환한다 (requires real browser environment)', () => {
-        // This test requires a real browser environment where document.cookie works properly
-        // JSDOM doesn't fully emulate browser cookie behavior
-        // This functionality is tested through E2E tests instead
-      });
+      // 값이 있는 경우는 JSDOM 이 document.cookie 를 온전히 흉내 내지 못해 E2E 테스트에서 확인한다.
 
       it('토큰이 없으면 false를 반환한다', () => {
         mockDocument._cookie = 'other=value; another=test';

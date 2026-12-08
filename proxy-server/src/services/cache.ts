@@ -57,7 +57,7 @@ export class HtmlCacheService {
         try {
           const parsed = JSON.parse(cachedContent);
           if (this.isValidCachedData(parsed)) {
-            console.log(`Cache HIT: ${cacheKey}`);
+            console.info(`Cache HIT: ${cacheKey}`);
             // 메트릭 기록
             this.recordCacheMetrics('hit', cacheKey);
             return cachedContent;
@@ -71,13 +71,13 @@ export class HtmlCacheService {
           }
         } catch {
           // JSON 파싱 실패 - 기존 방식의 캐시 데이터일 수 있음
-          console.log(`Cache HIT (legacy format): ${cacheKey}`);
+          console.info(`Cache HIT (legacy format): ${cacheKey}`);
           // 메트릭 기록
           this.recordCacheMetrics('hit', cacheKey);
           return cachedContent;
         }
       } else {
-        console.log(`Cache MISS: ${cacheKey}`);
+        console.info(`Cache MISS: ${cacheKey}`);
         // 메트릭 기록
         this.recordCacheMetrics('miss', cacheKey);
         return null;
@@ -170,7 +170,7 @@ export class HtmlCacheService {
       const success = await redisClient.del(cacheKey);
 
       if (success) {
-        console.log(`Cache DELETE: ${cacheKey}`);
+        console.info(`Cache DELETE: ${cacheKey}`);
       }
 
       return success;
@@ -201,7 +201,13 @@ export class HtmlCacheService {
   /**
    * 캐시 통계 반환 (모니터링용)
    */
-  getCacheStats() {
+  getCacheStats(): {
+    hitRatio: number;
+    cacheKeyCount: number;
+    hits: number;
+    misses: number;
+    totalRequests: number;
+  } {
     const hitRatio =
       this.cacheStats.totalRequests > 0 ? this.cacheStats.hits / this.cacheStats.totalRequests : 0;
 
@@ -217,7 +223,7 @@ export class HtmlCacheService {
    * 어드민에서 데이터를 등록 하면 데이터가 변경 되지만
    * 파라미터와 상관없이 데이터가 일치한 경우에만 캐시키를 생성
    */
-  private generateCacheKey(url: string, skipParams: boolean = true, contentType?: string): string {
+  private generateCacheKey(url: string, skipParams: boolean = true, _contentType?: string): string {
     // 캐시키 맵에서 이미 생성된 키가 있는지 확인
     const cacheMapKey = `${url}:${skipParams}`;
     if (this.cacheKeyMap.has(cacheMapKey)) {
@@ -323,7 +329,7 @@ export class HtmlCacheService {
       this.cacheStats.misses++;
     }
 
-    console.log(`Recording cache metrics: ${result} for key: ${cacheKey}`);
+    console.info(`Recording cache metrics: ${result} for key: ${cacheKey}`);
     // 메트릭 시스템에 기록 (동적 import)
     this.sendMetrics(result, cacheKey);
   }
@@ -340,10 +346,10 @@ export class HtmlCacheService {
 
         if (result === 'hit') {
           ProxyMetrics.recordCacheHit('html', cacheKey, responseTime);
-          console.log(`✅ Recorded cache HIT for: ${cacheKey}`);
+          console.info(`✅ Recorded cache HIT for: ${cacheKey}`);
         } else {
           ProxyMetrics.recordCacheMiss('html', cacheKey, responseTime);
-          console.log(`❌ Recorded cache MISS for: ${cacheKey}`);
+          console.info(`❌ Recorded cache MISS for: ${cacheKey}`);
         }
 
         // 히트율 계산 및 업데이트
@@ -357,7 +363,7 @@ export class HtmlCacheService {
           hitRatio: hitRatio,
         });
 
-        console.log(
+        console.info(
           `📊 Cache stats updated: hitRatio=${hitRatio.toFixed(3)}, totalKeys=${this.cacheKeyMap.size}, hits=${this.cacheStats.hits}, misses=${this.cacheStats.misses}`,
         );
         return;
@@ -382,10 +388,10 @@ export class HtmlCacheService {
 
         if (result === 'hit') {
           ProxyMetrics.recordCacheHit('html', cacheKey, responseTime);
-          console.log(`✅ Recorded cache HIT for: ${cacheKey}`);
+          console.info(`✅ Recorded cache HIT for: ${cacheKey}`);
         } else {
           ProxyMetrics.recordCacheMiss('html', cacheKey, responseTime);
-          console.log(`❌ Recorded cache MISS for: ${cacheKey}`);
+          console.info(`❌ Recorded cache MISS for: ${cacheKey}`);
         }
 
         // 히트율 계산 및 업데이트
@@ -399,7 +405,7 @@ export class HtmlCacheService {
           hitRatio: hitRatio,
         });
 
-        console.log(
+        console.info(
           `📊 Cache stats updated: hitRatio=${hitRatio.toFixed(3)}, totalKeys=${this.cacheKeyMap.size}, hits=${this.cacheStats.hits}, misses=${this.cacheStats.misses}`,
         );
       } catch (importError) {

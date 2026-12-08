@@ -7,7 +7,7 @@ import {
   UserTokenPayload,
 } from '../interfaces/auth';
 import { Config } from '../config/config';
-import { AuthenticationError, BaseError, ErrorCode } from '../middlewares/errorMiddleware';
+import { AuthenticationError } from '../middlewares/errorMiddleware';
 
 export class TokenService {
   private static instance: TokenService;

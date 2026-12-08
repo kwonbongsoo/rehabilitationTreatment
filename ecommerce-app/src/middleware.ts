@@ -71,7 +71,7 @@ async function recordHttpMetric(
 
     // 개발 환경에서 로그 출력
     if (process.env.NODE_ENV === 'development') {
-      console.log(`📊 Next.js Metric: ${method} ${route} - ${status} (${duration.toFixed(3)}s)`);
+      console.info(`📊 Next.js Metric: ${method} ${route} - ${status} (${duration.toFixed(3)}s)`);
     }
   } catch {
     // 메트릭 기록 실패는 조용히 무시

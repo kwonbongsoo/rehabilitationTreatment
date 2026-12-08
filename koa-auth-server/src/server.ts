@@ -8,14 +8,15 @@ async function startServer(): Promise<void> {
 
   // 서버 시작
   app.listen(port, () => {
-    console.log(`✨ Auth server started on port ${port}`);
-    console.log(`🚀 http://localhost:${port}`);
+    console.info(`✨ Auth server started on port ${port}`);
+    console.info(`🚀 http://localhost:${port}`);
 
     // Event Loop Lag 측정 시작
     try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
       const { authMetrics } = require('/app/monitoring/koa-metrics.js');
       authMetrics.startEventLoopLagMeasurement('koa-auth-server', 5000);
-      console.log('📈 Event Loop Lag 측정 시작됨');
+      console.info('📈 Event Loop Lag 측정 시작됨');
     } catch (error) {
       console.warn('Failed to start Event Loop Lag measurement:', (error as Error).message);
     }
@@ -26,7 +27,7 @@ async function startServer(): Promise<void> {
   process.on('SIGTERM', gracefulShutdown);
 
   function gracefulShutdown(): void {
-    console.log('🛑 Shutting down server...');
+    console.info('🛑 Shutting down server...');
     // 여기에 리소스 정리 코드 추가
     process.exit(0);
   }

@@ -28,7 +28,7 @@ export class MemberService implements IMemberService {
     return MemberService.instance;
   }
 
-  async init() {
+  async init(): Promise<void> {
     const password = await bcrypt.hash('123123123', 10);
     await this.prisma.member.create({
       data: {
@@ -42,8 +42,6 @@ export class MemberService implements IMemberService {
 
   // ===== 공개 API 메서드 =====
   async create(data: MemberInput): Promise<MemberOutput> {
-    const startTime = Date.now();
-
     // 1. 비즈니스 규칙 검증
     this.validateCreateMember(data);
 

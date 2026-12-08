@@ -61,10 +61,10 @@ class HttpClient {
       }
 
       if (process.env.NODE_ENV === 'development') {
-        console.log(`🔍 HTTP Request: ${method} ${url}`);
-        console.log('📋 Request Headers:', requestHeaders);
+        console.info(`🔍 HTTP Request: ${method} ${url}`);
+        console.info('📋 Request Headers:', requestHeaders);
         if (body) {
-          console.log('📦 Request Body:', body);
+          console.info('📦 Request Body:', body);
         }
       }
 
@@ -97,8 +97,8 @@ class HttpClient {
       const responseText = await response.text();
 
       if (process.env.NODE_ENV === 'development') {
-        console.log(`✅ HTTP Response: ${response.status}`);
-        console.log('📄 Response Body:', responseText);
+        console.info(`✅ HTTP Response: ${response.status}`);
+        console.info('📄 Response Body:', responseText);
       }
 
       if (!responseText) {

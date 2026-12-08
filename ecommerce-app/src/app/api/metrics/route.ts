@@ -10,7 +10,7 @@ let lastCpuTime = Date.now();
 let globalMetricsClient: any = null;
 
 // 메트릭 클라이언트 초기화 함수 (싱글톤)
-async function initializeMetricsClient() {
+async function initializeMetricsClient(): Promise<any> {
   if (globalMetricsClient) {
     return globalMetricsClient;
   }
@@ -20,10 +20,10 @@ async function initializeMetricsClient() {
     try {
       const metricsPath = join(process.cwd(), 'monitoring', 'nextjs-metrics.mjs');
       const metricsUrl = pathToFileURL(metricsPath).href;
-      console.log('Attempting to load Docker metrics module from:', metricsUrl);
+      console.info('Attempting to load Docker metrics module from:', metricsUrl);
       // Docker runtime에만 존재하는 파일
       const metricsModule = await import(metricsUrl);
-      console.log('✅ Using Docker metrics module (already initialized)');
+      console.info('✅ Using Docker metrics module (already initialized)');
       globalMetricsClient = metricsModule.client;
       return globalMetricsClient;
     } catch (dockerError) {
@@ -45,7 +45,7 @@ async function initializeMetricsClient() {
       prefix: 'nextjs_',
     });
 
-    console.log('✅ Using fallback prom-client');
+    console.info('✅ Using fallback prom-client');
     globalMetricsClient = client;
     return globalMetricsClient;
   } catch (error) {
@@ -55,7 +55,18 @@ async function initializeMetricsClient() {
 }
 
 // 메트릭 데이터 가져오기 함수
-async function getMetricsData() {
+interface MetricsData {
+  totalRequests: number;
+  avgResponseTime: number;
+  requestRate: number;
+  requestRateOneMin: number;
+  requestRateFiveMin: number;
+  totalErrors: number;
+  timeElapsed: number;
+  requestsBreakdown: Map<string, number>;
+}
+
+async function getMetricsData(): Promise<MetricsData> {
   try {
     // record 엔드포인트의 metricsStore를 직접 import하여 사용
     const { metricsStore } = await import('./record/route');
@@ -128,7 +139,7 @@ async function getMetricsData() {
 }
 
 // 메트릭 수집 함수
-async function getPrometheusMetrics() {
+async function getPrometheusMetrics(): Promise<string> {
   try {
     // 메트릭 클라이언트 초기화
     const client = await initializeMetricsClient();
@@ -250,13 +261,13 @@ export function recordMetric(
   value?: number,
   method?: string,
   status?: number,
-) {
+): void {
   // 이 함수는 record 엔드포인트의 함수와 동일한 기능을 제공
   // 실제 로직은 record/route.ts에 구현되어 있음
-  console.log(`📊 Recording metric: ${type} for ${route}`, { value, method, status });
+  console.info(`📊 Recording metric: ${type} for ${route}`, { value, method, status });
 }
 
-export async function GET() {
+export async function GET(): Promise<NextResponse<unknown>> {
   try {
     const metrics = await getPrometheusMetrics();
 
@@ -285,14 +296,14 @@ export async function GET() {
   }
 }
 
-export async function POST() {
+export async function POST(): Promise<NextResponse<unknown>> {
   return new NextResponse('Method not allowed', { status: 405 });
 }
 
-export async function PUT() {
+export async function PUT(): Promise<NextResponse<unknown>> {
   return new NextResponse('Method not allowed', { status: 405 });
 }
 
-export async function DELETE() {
+export async function DELETE(): Promise<NextResponse<unknown>> {
   return new NextResponse('Method not allowed', { status: 405 });
 }

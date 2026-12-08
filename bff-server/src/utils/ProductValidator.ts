@@ -1,9 +1,5 @@
-import { BaseError, ErrorCode, ValidationError } from '@ecommerce/common';
+import { ValidationError } from '@ecommerce/common';
 import { CreateProductRequest, CreateProductOptionRequest } from '../types/productTypes';
-
-interface ValidationRule<T> {
-  validate(value: T): ValidationResult;
-}
 
 interface ValidationResult {
   isValid: boolean;

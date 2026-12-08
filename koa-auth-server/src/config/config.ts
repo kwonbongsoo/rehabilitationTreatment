@@ -163,7 +163,7 @@ export class Config {
     config.retryStrategy = (times: number) => {
       const delay = Math.min(times * 500, 3000);
       if (process.env.NODE_ENV !== 'production') {
-        console.log(`Redis 연결 재시도... (${times}번째 시도, ${delay}ms 후)`);
+        console.info(`Redis 연결 재시도... (${times}번째 시도, ${delay}ms 후)`);
       }
       return delay;
     };
