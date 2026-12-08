@@ -20,14 +20,15 @@ const metricsPath = '/app/monitoring/member-metrics.js';
 let metricsModule: any = null;
 
 // Member 메트릭 시스템 동적 로딩
-async function loadMetrics() {
+async function loadMetrics(): Promise<any> {
   try {
     if (process.env.METRICS_ENABLED === 'true') {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
       metricsModule = require(metricsPath);
-      console.log('Member Server metrics system loaded successfully');
+      console.info('Member Server metrics system loaded successfully');
       return metricsModule;
     } else {
-      console.log('Member Server metrics disabled by METRICS_ENABLED flag');
+      console.info('Member Server metrics disabled by METRICS_ENABLED flag');
       return null;
     }
   } catch (error) {
@@ -35,7 +36,7 @@ async function loadMetrics() {
       'Failed to load metrics in Member Server:',
       error instanceof Error ? error.message : error,
     );
-    console.log('Member Server continues without metrics');
+    console.info('Member Server continues without metrics');
     return null;
   }
 }
@@ -64,7 +65,7 @@ export async function buildApp(): Promise<FastifyInstance> {
     await app.register(metrics.metricsPlugin, {
       serviceName: 'member-server',
     });
-    console.log('Metrics plugin registered for member-server');
+    console.info('Metrics plugin registered for member-server');
   }
 
   // 싱글톤 의존성 설정

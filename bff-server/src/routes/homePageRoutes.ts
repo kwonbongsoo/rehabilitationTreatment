@@ -1,7 +1,7 @@
 import { FastifyInstance } from 'fastify';
 import homePageController from '../controllers/homePageController';
 
-export default async function homePageRoutes(fastify: FastifyInstance) {
+export default async function homePageRoutes(fastify: FastifyInstance): Promise<void> {
   fastify.get(
     '/api/home',
     {

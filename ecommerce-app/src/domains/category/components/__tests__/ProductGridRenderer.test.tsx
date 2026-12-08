@@ -5,9 +5,9 @@
  */
 
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, RenderResult } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useSearchParams } from 'next/navigation';
+import { ReadonlyURLSearchParams, useSearchParams } from 'next/navigation';
 import ProductGridRenderer from '../ProductGridRenderer';
 import { CategoryProvider } from '@/domains/category/context/CategoryContext';
 import { Product } from '@/domains/product/types/product';
@@ -57,17 +57,18 @@ jest.mock('../ProductGridRenderer.module.css', () => ({
 const mockUseSearchParams = useSearchParams as jest.MockedFunction<typeof useSearchParams>;
 
 // Mock search params 헬퍼
-const createMockSearchParams = (params: Record<string, string> = {}) => ({
-  get: (key: string) => params[key] || null,
-  has: (key: string) => key in params,
-  keys: () => Object.keys(params)[Symbol.iterator](),
-  values: () => Object.values(params)[Symbol.iterator](),
-  entries: () => Object.entries(params)[Symbol.iterator](),
-  forEach: (fn: (value: string, key: string) => void) => {
-    Object.entries(params).forEach(([key, value]) => fn(value, key));
-  },
-  toString: () => new URLSearchParams(params).toString(),
-});
+const createMockSearchParams = (params: Record<string, string> = {}): ReadonlyURLSearchParams =>
+  ({
+    get: (key: string) => params[key] || null,
+    has: (key: string) => key in params,
+    keys: () => Object.keys(params)[Symbol.iterator](),
+    values: () => Object.values(params)[Symbol.iterator](),
+    entries: () => Object.entries(params)[Symbol.iterator](),
+    forEach: (fn: (value: string, key: string) => void) => {
+      Object.entries(params).forEach(([key, value]) => fn(value, key));
+    },
+    toString: () => new URLSearchParams(params).toString(),
+  }) as unknown as ReadonlyURLSearchParams;
 
 // 테스트용 상품 데이터
 const mockProducts: Product[] = [
@@ -157,7 +158,7 @@ describe('ProductGridRenderer', () => {
   const renderWithProvider = (
     products = mockProducts,
     initialParams: Record<string, string> = {},
-  ) => {
+  ): RenderResult => {
     if (Object.keys(initialParams).length > 0) {
       mockUseSearchParams.mockReturnValue(createMockSearchParams(initialParams) as any);
     }
@@ -366,7 +367,7 @@ describe('ProductGridRenderer', () => {
 
   describe('동적 상태 변경', () => {
     it('컨텍스트 상태 변경이 필터링에 반영되어야 한다', async () => {
-      const TestWrapper = () => {
+      const TestWrapper = (): React.JSX.Element => {
         const [trigger, setTrigger] = React.useState(false);
 
         return (

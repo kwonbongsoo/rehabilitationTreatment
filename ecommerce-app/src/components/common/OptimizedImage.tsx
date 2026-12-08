@@ -55,6 +55,7 @@ export default function OptimizedImage({
 
   if (hasError) {
     return (
+      // eslint-disable-next-line @next/next/no-img-element -- next/image 를 쓰지 않는 경량 이미지 컴포넌트
       <img
         src={optimizedFallbackSrc}
         width={width}

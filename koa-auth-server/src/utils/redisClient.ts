@@ -20,7 +20,7 @@ export class RedisClient {
         retryStrategy: (times) => {
           const delay = Math.min(times * 500, 3000);
           if (process.env.NODE_ENV !== 'production') {
-            console.log(`Redis 연결 재시도... (${times}번째, ${delay}ms 후)`);
+            console.info(`Redis 연결 재시도... (${times}번째, ${delay}ms 후)`);
           }
           return delay;
         },
@@ -39,7 +39,7 @@ export class RedisClient {
 
       this.client.on('connect', () => {
         if (process.env.NODE_ENV !== 'production') {
-          console.log('Redis 서버에 연결됨');
+          console.info('Redis 서버에 연결됨');
         }
       });
     } catch (error) {

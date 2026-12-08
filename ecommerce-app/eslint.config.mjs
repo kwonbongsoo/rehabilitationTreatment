@@ -30,7 +30,8 @@ const config = [
     rules: {
       indent: 'off',
       semi: 'off',
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      // 운영 로그는 console.info / warn / error 로 남기고, console.log 는 디버깅용으로 보고 막는다.
+      'no-console': ['warn', { allow: ['info', 'warn', 'error'] }],
       'no-implicit-coercion': 'error',
       'no-undef': 'off',
       'getter-return': 'warn',

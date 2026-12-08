@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, RenderResult } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ReadonlyURLSearchParams, useSearchParams } from 'next/navigation';
 import ProductFiltersRenderer from '../ProductFiltersRenderer';
@@ -86,17 +86,18 @@ jest.mock('@/components/common/ProductFilters', () => {
 const mockUseSearchParams = useSearchParams as jest.MockedFunction<typeof useSearchParams>;
 
 // Mock search params 헬퍼
-const createMockSearchParams = (params: Record<string, string> = {}) => ({
-  get: (key: string) => params[key] || null,
-  has: (key: string) => key in params,
-  keys: () => Object.keys(params)[Symbol.iterator](),
-  values: () => Object.values(params)[Symbol.iterator](),
-  entries: () => Object.entries(params)[Symbol.iterator](),
-  forEach: (fn: (value: string, key: string) => void) => {
-    Object.entries(params).forEach(([key, value]) => fn(value, key));
-  },
-  toString: () => new URLSearchParams(params).toString(),
-});
+const createMockSearchParams = (params: Record<string, string> = {}): ReadonlyURLSearchParams =>
+  ({
+    get: (key: string) => params[key] || null,
+    has: (key: string) => key in params,
+    keys: () => Object.keys(params)[Symbol.iterator](),
+    values: () => Object.values(params)[Symbol.iterator](),
+    entries: () => Object.entries(params)[Symbol.iterator](),
+    forEach: (fn: (value: string, key: string) => void) => {
+      Object.entries(params).forEach(([key, value]) => fn(value, key));
+    },
+    toString: () => new URLSearchParams(params).toString(),
+  }) as unknown as ReadonlyURLSearchParams;
 
 // 테스트용 필터/정렬 옵션
 const mockFilterOptions = [
@@ -125,7 +126,7 @@ describe('ProductFiltersRenderer', () => {
     filterOptions = mockFilterOptions,
     sortOptions = mockSortOptions,
     initialParams: Record<string, string> = {},
-  ) => {
+  ): RenderResult => {
     if (Object.keys(initialParams).length > 0) {
       mockUseSearchParams.mockReturnValue(
         createMockSearchParams(initialParams) as unknown as ReadonlyURLSearchParams,

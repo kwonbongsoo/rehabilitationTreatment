@@ -63,7 +63,7 @@ export class ProductController {
    * formData.append('images', file1);
    * formData.append('images', file2);
    */
-  async registerProduct(request: FastifyRequest, reply: FastifyReply) {
+  async registerProduct(request: FastifyRequest, reply: FastifyReply): Promise<never> {
     try {
       request.log.info('🔍 상품 등록 시작 - 2단계 워크플로우');
 
@@ -93,7 +93,7 @@ export class ProductController {
   }
 
   // TODO: 기존 상품에 이미지 업로드 - 미구현
-  async uploadProductImages(request: FastifyRequest, reply: FastifyReply) {
+  async uploadProductImages(request: FastifyRequest, reply: FastifyReply): Promise<never> {
     return reply.status(501).send({
       success: false,
       error: {
@@ -104,7 +104,7 @@ export class ProductController {
   }
 
   // TODO: 판매자별 상품 목록 조회 - 미구현
-  async getProductsBySeller(request: FastifyRequest, reply: FastifyReply) {
+  async getProductsBySeller(request: FastifyRequest, reply: FastifyReply): Promise<never> {
     return reply.status(501).send({
       success: false,
       error: {
@@ -115,7 +115,7 @@ export class ProductController {
   }
 
   // TODO: 상품 이미지 삭제 - 미구현
-  async deleteProductImage(request: FastifyRequest, reply: FastifyReply) {
+  async deleteProductImage(request: FastifyRequest, reply: FastifyReply): Promise<never> {
     return reply.status(501).send({
       success: false,
       error: {
@@ -126,7 +126,7 @@ export class ProductController {
   }
 
   // TODO: 상품 옵션 조회 - 미구현
-  async getProductOptions(request: FastifyRequest, reply: FastifyReply) {
+  async getProductOptions(request: FastifyRequest, reply: FastifyReply): Promise<never> {
     return reply.status(501).send({
       success: false,
       error: {
@@ -137,7 +137,7 @@ export class ProductController {
   }
 
   // TODO: 상품 옵션 수정 - 미구현
-  async updateProductOption(request: FastifyRequest, reply: FastifyReply) {
+  async updateProductOption(request: FastifyRequest, reply: FastifyReply): Promise<never> {
     return reply.status(501).send({
       success: false,
       error: {
@@ -148,7 +148,7 @@ export class ProductController {
   }
 
   // TODO: 상품 옵션 삭제 - 미구현
-  async deleteProductOption(request: FastifyRequest, reply: FastifyReply) {
+  async deleteProductOption(request: FastifyRequest, reply: FastifyReply): Promise<never> {
     return reply.status(501).send({
       success: false,
       error: {
@@ -236,7 +236,7 @@ export class ProductController {
     if (fields.dimensions) {
       try {
         productData.dimensions = JSON.parse(fields.dimensions);
-      } catch (error) {
+      } catch {
         throw new BaseError(ErrorCode.VALIDATION_ERROR, '치수 데이터 JSON 파싱에 실패했습니다.', {
           context: { rawValue: fields.dimensions },
         });
@@ -246,7 +246,7 @@ export class ProductController {
     if (fields.specifications) {
       try {
         productData.specifications = JSON.parse(fields.specifications);
-      } catch (error) {
+      } catch {
         throw new BaseError(ErrorCode.VALIDATION_ERROR, '사양 데이터 JSON 파싱에 실패했습니다.', {
           context: { rawValue: fields.specifications },
         });
@@ -256,7 +256,7 @@ export class ProductController {
     if (fields.options) {
       try {
         productData.options = JSON.parse(fields.options);
-      } catch (error) {
+      } catch {
         throw new BaseError(ErrorCode.VALIDATION_ERROR, '옵션 데이터 JSON 파싱에 실패했습니다.', {
           context: { rawValue: fields.options },
         });
@@ -285,7 +285,7 @@ export class ProductController {
     reply: FastifyReply,
     error: unknown,
     operation: string,
-  ) {
+  ): FastifyReply {
     // BaseError 타입의 에러인 경우
     if (error instanceof BaseError) {
       this.logStructuredError(request, error, operation);

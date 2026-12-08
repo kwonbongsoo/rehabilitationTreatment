@@ -1,6 +1,6 @@
 import { HttpClient } from '@ecommerce/common';
 import { serviceEndpoints } from '../utils/config';
-import { CreateProductRequest, ProductDomainCategory, ProductDomainProduct } from '../types';
+import { ProductDomainCategory, ProductDomainProduct } from '../types';
 
 interface ProductDomainProductResponse {
   products: ProductDomainProduct[];

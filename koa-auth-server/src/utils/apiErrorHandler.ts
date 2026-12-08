@@ -3,10 +3,8 @@ import {
   ApiError,
   ApiTimeoutError,
   ApiUnavailableError,
-  ApiResponseFormatError,
   ApiRateLimitError,
 } from '../middlewares/errorMiddleware';
-import { ErrorDetails } from '../interfaces/http';
 import { ERROR_MESSAGES } from '../constants/errorMessages';
 
 export class ApiErrorHandler {

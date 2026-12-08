@@ -12,9 +12,10 @@ let metricsHandler: any = null;
 let healthHandler: any = null;
 
 // 메트릭 시스템 동적 로딩
-async function loadMetrics() {
+async function loadMetrics(): Promise<void> {
   try {
     if (process.env.METRICS_ENABLED === 'true') {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
       const metricsModule = require(metricsPath);
       ProxyMetrics = metricsModule.ProxyMetrics;
       createMetricsMiddleware = metricsModule.createMetricsMiddleware;
@@ -24,26 +25,26 @@ async function loadMetrics() {
       // 전역 객체에 ProxyMetrics 저장하여 캐시 서비스에서 접근 가능하도록 설정
       if (typeof globalThis !== 'undefined') {
         globalThis.ProxyMetrics = ProxyMetrics;
-        console.log('✅ ProxyMetrics set to globalThis for cache service access');
+        console.info('✅ ProxyMetrics set to globalThis for cache service access');
       }
 
-      console.log('✅ Proxy Server metrics system loaded successfully');
+      console.info('✅ Proxy Server metrics system loaded successfully');
     } else {
-      console.log('Proxy Server metrics disabled by METRICS_ENABLED flag');
+      console.info('Proxy Server metrics disabled by METRICS_ENABLED flag');
     }
   } catch (error) {
     console.warn(
       '⚠️ Failed to load metrics in Proxy Server:',
       error instanceof Error ? error.message : error,
     );
-    console.log('Proxy Server continues without metrics');
+    console.info('Proxy Server continues without metrics');
   }
 }
 
 // 메트릭 로딩 실행
 await loadMetrics();
 
-console.log('Proxy Server starting...');
+console.info('Proxy Server starting...');
 
 // 설정 검증 및 로깅
 try {
@@ -55,31 +56,31 @@ try {
 }
 
 // Redis 연결 초기화 및 웜업
-async function initializeServices() {
+async function initializeServices(): Promise<void> {
   try {
     // Redis 연결
     await redisClient.connect();
-    console.log('✅ Redis cache service ready');
+    console.info('✅ Redis cache service ready');
 
     // Redis 연결 테스트
     const pingResult = await redisClient.ping();
-    console.log(`✅ Redis ping: ${pingResult ? 'SUCCESS' : 'FAILED'}`);
+    console.info(`✅ Redis ping: ${pingResult ? 'SUCCESS' : 'FAILED'}`);
 
     // 컨테이너 웜업 - 유효한 테스트 토큰으로 JIT 최적화
-    console.log('🔥 Warming up proxy server...');
+    console.info('🔥 Warming up proxy server...');
     setTimeout(async () => {
       try {
         // 유효한 테스트 토큰으로 웜업
-        const warmupResponse = await fetch(`http://localhost:${config.port}/`, {
+        await fetch(`http://localhost:${config.port}/`, {
           method: 'GET',
           headers: {
             'User-Agent': 'Warmup-Request',
             Authorization: `Bearer ${config.warmupToken}`,
           },
         }).catch(() => null);
-        console.log('🔥 Server warmup completed');
+        console.info('🔥 Server warmup completed');
       } catch (error) {
-        console.log(
+        console.info(
           '⚠️ Server warmup failed (expected):',
           error instanceof Error ? error.message : error,
         );
@@ -162,20 +163,20 @@ const server = Bun.serve({
   },
 });
 
-console.log(`✨ Proxy server running on http://localhost:${config.port}`);
-console.log(`Proxying to: ${config.nextServer}`);
-console.log(`📊 Ready to handle requests!`);
+console.info(`✨ Proxy server running on http://localhost:${config.port}`);
+console.info(`Proxying to: ${config.nextServer}`);
+console.info(`📊 Ready to handle requests!`);
 
 // Graceful shutdown
 process.on('SIGINT', async () => {
-  console.log('\n🛑 Shutting down proxy server...');
+  console.info('\n🛑 Shutting down proxy server...');
   await redisClient.disconnect();
   server.stop();
   process.exit(0);
 });
 
 process.on('SIGTERM', async () => {
-  console.log('\n🛑 Received SIGTERM, shutting down...');
+  console.info('\n🛑 Received SIGTERM, shutting down...');
   await redisClient.disconnect();
   server.stop();
   process.exit(0);

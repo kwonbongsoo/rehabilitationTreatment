@@ -113,7 +113,7 @@ export class IdempotencyMiddleware {
           if (typeof payload === 'string') {
             try {
               bodyData = JSON.parse(payload);
-            } catch (e) {
+            } catch {
               bodyData = payload; // JSON이 아닌 경우 그대로 사용
             }
           } else {

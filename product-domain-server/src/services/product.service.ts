@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, Inject } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, SelectQueryBuilder } from 'typeorm';
 import { Product, ProductOption, ProductImage } from '@entities/index';
@@ -7,6 +7,7 @@ import { S3UploadService } from './s3-upload.service';
 import { BaseError, ErrorCode } from '@ecommerce/common';
 
 // 메트릭 서비스 import
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
 const { ProductMetricsService } = require('/app/monitoring/nestjs-metrics.js');
 
 @Injectable()
@@ -107,7 +108,13 @@ export class ProductService {
     return this.findOne(savedProduct.id);
   }
 
-  async findAll(queryDto: QueryProductDto) {
+  async findAll(queryDto: QueryProductDto): Promise<{
+    products: Product[];
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  }> {
     const {
       page = 1,
       limit = 10,
@@ -184,7 +191,16 @@ export class ProductService {
     }
   }
 
-  async findBySeller(sellerId: string, queryDto?: QueryProductDto) {
+  async findBySeller(
+    sellerId: string,
+    queryDto?: QueryProductDto,
+  ): Promise<{
+    products: Product[];
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  }> {
     const {
       page = 1,
       limit = 10,

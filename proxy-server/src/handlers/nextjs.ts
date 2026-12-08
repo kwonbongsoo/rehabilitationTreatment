@@ -1,7 +1,6 @@
 import { config } from '../config';
 import { BaseProxyHandler } from './base';
 import { ProxyHeaderUtils } from '../utils/proxy-headers';
-import { LoggingUtils } from '../utils/logging';
 import { cacheMiddleware } from '../middleware/cache';
 import { BaseError, ErrorCode } from '../common/errors';
 
@@ -40,7 +39,7 @@ export class NextJsHandler extends BaseProxyHandler {
         const contentType = req.headers.get('content-type') || '';
 
         if (contentType.includes('multipart/form-data')) {
-          console.log('🔄 Next.js multipart request detected in proxy');
+          console.info('🔄 Next.js multipart request detected in proxy');
           // multipart 요청은 body를 그대로 전달 (stream 유지)
           requestBody = req.body;
         } else {

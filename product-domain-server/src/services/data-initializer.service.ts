@@ -27,7 +27,7 @@ export class DataInitializerService {
         try {
           await this.categoryRepository.query('SELECT 1 FROM categories LIMIT 1');
           break; // 테이블이 존재하면 루프 종료
-        } catch (error) {
+        } catch {
           retries--;
           if (retries === 0) {
             this.logger.error('테이블이 생성되지 않았습니다. synchronize 설정을 확인하세요.');

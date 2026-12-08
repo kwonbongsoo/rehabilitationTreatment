@@ -1,5 +1,4 @@
 import { cookieUtils } from '../utils/cookie';
-import { LoggingUtils } from '../utils/logging';
 import { authMiddleware } from '../middleware/auth';
 import { kongHandler } from './kong';
 import { nextJsHandler } from './nextjs';
@@ -9,12 +8,12 @@ const metricsPath = '../../monitoring/bun-proxy-metrics.js';
 let ProxyMetrics: any = null;
 
 // 메트릭 서비스 동적 로딩
-async function loadProxyMetrics() {
+async function loadProxyMetrics(): Promise<void> {
   try {
     if (process.env.METRICS_ENABLED === 'true' && !ProxyMetrics) {
       const metricsModule = await import(metricsPath);
       ProxyMetrics = metricsModule.ProxyMetrics;
-      console.log('Proxy Handler metrics loaded');
+      console.info('Proxy Handler metrics loaded');
     }
   } catch (error) {
     console.warn('Failed to load proxy metrics:', error instanceof Error ? error.message : error);
@@ -27,7 +26,6 @@ loadProxyMetrics();
 export class ProxyHandler {
   async handleRequest(req: Request): Promise<Response> {
     const url = new URL(req.url);
-    const startTime = Date.now();
 
     // Health 체크 요청 감지
     const isHealthCheck = this.isHealthCheckRequest(req, url);
@@ -43,7 +41,6 @@ export class ProxyHandler {
       // 1. 인증 처리 (health 체크가 아닐 때만)
       let accessToken: string | null = null;
       let newTokenData = null;
-      const authTimer = null;
 
       if (!isHealthCheck) {
         const authResult = await authMiddleware.processAuth(req);

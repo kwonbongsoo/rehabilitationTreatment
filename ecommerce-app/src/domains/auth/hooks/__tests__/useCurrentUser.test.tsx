@@ -19,7 +19,10 @@ jest.mock('../../services', () => ({
 const mockGetCurrentUser = getCurrentUser as jest.MockedFunction<typeof getCurrentUser>;
 
 // Test utilities
-const createWrapper = () => {
+const createWrapper = (): {
+  ({ children }: { children: React.ReactNode }): React.ReactNode;
+  displayName: string;
+} => {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
@@ -308,7 +311,7 @@ describe('useCurrentUser', () => {
       });
 
       const queryClient = new QueryClient();
-      const wrapper = ({ children }: { children: React.ReactNode }) => (
+      const wrapper = ({ children }: { children: React.ReactNode }): React.JSX.Element => (
         <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
       );
 

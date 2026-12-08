@@ -2,7 +2,6 @@ import { Context } from 'koa';
 import { AuthService } from '../services/authService';
 import { extractCredentials, extractBearerToken } from '../utils/requestHelpers';
 import { sendSuccessResponse, sendErrorResponse } from '../utils/responseHelpers';
-import { AuthenticationError, ValidationError, BaseError } from '../middlewares/errorMiddleware';
 
 export class AuthController {
   private static instance: AuthController;

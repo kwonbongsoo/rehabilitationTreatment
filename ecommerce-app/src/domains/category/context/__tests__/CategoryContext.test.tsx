@@ -7,7 +7,7 @@
 import React from 'react';
 import { render, screen, renderHook } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useSearchParams } from 'next/navigation';
+import { ReadonlyURLSearchParams, useSearchParams } from 'next/navigation';
 import { CategoryProvider, useCategoryContext } from '../CategoryContext';
 
 // Next.js navigation 모킹
@@ -18,7 +18,7 @@ jest.mock('next/navigation', () => ({
 const mockUseSearchParams = useSearchParams as jest.MockedFunction<typeof useSearchParams>;
 
 // Mock search params 헬퍼
-const createMockSearchParams = (params: Record<string, string> = {}) =>
+const createMockSearchParams = (params: Record<string, string> = {}): ReadonlyURLSearchParams =>
   ({
     get: (key: string) => params[key] || null,
     has: (key: string) => key in params,
@@ -39,7 +39,7 @@ describe('CategoryContext', () => {
 
   describe('CategoryProvider 초기 상태', () => {
     it('기본값으로 올바르게 초기화해야 한다', () => {
-      const TestComponent = () => {
+      const TestComponent = (): React.JSX.Element => {
         const context = useCategoryContext();
         return (
           <div>
@@ -73,7 +73,7 @@ describe('CategoryContext', () => {
         }),
       );
 
-      const TestComponent = () => {
+      const TestComponent = (): React.JSX.Element => {
         const context = useCategoryContext();
         return (
           <div>
@@ -104,7 +104,7 @@ describe('CategoryContext', () => {
         }),
       );
 
-      const TestComponent = () => {
+      const TestComponent = (): React.JSX.Element => {
         const context = useCategoryContext();
         return <div data-testid="categoryId">{context.selectedCategoryId}</div>;
       };
@@ -123,7 +123,7 @@ describe('CategoryContext', () => {
     it('handleCategoryClick이 카테고리 ID를 올바르게 업데이트해야 한다', async () => {
       const user = userEvent.setup();
 
-      const TestComponent = () => {
+      const TestComponent = (): React.JSX.Element => {
         const context = useCategoryContext();
         return (
           <div>
@@ -151,7 +151,7 @@ describe('CategoryContext', () => {
     it('handleFilterChange가 필터를 올바르게 업데이트해야 한다', async () => {
       const user = userEvent.setup();
 
-      const TestComponent = () => {
+      const TestComponent = (): React.JSX.Element => {
         const context = useCategoryContext();
         return (
           <div>
@@ -179,7 +179,7 @@ describe('CategoryContext', () => {
     it('handleSortChange가 정렬을 올바르게 업데이트해야 한다', async () => {
       const user = userEvent.setup();
 
-      const TestComponent = () => {
+      const TestComponent = (): React.JSX.Element => {
         const context = useCategoryContext();
         return (
           <div>
@@ -207,7 +207,7 @@ describe('CategoryContext', () => {
     it('handleViewModeChange가 뷰 모드를 올바르게 업데이트해야 한다', async () => {
       const user = userEvent.setup();
 
-      const TestComponent = () => {
+      const TestComponent = (): React.JSX.Element => {
         const context = useCategoryContext();
         return (
           <div>
@@ -253,7 +253,7 @@ describe('CategoryContext', () => {
     });
 
     it('Provider 내부에서 정상적으로 컨텍스트를 반환해야 한다', () => {
-      const wrapper = ({ children }: { children: React.ReactNode }) => (
+      const wrapper = ({ children }: { children: React.ReactNode }): React.JSX.Element => (
         <CategoryProvider>{children}</CategoryProvider>
       );
 
@@ -277,7 +277,7 @@ describe('CategoryContext', () => {
       let initialHandlers: any;
       let rerenderedHandlers: any;
 
-      const TestComponent = ({ trigger }: { trigger: boolean }) => {
+      const TestComponent = ({ trigger }: { trigger: boolean }): React.JSX.Element => {
         const context = useCategoryContext();
 
         if (!trigger) {
@@ -327,7 +327,7 @@ describe('CategoryContext', () => {
         }),
       );
 
-      const TestComponent = () => {
+      const TestComponent = (): React.JSX.Element => {
         const context = useCategoryContext();
         return (
           <div>
@@ -350,7 +350,7 @@ describe('CategoryContext', () => {
     });
 
     it('빈 initialCategoryFilter를 처리해야 한다', () => {
-      const TestComponent = () => {
+      const TestComponent = (): React.JSX.Element => {
         const context = useCategoryContext();
         return <div data-testid="categoryId">{context.selectedCategoryId}</div>;
       };

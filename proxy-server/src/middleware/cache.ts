@@ -1,5 +1,4 @@
 import { htmlCacheService } from '../services/cache';
-import { BaseError, ErrorCode } from '../common/errors';
 
 export interface CacheMiddlewareOptions {
   ttl?: number;
@@ -48,7 +47,7 @@ export class CacheMiddleware {
           headers: { 'content-type': 'text/html; charset=utf-8' },
         };
       }
-    } catch (error) {
+    } catch {
       return null;
     }
   }

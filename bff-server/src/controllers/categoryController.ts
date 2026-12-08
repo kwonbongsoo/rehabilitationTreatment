@@ -2,13 +2,9 @@ import { FastifyRequest, FastifyReply } from 'fastify';
 import { BaseError, ErrorCode } from '@ecommerce/common';
 import categoryService from '../services/categoryService';
 
-interface CategoryDetailParams {
-  slug: string;
-}
-
 class CategoryController {
   // See All 페이지 - 모든 카테고리 조회
-  async getCategories(request: FastifyRequest, reply: FastifyReply) {
+  async getCategories(request: FastifyRequest, reply: FastifyReply): Promise<never> {
     try {
       const result = await categoryService.getCategoryPageData();
       return reply.code(200).send(result);

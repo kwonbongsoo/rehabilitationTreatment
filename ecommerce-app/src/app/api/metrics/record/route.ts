@@ -19,7 +19,7 @@ function recordMetric(
   value?: number,
   method?: string,
   status?: number,
-) {
+): void {
   const key = `${method || 'GET'}:${route}`;
   const now = Date.now();
 
@@ -72,7 +72,7 @@ function recordMetric(
   }
 }
 
-export async function POST(request: NextRequest) {
+export async function POST(request: NextRequest): Promise<NextResponse<{ success: boolean }>> {
   try {
     const body = await request.json();
     const { type, route, method, status, duration } = body;
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
 }
 
 // 메트릭 데이터 조회 (내부용)
-export async function GET() {
+export async function GET(): Promise<NextResponse> {
   try {
     // 총 요청 수
     const totalRequests = Array.from(metricsStore.requests.values()).reduce(
@@ -164,7 +164,9 @@ export async function GET() {
 }
 
 // 메트릭 초기화 (관리용)
-export async function DELETE() {
+export async function DELETE(): Promise<
+  NextResponse<{ success: boolean; message: string }> | NextResponse<{ error: string }>
+> {
   try {
     metricsStore.requests.clear();
     metricsStore.responseTime.clear();

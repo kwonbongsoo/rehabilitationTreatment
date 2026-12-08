@@ -1,6 +1,6 @@
 import { Config } from '../config/config';
 import { MemberApiClient } from '../utils/memberApiClient';
-import { BaseTokenPayload, LoginBody, TokenPayload, TokenResponseDataI } from '../interfaces/auth';
+import { LoginBody, TokenResponseDataI } from '../interfaces/auth';
 import { TokenService } from './tokenService';
 import { SessionService } from './sessionService';
 import { ValidationService } from './validationService';
@@ -11,12 +11,12 @@ const metricsPath = '/app/monitoring/koa-metrics.mjs';
 let authMetrics: any = null;
 
 // 메트릭 시스템 동적 로딩
-async function loadMetrics() {
+async function loadMetrics(): Promise<void> {
   try {
     if (process.env.METRICS_ENABLED === 'true' && !authMetrics) {
       const metricsModule = await import(metricsPath);
       authMetrics = metricsModule.authMetrics;
-      console.log('Auth Service metrics loaded');
+      console.info('Auth Service metrics loaded');
     }
   } catch (error) {
     console.warn(
@@ -65,8 +65,6 @@ export class AuthService {
    * 사용자 로그인 처리
    */
   public async login(credentials: LoginBody, previousToken?: string): Promise<TokenResponseDataI> {
-    const startTime = Date.now();
-
     try {
       // 입력 유효성 검증
       this.validationService.validateCredentials(credentials);

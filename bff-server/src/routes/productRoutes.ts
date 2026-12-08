@@ -1,7 +1,7 @@
 import { FastifyInstance } from 'fastify';
 import productController from '../controllers/productController';
 
-const productRoutes = async (fastify: FastifyInstance) => {
+const productRoutes = async (fastify: FastifyInstance): Promise<void> => {
   // 상품 등록 (2단계 워크플로우) - 멀티파트 전용
   fastify.post('/products', {
     schema: {

@@ -3,7 +3,7 @@ import { BaseError, ErrorCode } from '@ecommerce/common';
 import homePageService from '../services/homePageService';
 
 class HomePageController {
-  async getHomePage(request: FastifyRequest, reply: FastifyReply) {
+  async getHomePage(request: FastifyRequest, reply: FastifyReply): Promise<never> {
     try {
       const homePageData = await homePageService.getHomePageData();
 

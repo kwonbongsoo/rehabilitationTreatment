@@ -29,24 +29,25 @@ try {
   process.exit(1);
 }
 
-async function start() {
+async function start(): Promise<void> {
   const app = await buildApp();
   const PORT = process.env.PORT ? Number(process.env.PORT) : 5000;
   try {
     await app.listen({ port: PORT, host: '0.0.0.0' });
-    console.log(`Member server is running on http://localhost:${PORT}`);
+    console.info(`Member server is running on http://localhost:${PORT}`);
 
     // Event Loop Lag 측정 시작
     try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
       const { metrics } = require('/app/monitoring/member-metrics.js');
       const intervalId = metrics.startEventLoopLagMeasurement('member-server', 5000);
-      console.log('📈 Member Server Event Loop Lag 측정 시작됨');
+      console.info('📈 Member Server Event Loop Lag 측정 시작됨');
 
       // 서버 종료시 interval 정리
-      const gracefulShutdown = () => {
+      const gracefulShutdown = (): void => {
         if (intervalId) clearInterval(intervalId);
         app.close().then(() => {
-          console.log('✅ Member server closed gracefully');
+          console.info('✅ Member server closed gracefully');
           process.exit(0);
         });
       };
@@ -58,7 +59,7 @@ async function start() {
     }
   } catch (err) {
     app.log.error(err);
-    console.log(`Error: ${err instanceof Error ? err.message : 'Unknown error'}`);
+    console.info(`Error: ${err instanceof Error ? err.message : 'Unknown error'}`);
     process.exit(1);
   }
 }

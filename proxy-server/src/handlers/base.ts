@@ -95,7 +95,7 @@ export abstract class BaseProxyHandler {
     }
   }
 
-  protected async createProxyResponse(response: Response, req: Request): Promise<Response> {
+  protected async createProxyResponse(response: Response, _req: Request): Promise<Response> {
     try {
       const headers = new Headers(response.headers);
 

@@ -41,6 +41,7 @@ jest.mock('../OptimizedImageNext', () => {
     ...props
   }: any): ReactElement {
     return (
+      // eslint-disable-next-line @next/next/no-img-element -- next/image 를 대신하는 테스트용 목
       <img
         src={src}
         alt={alt}

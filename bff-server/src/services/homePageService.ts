@@ -6,6 +6,65 @@ import productDomainClient from '../clients/productDomainClient';
 import { RawBannerData, RawPromotionData, RawReviewData } from '../types/homePageTypes';
 import { TAGS_COLORS } from '../types/common';
 
+// 홈 화면을 구성하는 UI 컴포넌트 한 개
+interface HomeComponent<TData> {
+  id: string;
+  type: string;
+  title?: string;
+  visible: boolean;
+  data: TData;
+}
+
+interface BannerSlide {
+  id: number;
+  src: string;
+  alt: string;
+  link: string;
+  title: string;
+  description: string;
+  backgroundColor: string;
+}
+
+interface HomeCategory {
+  id: number;
+  name: string;
+  slug: string;
+  iconCode: string;
+  isActive: boolean;
+  products: never[];
+  link: string;
+}
+
+interface HomeProduct {
+  id: number;
+  name: string;
+  price: number;
+  mainImage: string;
+  rating: number;
+  reviewCount: number;
+  description: string;
+  isNew: boolean;
+  tags: Array<{ name: string; color: string }>;
+  discount?: number;
+  originalPrice?: number;
+}
+
+interface PromotionData {
+  title: string;
+  description: string;
+  link: string;
+  buttonText: string;
+}
+
+interface HomeReview {
+  id: number;
+  name: string;
+  initials: string;
+  rating: number;
+  text: string;
+  product: string;
+}
+
 class HomePageService {
   private readonly dataPath: string;
 
@@ -32,15 +91,15 @@ class HomePageService {
     }
 
     if (process.env.NODE_ENV === 'development') {
-      console.log(`🔍 Data path resolved to: ${this.dataPath}`);
-      console.log(
+      console.info(`🔍 Data path resolved to: ${this.dataPath}`);
+      console.info(
         `✅ products.json exists: ${fs.existsSync(path.join(this.dataPath, 'products.json'))}`,
       );
     }
   }
 
   // 메인 메서드: 모든 데이터를 변환하여 홈페이지 데이터 반환
-  public async getHomePageData() {
+  public async getHomePageData(): Promise<{ components: Array<HomeComponent<unknown>> }> {
     try {
       // Product domain에서 데이터 가져오기
       const [rawBanners, domainCategories, products, rawPromotions, rawReviews] = await Promise.all(
@@ -53,7 +112,7 @@ class HomePageService {
         ],
       );
 
-      const components = [];
+      const components: Array<HomeComponent<unknown>> = [];
 
       // 배너 컴포넌트
       const bannerComponent = this.transformBannerData(rawBanners);
@@ -124,7 +183,7 @@ class HomePageService {
     try {
       const filePath = path.join(this.dataPath, fileName);
       if (process.env.NODE_ENV === 'development') {
-        console.log(`Attempting to read file: ${filePath}`);
+        console.info(`Attempting to read file: ${filePath}`);
       }
       const fileContent = fs.readFileSync(filePath, 'utf-8');
       return JSON.parse(fileContent);
@@ -161,7 +220,7 @@ class HomePageService {
     return this.readJsonFile<RawReviewData[]>('reviews.json');
   }
 
-  private transformBannerData(rawData: RawBannerData[]) {
+  private transformBannerData(rawData: RawBannerData[]): HomeComponent<{ slides: BannerSlide[] }> {
     return {
       id: 'banner-1',
       type: 'banner',
@@ -183,7 +242,9 @@ class HomePageService {
     };
   }
 
-  private transformCategoryData(domainCategories: ProductDomainCategory[]) {
+  private transformCategoryData(
+    domainCategories: ProductDomainCategory[],
+  ): HomeComponent<{ categories: HomeCategory[] }> {
     const categories = domainCategories
       .filter((item) => item.isActive)
       .map((item) => ({
@@ -224,7 +285,7 @@ class HomePageService {
     id: string,
     type: string,
     title: string,
-  ) {
+  ): HomeComponent<{ products: HomeProduct[] }> {
     // 상품 타입에 따라 다른 필터링 로직 적용
     let filteredProducts: ProductDomainProduct[];
 
@@ -274,7 +335,7 @@ class HomePageService {
     };
   }
 
-  private transformPromotionData(rawData: RawPromotionData[]) {
+  private transformPromotionData(rawData: RawPromotionData[]): HomeComponent<PromotionData> | null {
     const activePromotion = rawData.find((item) => item.isActive);
     if (!activePromotion) return null;
 
@@ -291,7 +352,7 @@ class HomePageService {
     };
   }
 
-  private transformReviewData(rawData: RawReviewData[]) {
+  private transformReviewData(rawData: RawReviewData[]): HomeComponent<{ reviews: HomeReview[] }> {
     return {
       id: 'reviews-1',
       type: 'reviews',

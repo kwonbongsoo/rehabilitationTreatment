@@ -1,6 +1,6 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
 
-export async function requestLogger(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+export async function requestLogger(request: FastifyRequest, _reply: FastifyReply): Promise<void> {
   const start = Date.now();
 
   // Store start time for later use

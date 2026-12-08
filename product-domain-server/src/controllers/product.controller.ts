@@ -10,13 +10,13 @@ import {
   UseInterceptors,
   UploadedFiles,
   ParseIntPipe,
-  Req,
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { ApiTags, ApiOperation, ApiResponse, ApiConsumes, ApiBody } from '@nestjs/swagger';
 import { ProductService } from '@services/product.service';
 import { CreateProductDto, UpdateProductDto, QueryProductDto } from '@dto/index';
 import { Product } from '@entities/product.entity';
+import { ProductImage } from '@entities/product-image.entity';
 import { BaseError, ErrorCode } from '@ecommerce/common';
 
 @ApiTags('Products')
@@ -42,7 +42,13 @@ export class ProductController {
     status: 200,
     description: '상품 목록을 성공적으로 조회했습니다.',
   })
-  async findAll(@Query() queryDto: QueryProductDto) {
+  async findAll(@Query() queryDto: QueryProductDto): Promise<{
+    products: Product[];
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  }> {
     return this.productService.findAll(queryDto);
   }
 
@@ -52,7 +58,16 @@ export class ProductController {
     status: 200,
     description: '판매자별 상품 목록을 성공적으로 조회했습니다.',
   })
-  async findBySeller(@Param('sellerId') sellerId: string, @Query() queryDto: QueryProductDto) {
+  async findBySeller(
+    @Param('sellerId') sellerId: string,
+    @Query() queryDto: QueryProductDto,
+  ): Promise<{
+    products: Product[];
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  }> {
     return this.productService.findBySeller(sellerId, queryDto);
   }
 
@@ -128,7 +143,9 @@ export class ProductController {
     },
   })
   @ApiResponse({ status: 400, description: '잘못된 요청' })
-  async uploadProductImages(@UploadedFiles() files: Express.Multer.File[]) {
+  async uploadProductImages(
+    @UploadedFiles() files: Express.Multer.File[],
+  ): Promise<{ message: string; imageUrls: string[] }> {
     if (!files || files.length === 0) {
       throw new BaseError(ErrorCode.VALIDATION_ERROR, '업로드할 파일이 없습니다.');
     }
@@ -177,7 +194,7 @@ export class ProductController {
   async uploadImages(
     @Param('id', ParseIntPipe) id: number,
     @UploadedFiles() files: Express.Multer.File[],
-  ) {
+  ): Promise<{ message: string; images: ProductImage[] }> {
     // 방어 로직: 0바이트 또는 이미지가 아닌 파일 제거
     const validFiles = files.filter(
       (f) => f && f.size > 0 && typeof f.mimetype === 'string' && f.mimetype.startsWith('image/'),

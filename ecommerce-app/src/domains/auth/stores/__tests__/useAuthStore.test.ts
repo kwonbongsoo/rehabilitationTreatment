@@ -7,7 +7,7 @@ import { useAuthStore, useAuth } from '../useAuthStore';
 import type { UserResponse, UserRole } from '../../types/auth';
 
 // Zustand 스토어를 초기 상태로 리셋하는 헬퍼 함수
-const resetAuthStore = () => {
+const resetAuthStore = (): void => {
   act(() => {
     useAuthStore.getState().clearSession();
     useAuthStore.getState().setSessionInitialized(false);

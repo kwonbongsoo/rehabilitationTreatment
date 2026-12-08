@@ -98,7 +98,7 @@ export abstract class BaseHttpError extends Error {
     super(message);
   }
 
-  toResponse() {
+  toResponse(): { success: boolean; error: string; code: string; statusCode: number } {
     return {
       success: false,
       error: this.message,
@@ -149,7 +149,13 @@ export class ValidationError extends BaseHttpError {
     this.fields = fields;
   }
 
-  override toResponse() {
+  override toResponse(): {
+    success: boolean;
+    error: string;
+    code: string;
+    statusCode: number;
+    fields: Record<string, string>;
+  } {
     return {
       success: false,
       error: this.message,

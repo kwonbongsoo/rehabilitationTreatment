@@ -14,6 +14,7 @@ import { S3UploadService } from '@services/s3-upload.service';
 import { DataInitializerService } from '@services/data-initializer.service';
 
 // NestJS 전용 메트릭 시스템 활성화
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Docker 런타임에만 있는 메트릭 모듈이라 경로로 불러온다
 const { MetricsMiddleware, ProductMetricsService } = require('/app/monitoring/nestjs-metrics.js');
 
 @Module({
@@ -61,15 +62,15 @@ const { MetricsMiddleware, ProductMetricsService } = require('/app/monitoring/ne
   ],
 })
 export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer) {
+  configure(consumer: MiddlewareConsumer): void {
     // NestJS 메트릭 미들웨어 활성화
     consumer.apply(MetricsMiddleware).forRoutes('{*splat}'); // 모든 라우트에 적용 (Nest 11 / Express 5 와일드카드 문법)
 
-    console.log('✅ Product Domain Server: NestJS 메트릭 시스템 활성화');
+    console.info('✅ Product Domain Server: NestJS 메트릭 시스템 활성화');
 
     // Event Loop Lag 정기 측정 시작
     const productMetricsService = new ProductMetricsService();
     productMetricsService.startEventLoopLagMeasurement('product-server', 5000);
-    console.log('🔄 Event Loop Lag 측정 시작 (5초 간격)');
+    console.info('🔄 Event Loop Lag 측정 시작 (5초 간격)');
   }
 }
