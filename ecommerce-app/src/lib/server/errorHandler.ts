@@ -69,6 +69,9 @@ export async function handleApiServerActionResponse<T>(
  * 네트워크 에러 등 예외 상황을 처리하고 ActionResult를 반환
  */
 export function handleActionError(error: unknown): ActionResult {
+  // 사용자에게는 일반 메시지만 돌려주므로, 원인은 서버 로그에 남긴다
+  console.error('Server action error:', error);
+
   let errorMessage = '서버 오류가 발생했습니다.';
 
   if (error instanceof Error) {
