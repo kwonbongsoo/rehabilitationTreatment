@@ -19,8 +19,8 @@ class KongApiClient extends HttpClient {
         // 서버사이드
         return process.env.KONG_GATEWAY_URL || 'http://localhost:8000';
       } else {
-        // 클라이언트사이드
-        return process.env.NEXT_PUBLIC_PROXY_API_URL || 'http://localhost:9000';
+        // 클라이언트사이드: 빈 문자열이면 페이지와 같은 출처로 상대 경로 호출 (프로덕션 nginx 구성)
+        return process.env.NEXT_PUBLIC_PROXY_API_URL ?? 'http://localhost:9000';
       }
     };
 

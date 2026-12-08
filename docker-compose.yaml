@@ -3,8 +3,7 @@ services:
   redis:
     image: redis:alpine
     container_name: redis
-    ports:
-      - "6379:6379"
+    # 포트는 호스트에 노출하지 않음 (개발 환경에서만 docker-compose.override.yml에서 노출)
     # volumes 제거로 재시작 시 데이터 초기화
     # volumes:
     #   - redis_data:/data
@@ -223,9 +222,9 @@ services:
     container_name: ecommerce-app
     env_file:
       - ./ecommerce-app/.env
-    # Next.js 정적 자산 직접 접근을 위해 포트 노출
-    ports:
-      - '3000:3000'
+    # 3000 포트는 여기서 노출하지 않음
+    # - 개발/최저 사양: override.yml, min.yml에서 노출 (브라우저가 정적 자산을 직접 받음)
+    # - 프로덕션: 노출하지 않고 nginx가 /_next/ 를 내부 네트워크로 전달
     depends_on:
       - bff-server
     restart: unless-stopped

@@ -38,9 +38,17 @@ COPY ecommerce-app/tsconfig.json ./
 COPY ecommerce-app/tsconfig.base.json ./
 COPY ecommerce-app/.env ./
 
-# 빌드 시 환경변수 설정
+# 빌드 시 환경변수 설정 (assetPrefix, images.path 에 빌드 시점에 반영됨)
+# - 기본값: 브라우저가 3000 포트에서 정적 자산을 직접 받음 (개발/최저 사양)
+# - 프로덕션: docker-compose.prod.yml 이 빈 값을 넘겨 페이지와 같은 출처에서 받게 함
 ARG NEXT_PUBLIC_STATIC_URL=http://localhost:3000
 ENV NEXT_PUBLIC_STATIC_URL=$NEXT_PUBLIC_STATIC_URL
+
+# 브라우저가 호출하는 API 주소 (클라이언트 번들에 빌드 시점에 인라인됨)
+# - 기본값: 프록시 서버 9000 포트 직접 호출 (개발/최저 사양)
+# - 프로덕션: 빈 값을 넘겨 페이지와 같은 출처(nginx)로 상대 경로 호출
+ARG NEXT_PUBLIC_PROXY_API_URL=http://localhost:9000
+ENV NEXT_PUBLIC_PROXY_API_URL=$NEXT_PUBLIC_PROXY_API_URL
 
 # 빌드 (생략 가능, 필요시 추가)
 RUN npm run build

@@ -6,7 +6,7 @@
 
 - **클라이언트 사이드**: 멱등성 키 생성 + 버튼 쿨다운 + 중복 요청 차단
 - **API Gateway (Kong)**: 멱등성 플러그인으로 서버 레벨 중복 방지 (권장)
-- **서비스 레벨**: Fastify 멱등성 미들웨어로 백업 방어선
+- **서비스 레벨**: Fastify 멱등성 미들웨어로 백업 방어선 (현재 비활성화, 아래 시나리오 2 참고)
 
 ### 2. 핵심 컴포넌트
 
@@ -30,7 +30,7 @@ npm run dev
 
 1. **기본 중복 클릭 테스트**
 
-   - 회원가입 페이지(`/member/register`) 접속
+   - 회원가입 페이지(`/auth/register`) 접속
    - 폼에 유효한 데이터 입력
    - 회원가입 버튼을 **빠르게 여러 번 클릭**
    - **예상 결과**: 첫 번째 클릭만 처리되고, 이후 클릭은 무시됨
@@ -54,11 +54,13 @@ npm run dev
 
 ### 시나리오 2: 서버 사이드 멱등성 테스트
 
+> **현재 상태**: Kong에서 멱등성을 처리하므로 `fastify-member-server/src/app.ts`의 Fastify 멱등성 미들웨어 등록은 주석 처리되어 있습니다. 이 시나리오는 해당 주석을 해제했을 때만 아래 결과가 나옵니다. 기본 상태에서는 두 번째 요청이 캐시 응답 없이 그대로 다시 처리됩니다.
+
 #### 준비사항
 
 ```bash
 cd fastify-member-server
-npm run dev
+npm run dev   # 기본 포트 5000
 ```
 
 #### 테스트 절차 (직접 API 호출)
@@ -79,10 +81,10 @@ $body = @{
     password = 'password123'
 } | ConvertTo-Json
 
-$response1 = Invoke-RestMethod -Uri 'http://localhost:3002/api/members' -Method POST -Headers $headers -Body $body
+$response1 = Invoke-RestMethod -Uri 'http://localhost:5000/api/members' -Method POST -Headers $headers -Body $body
 
 # 2. 동일한 멱등성 키로 중복 요청
-$response2 = Invoke-RestMethod -Uri 'http://localhost:3002/api/members' -Method POST -Headers $headers -Body $body
+$response2 = Invoke-RestMethod -Uri 'http://localhost:5000/api/members' -Method POST -Headers $headers -Body $body
 
 # 응답 비교
 Write-Host "First Response: $($response1 | ConvertTo-Json)"
@@ -94,17 +96,19 @@ Write-Host "Second Response: $($response2 | ConvertTo-Json)"
 - 첫 번째 요청: `201 Created` 응답
 - 두 번째 요청: `201 Created` 응답 + `X-Idempotency-Replayed: true` 헤더
 - 데이터베이스에 사용자가 한 번만 생성됨
-- Redis에 멱등성 키가 캐시됨
+- Redis에 멱등성 키(`member-idempotency:*`)가 캐시됨
 
 ### 시나리오 3: Kong API Gateway 멱등성 테스트 (Kong 적용 시)
 
 #### 준비사항
 
 ```bash
-# Kong 설정 적용
-cd .
-docker-compose up kong postgres redis -d
+# Kong과 의존 서비스 실행 (서비스명은 docker-compose.yaml 기준)
+docker-compose up -d kong db redis
 ```
+
+- 개발 구성에서는 Kong 포트(8000)가 호스트로 노출되지 않습니다. `docker-compose.override.yml`의 Kong `ports` 주석을 해제한 뒤 실행하세요.
+- `/api/members` 라우트에는 token-validator 플러그인이 적용되어 있어 `Authorization` 헤더가 없으면 401이 반환됩니다. Auth 서버 로그인으로 받은 토큰을 사용하세요.
 
 #### 테스트 절차
 
@@ -113,6 +117,7 @@ docker-compose up kong postgres redis -d
 $headers = @{
     'Content-Type' = 'application/json'
     'X-Idempotency-Key' = 'kong-test-key-67890'
+    'Authorization' = 'Bearer your-jwt-token'
 }
 
 $body = @{
@@ -150,12 +155,12 @@ docker logs redis -f
 # Redis CLI 접속
 docker exec -it redis redis-cli
 
-# 멱등성 키 확인
-KEYS "member-idempotency:*"
-GET "member-idempotency:your-key-here"
+# 멱등성 키 확인 (Kong 플러그인: kong-idempotency:*, Fastify 미들웨어: member-idempotency:*)
+KEYS "kong-idempotency:*"
+GET "kong-idempotency:your-key-here"
 
 # TTL 확인
-TTL "member-idempotency:your-key-here"
+TTL "kong-idempotency:your-key-here"
 ```
 
 ### 데이터베이스 확인
