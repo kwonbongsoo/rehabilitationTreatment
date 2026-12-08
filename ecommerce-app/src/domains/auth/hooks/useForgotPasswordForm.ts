@@ -4,13 +4,12 @@
  * 기존의 복잡한 로직을 공통 모듈로 대체하고
  * 비밀번호 찾기 특화 로직만 유지
  */
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   authValidationService,
   forgotPassword as forgotPasswordAction,
 } from '@/domains/auth/services';
 import { ErrorHandler } from '@/utils/errorHandling';
-import { useCallback } from 'react';
 import { ForgotPasswordRequest } from '@/domains/auth/types/auth';
 
 /**

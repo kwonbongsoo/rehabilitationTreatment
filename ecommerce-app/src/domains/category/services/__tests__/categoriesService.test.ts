@@ -30,7 +30,7 @@ global.console.error = mockConsoleError;
 global.console.log = mockConsoleLog;
 
 describe('CategoriesService', () => {
-  const mockKongApiClient = require('@/infrastructure/clients/kongApiClient').default;
+  const mockKongApiClient = jest.requireMock('@/infrastructure/clients/kongApiClient').default;
 
   const mockCategoryOptions: Category[] = [
     {

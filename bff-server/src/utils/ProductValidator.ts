@@ -128,6 +128,33 @@ export class ProductValidator {
     }
   }
 
+  validateProductId(productId: number): void {
+    if (!productId || productId <= 0) {
+      throw new ValidationError('유효하지 않은 상품 ID입니다.', {
+        field: 'productId',
+        reason: 'invalid',
+      });
+    }
+  }
+
+  validateImageId(imageId: number): void {
+    if (!imageId || imageId <= 0) {
+      throw new ValidationError('유효하지 않은 이미지 ID입니다.', {
+        field: 'imageId',
+        reason: 'invalid',
+      });
+    }
+  }
+
+  validateOptionId(optionId: number): void {
+    if (!optionId || optionId <= 0) {
+      throw new ValidationError('유효하지 않은 옵션 ID입니다.', {
+        field: 'optionId',
+        reason: 'invalid',
+      });
+    }
+  }
+
   private validateBasicFields(data: CreateProductRequest): ValidationError[] {
     const errors: ValidationError[] = [];
 
@@ -512,33 +539,6 @@ export class ProductValidator {
     });
 
     return errors;
-  }
-
-  validateProductId(productId: number): void {
-    if (!productId || productId <= 0) {
-      throw new ValidationError('유효하지 않은 상품 ID입니다.', {
-        field: 'productId',
-        reason: 'invalid',
-      });
-    }
-  }
-
-  validateImageId(imageId: number): void {
-    if (!imageId || imageId <= 0) {
-      throw new ValidationError('유효하지 않은 이미지 ID입니다.', {
-        field: 'imageId',
-        reason: 'invalid',
-      });
-    }
-  }
-
-  validateOptionId(optionId: number): void {
-    if (!optionId || optionId <= 0) {
-      throw new ValidationError('유효하지 않은 옵션 ID입니다.', {
-        field: 'optionId',
-        reason: 'invalid',
-      });
-    }
   }
 }
 

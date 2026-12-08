@@ -20,7 +20,7 @@ export class AuthService {
         throw new Error(`Guest token API failed: ${response.status} ${response.statusText}`);
       }
 
-      const data: AuthServiceResponse = await response.json();
+      const data = (await response.json()) as AuthServiceResponse;
       if (!data.success || !data.data?.access_token) {
         throw new Error('Invalid auth service response');
       }

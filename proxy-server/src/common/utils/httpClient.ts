@@ -213,4 +213,5 @@ class HttpClient {
 }
 
 export default HttpClient;
-export { HttpClient, FetchOptions, ApiResponse };
+export { HttpClient };
+export type { FetchOptions, ApiResponse };

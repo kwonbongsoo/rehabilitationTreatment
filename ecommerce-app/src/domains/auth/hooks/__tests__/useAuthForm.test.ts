@@ -27,7 +27,8 @@ const mockAuthValidationService = authValidationService as jest.Mocked<
 >;
 
 // useFormState mock implementation
-const mockUseFormState = require('@/hooks/useFormState').useFormState as jest.MockedFunction<any>;
+const mockUseFormState = jest.requireMock('@/hooks/useFormState')
+  .useFormState as jest.MockedFunction<any>;
 
 describe('useAuthForm', () => {
   const mockOnSubmit = jest.fn();

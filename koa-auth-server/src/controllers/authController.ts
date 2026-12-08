@@ -5,8 +5,8 @@ import { sendSuccessResponse, sendErrorResponse } from '../utils/responseHelpers
 import { AuthenticationError, ValidationError, BaseError } from '../middlewares/errorMiddleware';
 
 export class AuthController {
-  private authService: AuthService;
   private static instance: AuthController;
+  private authService: AuthService;
 
   private constructor(authService?: AuthService) {
     // 의존성 주입 패턴 적용

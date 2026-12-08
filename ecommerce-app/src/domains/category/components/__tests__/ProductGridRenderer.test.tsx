@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useSearchParams } from 'next/navigation';
 import ProductGridRenderer from '../ProductGridRenderer';
@@ -386,9 +386,7 @@ describe('ProductGridRenderer', () => {
 
       // 상태 변경 트리거 (실제로는 컨텍스트의 핸들러를 통해 변경되어야 함)
       const user = userEvent.setup();
-      await act(async () => {
-        await user.click(screen.getByTestId('change-filter'));
-      });
+      await user.click(screen.getByTestId('change-filter'));
 
       // 여전히 모든 상품이 표시되어야 함 (실제 필터 변경이 없었으므로)
       expect(screen.getAllByTestId(/^product-\d+$/)).toHaveLength(4);
@@ -401,9 +399,7 @@ describe('ProductGridRenderer', () => {
       renderWithProvider();
 
       // ProductCard 클릭 (onWishlistToggle 호출)
-      await act(async () => {
-        await user.click(screen.getByTestId('product-1'));
-      });
+      await user.click(screen.getByTestId('product-1'));
 
       // 함수가 호출되었는지 확인 (현재 구현에서는 단순히 productId를 반환)
       expect(screen.getByTestId('product-1')).toBeInTheDocument();

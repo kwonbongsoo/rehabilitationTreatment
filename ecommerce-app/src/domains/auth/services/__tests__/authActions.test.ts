@@ -62,10 +62,9 @@ describe('authActions', () => {
     );
 
     // Mock serverActionErrorHandler
-    const {
-      handleApiResponseForServerAction,
-      safeServerAction,
-    } = require('@/lib/server/serverActionErrorHandler');
+    const { handleApiResponseForServerAction, safeServerAction } = jest.requireMock(
+      '@/lib/server/serverActionErrorHandler',
+    );
     safeServerAction.mockImplementation(async (fn: any) => {
       try {
         const result = await fn();
@@ -187,7 +186,9 @@ describe('authActions', () => {
       mockFetch.mockResolvedValue(mockResponse as unknown as Response);
       mockCookieStore.get.mockReturnValue(null);
 
-      const { handleApiResponseForServerAction } = require('@/lib/server/serverActionErrorHandler');
+      const { handleApiResponseForServerAction } = jest.requireMock(
+        '@/lib/server/serverActionErrorHandler',
+      );
       handleApiResponseForServerAction.mockResolvedValue({
         success: false,
         error: '인증에 실패했습니다.',
@@ -270,7 +271,9 @@ describe('authActions', () => {
 
       mockFetch.mockResolvedValue(mockResponse as unknown as Response);
 
-      const { handleApiResponseForServerAction } = require('@/lib/server/serverActionErrorHandler');
+      const { handleApiResponseForServerAction } = jest.requireMock(
+        '@/lib/server/serverActionErrorHandler',
+      );
       handleApiResponseForServerAction.mockResolvedValue({
         success: false,
         error: '서버 오류',
@@ -332,7 +335,9 @@ describe('authActions', () => {
 
       mockFetch.mockResolvedValue(mockResponse as unknown as Response);
 
-      const { handleApiResponseForServerAction } = require('@/lib/server/serverActionErrorHandler');
+      const { handleApiResponseForServerAction } = jest.requireMock(
+        '@/lib/server/serverActionErrorHandler',
+      );
       handleApiResponseForServerAction.mockResolvedValue({
         success: true,
         data: mockRegisterResponse,
@@ -392,7 +397,9 @@ describe('authActions', () => {
 
       mockFetch.mockResolvedValue(mockResponse as unknown as Response);
 
-      const { handleApiResponseForServerAction } = require('@/lib/server/serverActionErrorHandler');
+      const { handleApiResponseForServerAction } = jest.requireMock(
+        '@/lib/server/serverActionErrorHandler',
+      );
       handleApiResponseForServerAction.mockResolvedValue({
         success: true,
         data: { success: true },

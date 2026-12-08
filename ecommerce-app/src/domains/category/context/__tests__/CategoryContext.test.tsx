@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { render, screen, act, renderHook } from '@testing-library/react';
+import { render, screen, renderHook } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useSearchParams } from 'next/navigation';
 import { CategoryProvider, useCategoryContext } from '../CategoryContext';
@@ -143,9 +143,7 @@ describe('CategoryContext', () => {
 
       expect(screen.getByTestId('categoryId')).toHaveTextContent('0');
 
-      await act(async () => {
-        await user.click(screen.getByTestId('categoryButton'));
-      });
+      await user.click(screen.getByTestId('categoryButton'));
 
       expect(screen.getByTestId('categoryId')).toHaveTextContent('3');
     });
@@ -173,9 +171,7 @@ describe('CategoryContext', () => {
 
       expect(screen.getByTestId('filter')).toHaveTextContent('전체');
 
-      await act(async () => {
-        await user.click(screen.getByTestId('filterButton'));
-      });
+      await user.click(screen.getByTestId('filterButton'));
 
       expect(screen.getByTestId('filter')).toHaveTextContent('신상품');
     });
@@ -203,9 +199,7 @@ describe('CategoryContext', () => {
 
       expect(screen.getByTestId('sort')).toHaveTextContent('popular');
 
-      await act(async () => {
-        await user.click(screen.getByTestId('sortButton'));
-      });
+      await user.click(screen.getByTestId('sortButton'));
 
       expect(screen.getByTestId('sort')).toHaveTextContent('price-high');
     });
@@ -236,9 +230,7 @@ describe('CategoryContext', () => {
 
       expect(screen.getByTestId('viewMode')).toHaveTextContent('grid');
 
-      await act(async () => {
-        await user.click(screen.getByTestId('viewModeButton'));
-      });
+      await user.click(screen.getByTestId('viewModeButton'));
 
       expect(screen.getByTestId('viewMode')).toHaveTextContent('list');
     });

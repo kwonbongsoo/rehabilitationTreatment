@@ -33,7 +33,7 @@ describe('HeaderBuilderFactory', () => {
   describe('createForApiRequest', () => {
     it('should create header builder with content-type and bearer auth preset', async () => {
       // Mock cookies to return a token
-      const { cookies } = require('next/headers');
+      const { cookies } = jest.requireMock('next/headers');
       cookies.mockResolvedValue({
         get: jest.fn().mockReturnValue({ value: 'test-token' }),
       });
@@ -77,7 +77,7 @@ describe('HeaderBuilderFactory', () => {
   describe('createForIdempotentRequest', () => {
     it('should create header builder with idempotency key', async () => {
       // Mock cookies to return a token
-      const { cookies } = require('next/headers');
+      const { cookies } = jest.requireMock('next/headers');
       cookies.mockResolvedValue({
         get: jest.fn().mockReturnValue({ value: 'test-token' }),
       });
@@ -156,7 +156,7 @@ describe('HttpHeaderBuilder', () => {
   describe('header building chain', () => {
     it('should build headers with all chained methods', async () => {
       // Mock cookies
-      const { cookies } = require('next/headers');
+      const { cookies } = jest.requireMock('next/headers');
       cookies.mockResolvedValue({
         get: jest.fn().mockReturnValue({ value: 'chain-test-token' }),
       });
@@ -180,7 +180,7 @@ describe('HttpHeaderBuilder', () => {
     });
 
     it('should handle optional parameters gracefully', async () => {
-      const { cookies } = require('next/headers');
+      const { cookies } = jest.requireMock('next/headers');
       cookies.mockResolvedValue({
         get: jest.fn().mockReturnValue(undefined),
       });
@@ -198,7 +198,7 @@ describe('HttpHeaderBuilder', () => {
     });
 
     it('should prefer explicit auth value over cookies', async () => {
-      const { cookies } = require('next/headers');
+      const { cookies } = jest.requireMock('next/headers');
       cookies.mockResolvedValue({
         get: jest.fn().mockReturnValue({ value: 'cookie-token' }),
       });
@@ -213,12 +213,12 @@ describe('HttpHeaderBuilder', () => {
 
   describe('auth token resolution', () => {
     it('should resolve token from request headers first', async () => {
-      const { headers } = require('next/headers');
+      const { headers } = jest.requireMock('next/headers');
       headers.mockResolvedValue({
         get: jest.fn().mockReturnValue('Bearer header-token'),
       });
 
-      const { cookies } = require('next/headers');
+      const { cookies } = jest.requireMock('next/headers');
       cookies.mockResolvedValue({
         get: jest.fn().mockReturnValue({ value: 'cookie-token' }),
       });
@@ -230,10 +230,10 @@ describe('HttpHeaderBuilder', () => {
     });
 
     it('should fallback to cookies when headers fail', async () => {
-      const { headers } = require('next/headers');
+      const { headers } = jest.requireMock('next/headers');
       headers.mockRejectedValue(new Error('Headers not available'));
 
-      const { cookies } = require('next/headers');
+      const { cookies } = jest.requireMock('next/headers');
       cookies.mockResolvedValue({
         get: jest.fn().mockReturnValue({ value: 'fallback-token' }),
       });
@@ -245,12 +245,12 @@ describe('HttpHeaderBuilder', () => {
     });
 
     it('should handle missing tokens gracefully', async () => {
-      const { headers } = require('next/headers');
+      const { headers } = jest.requireMock('next/headers');
       headers.mockResolvedValue({
         get: jest.fn().mockReturnValue(null),
       });
 
-      const { cookies } = require('next/headers');
+      const { cookies } = jest.requireMock('next/headers');
       cookies.mockResolvedValue({
         get: jest.fn().mockReturnValue(undefined),
       });

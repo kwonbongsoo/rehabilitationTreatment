@@ -33,7 +33,8 @@ const mockNotificationManager = {
   showWarning: jest.fn(),
   showInfo: jest.fn(),
 };
-require('../../../../utils/notifications').NotificationManager = mockNotificationManager;
+jest.requireMock<Record<string, unknown>>('../../../../utils/notifications').NotificationManager =
+  mockNotificationManager;
 
 describe('useCartActions', () => {
   // Mock store functions

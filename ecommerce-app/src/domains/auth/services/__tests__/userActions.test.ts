@@ -41,10 +41,9 @@ describe('userActions', () => {
     (HeaderBuilderFactory.createForApiRequest as jest.Mock).mockReturnValue(mockHeaderBuilder);
 
     // Mock errorHandler
-    const {
-      handleApiServerActionResponse,
-      handleActionError,
-    } = require('@/lib/server/errorHandler');
+    const { handleApiServerActionResponse, handleActionError } = jest.requireMock(
+      '@/lib/server/errorHandler',
+    );
 
     handleApiServerActionResponse.mockImplementation(async (response: any) => {
       if (response.ok) {
@@ -120,7 +119,7 @@ describe('userActions', () => {
 
       mockFetch.mockResolvedValue(mockResponse as unknown as Response);
 
-      const { handleActionError } = require('@/lib/server/errorHandler');
+      const { handleActionError } = jest.requireMock('@/lib/server/errorHandler');
       handleActionError.mockReturnValue({
         success: false,
         error: '인증에 실패했습니다.',
@@ -240,7 +239,7 @@ describe('userActions', () => {
 
       mockFetch.mockResolvedValue(mockResponse as unknown as Response);
 
-      const { handleActionError } = require('@/lib/server/errorHandler');
+      const { handleActionError } = jest.requireMock('@/lib/server/errorHandler');
       handleActionError.mockReturnValue({
         success: false,
         error: '인증에 실패했습니다.',
@@ -262,7 +261,7 @@ describe('userActions', () => {
 
       mockFetch.mockResolvedValue(mockResponse as unknown as Response);
 
-      const { handleActionError } = require('@/lib/server/errorHandler');
+      const { handleActionError } = jest.requireMock('@/lib/server/errorHandler');
       handleActionError.mockReturnValue({
         success: false,
         error: null, // null 에러

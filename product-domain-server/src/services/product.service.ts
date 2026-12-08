@@ -107,36 +107,6 @@ export class ProductService {
     return this.findOne(savedProduct.id);
   }
 
-  /**
-   * 이미지 URL로부터 ProductImage 엔티티 생성
-   */
-  private async createProductImagesFromUrls(productId: number, imageUrls: string[]): Promise<void> {
-    const productImages = imageUrls.map((url, index) => {
-      // URL에서 파일명 추출
-      const fileName = url.split('/').pop() || `image_${index}`;
-
-      return this.productImageRepository.create({
-        productId,
-        imageUrl: url,
-        originalUrl: url,
-        fileName,
-        fileType: 'image/jpeg', // 기본값, 실제로는 URL에서 추출하거나 별도로 저장
-        fileSize: 0, // 실제 크기는 별도 API로 조회 가능
-        sortOrder: index,
-        isMain: index === 0,
-      });
-    });
-
-    await this.productImageRepository.save(productImages);
-
-    // 메인 이미지 설정
-    if (imageUrls.length > 0 && imageUrls[0]) {
-      await this.productRepository.update(productId, {
-        mainImage: imageUrls[0],
-      });
-    }
-  }
-
   async findAll(queryDto: QueryProductDto) {
     const {
       page = 1,
@@ -381,6 +351,36 @@ export class ProductService {
           await this.productRepository.save(product);
         }
       }
+    }
+  }
+
+  /**
+   * 이미지 URL로부터 ProductImage 엔티티 생성
+   */
+  private async createProductImagesFromUrls(productId: number, imageUrls: string[]): Promise<void> {
+    const productImages = imageUrls.map((url, index) => {
+      // URL에서 파일명 추출
+      const fileName = url.split('/').pop() || `image_${index}`;
+
+      return this.productImageRepository.create({
+        productId,
+        imageUrl: url,
+        originalUrl: url,
+        fileName,
+        fileType: 'image/jpeg', // 기본값, 실제로는 URL에서 추출하거나 별도로 저장
+        fileSize: 0, // 실제 크기는 별도 API로 조회 가능
+        sortOrder: index,
+        isMain: index === 0,
+      });
+    });
+
+    await this.productImageRepository.save(productImages);
+
+    // 메인 이미지 설정
+    if (imageUrls.length > 0 && imageUrls[0]) {
+      await this.productRepository.update(productId, {
+        mainImage: imageUrls[0],
+      });
     }
   }
 

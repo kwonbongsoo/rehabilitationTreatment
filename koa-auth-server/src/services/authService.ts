@@ -33,12 +33,12 @@ loadMetrics();
  * 인증 서비스: 인증 관련 비즈니스 로직 처리
  */
 export class AuthService {
+  private static instance: AuthService;
   private config: Config;
   private memberApiClient: MemberApiClient;
   private tokenService: TokenService;
   private sessionService: SessionService;
   private validationService: ValidationService;
-  private static instance: AuthService;
 
   constructor(
     config?: Config,

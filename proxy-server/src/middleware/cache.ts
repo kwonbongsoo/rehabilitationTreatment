@@ -19,6 +19,7 @@ export class CacheMiddleware {
     'ENOTFOUND',
     '페이지를 불러오는 중 오류가 발생했습니다.',
   ];
+
   /**
    * 캐시에서 HTML 콘텐츠 조회
    */
@@ -111,7 +112,7 @@ export class CacheMiddleware {
         await htmlCacheService.set(
           url,
           JSON.stringify(cacheData),
-          { ttl: options.ttl },
+          options.ttl !== undefined ? { ttl: options.ttl } : {},
           contentType,
         );
       } catch (cacheSetError) {
@@ -135,40 +136,6 @@ export class CacheMiddleware {
       // 에러 발생 시에도 원본 응답 반환
       return response;
     }
-  }
-
-  /**
-   * HTML 내용이 유효한지 검증
-   */
-  private isValidHtmlContent(content: string, statusCode: number): boolean {
-    // 빈 내용 체크
-    if (!content || content.trim().length === 0) {
-      return false;
-    }
-
-    // 에러 상태 코드는 캐시하지 않음
-    if (statusCode >= 400) {
-      return false;
-    }
-
-    // Next.js 에러 페이지 감지
-    const errorIndicators = CacheMiddleware.ERROR_INDICATORS;
-
-    // 에러 지시자가 포함된 내용은 캐시하지 않음
-    const hasErrorIndicator = errorIndicators.some((indicator) => content.includes(indicator));
-
-    if (hasErrorIndicator) {
-      return false;
-    }
-
-    // HTML 문서 구조 최소 요구사항 확인
-    const hasBasicHtmlStructure = content.includes('<html') || content.includes('<!DOCTYPE');
-
-    if (!hasBasicHtmlStructure) {
-      return false;
-    }
-
-    return true;
   }
 
   /**
@@ -225,6 +192,40 @@ export class CacheMiddleware {
   async getCacheStats(): Promise<{ hits: number; misses: number; total: number }> {
     // 향후 Redis에서 통계 정보를 가져올 수 있도록 구현
     return { hits: 0, misses: 0, total: 0 };
+  }
+
+  /**
+   * HTML 내용이 유효한지 검증
+   */
+  private isValidHtmlContent(content: string, statusCode: number): boolean {
+    // 빈 내용 체크
+    if (!content || content.trim().length === 0) {
+      return false;
+    }
+
+    // 에러 상태 코드는 캐시하지 않음
+    if (statusCode >= 400) {
+      return false;
+    }
+
+    // Next.js 에러 페이지 감지
+    const errorIndicators = CacheMiddleware.ERROR_INDICATORS;
+
+    // 에러 지시자가 포함된 내용은 캐시하지 않음
+    const hasErrorIndicator = errorIndicators.some((indicator) => content.includes(indicator));
+
+    if (hasErrorIndicator) {
+      return false;
+    }
+
+    // HTML 문서 구조 최소 요구사항 확인
+    const hasBasicHtmlStructure = content.includes('<html') || content.includes('<!DOCTYPE');
+
+    if (!hasBasicHtmlStructure) {
+      return false;
+    }
+
+    return true;
   }
 }
 

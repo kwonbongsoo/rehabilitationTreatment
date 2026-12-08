@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { render, screen, RenderResult } from '@testing-library/react';
+import { fireEvent, render, screen, RenderResult } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useSearchParams } from 'next/navigation';
 import CategoryGridRenderer from '../CategoryGridRenderer';
@@ -255,7 +255,7 @@ describe('CategoryGridRenderer', () => {
               onClick={() => {
                 // 외부에서 카테고리 상태 변경을 시뮬레이션하기 위해
                 // 카테고리 버튼을 직접 클릭
-                screen.getByTestId('category-1').click();
+                fireEvent.click(screen.getByTestId('category-1'));
               }}
             >
               External Change

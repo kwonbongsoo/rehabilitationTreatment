@@ -137,7 +137,7 @@ describe('useProductForm', () => {
       const mockSubmitProduct = jest.fn().mockResolvedValue({});
 
       // 의존성 모킹 업데이트
-      require('../useProductFormData').useProductFormData.mockReturnValue({
+      jest.requireMock('../useProductFormData').useProductFormData.mockReturnValue({
         formData: { name: 'Test Product' },
         errors: {},
         handleInputChange: jest.fn(),
@@ -146,7 +146,7 @@ describe('useProductForm', () => {
         setFieldError: jest.fn(),
       });
 
-      require('../useProductImages').useProductImages.mockReturnValue({
+      jest.requireMock('../useProductImages').useProductImages.mockReturnValue({
         images: [new File([''], 'test.jpg')],
         imagePreviews: [],
         handleImageUpload: jest.fn(),
@@ -154,7 +154,7 @@ describe('useProductForm', () => {
         resetImages: mockResetImages,
       });
 
-      require('../useProductOptions').useProductOptions.mockReturnValue({
+      jest.requireMock('../useProductOptions').useProductOptions.mockReturnValue({
         options: [{ optionType: 'color', optionValue: 'red' }],
         handleOptionChange: jest.fn(),
         addOption: jest.fn(),
@@ -163,7 +163,7 @@ describe('useProductForm', () => {
         resetOptions: mockResetOptions,
       });
 
-      require('../useProductSpecifications').useProductSpecifications.mockReturnValue({
+      jest.requireMock('../useProductSpecifications').useProductSpecifications.mockReturnValue({
         specifications: { material: 'cotton' },
         handleSpecificationChange: jest.fn(),
         addSpecification: jest.fn(),
@@ -171,7 +171,7 @@ describe('useProductForm', () => {
         resetSpecifications: mockResetSpecifications,
       });
 
-      require('../useProductSubmission').useProductSubmission.mockReturnValue({
+      jest.requireMock('../useProductSubmission').useProductSubmission.mockReturnValue({
         isSubmitting: false,
         handleSubmit: mockSubmitProduct,
       });
@@ -209,7 +209,7 @@ describe('useProductForm', () => {
         );
 
       // 의존성 모킹 업데이트
-      require('../useProductFormData').useProductFormData.mockReturnValue({
+      jest.requireMock('../useProductFormData').useProductFormData.mockReturnValue({
         formData: {},
         errors: {},
         handleInputChange: jest.fn(),
@@ -218,7 +218,7 @@ describe('useProductForm', () => {
         setFieldError: mockSetFieldError,
       });
 
-      require('../useProductSubmission').useProductSubmission.mockReturnValue({
+      jest.requireMock('../useProductSubmission').useProductSubmission.mockReturnValue({
         isSubmitting: false,
         handleSubmit: mockSubmitProduct,
       });
@@ -242,13 +242,13 @@ describe('useProductForm', () => {
       const mockSubmitProduct = jest.fn().mockResolvedValue({});
 
       // 의존성 모킹 업데이트 - 카테고리 에러 포함
-      require('../useProductCategories').useProductCategories.mockReturnValue({
+      jest.requireMock('../useProductCategories').useProductCategories.mockReturnValue({
         categories: [],
         loadingCategories: false,
         categoriesError: '카테고리를 불러올 수 없습니다.',
       });
 
-      require('../useProductFormData').useProductFormData.mockReturnValue({
+      jest.requireMock('../useProductFormData').useProductFormData.mockReturnValue({
         formData: {},
         errors: {},
         handleInputChange: jest.fn(),
@@ -257,7 +257,7 @@ describe('useProductForm', () => {
         setFieldError: mockSetFieldError,
       });
 
-      require('../useProductSubmission').useProductSubmission.mockReturnValue({
+      jest.requireMock('../useProductSubmission').useProductSubmission.mockReturnValue({
         isSubmitting: false,
         handleSubmit: mockSubmitProduct,
       });
@@ -284,7 +284,7 @@ describe('useProductForm', () => {
       const mockRemoveSpecification = jest.fn();
       const mockHandleSpecificationChange = jest.fn();
 
-      require('../useProductSpecifications').useProductSpecifications.mockReturnValue({
+      jest.requireMock('../useProductSpecifications').useProductSpecifications.mockReturnValue({
         specifications: {},
         handleSpecificationChange: mockHandleSpecificationChange,
         addSpecification: jest.fn(),
@@ -306,7 +306,7 @@ describe('useProductForm', () => {
       const mockRemoveSpecification = jest.fn();
       const mockHandleSpecificationChange = jest.fn();
 
-      require('../useProductSpecifications').useProductSpecifications.mockReturnValue({
+      jest.requireMock('../useProductSpecifications').useProductSpecifications.mockReturnValue({
         specifications: {},
         handleSpecificationChange: mockHandleSpecificationChange,
         addSpecification: jest.fn(),
@@ -327,13 +327,13 @@ describe('useProductForm', () => {
 
   describe('에러 통합', () => {
     it('카테고리 에러가 에러 객체에 포함되어야 한다', () => {
-      require('../useProductCategories').useProductCategories.mockReturnValue({
+      jest.requireMock('../useProductCategories').useProductCategories.mockReturnValue({
         categories: [],
         loadingCategories: false,
         categoriesError: '카테고리 로딩 실패',
       });
 
-      require('../useProductFormData').useProductFormData.mockReturnValue({
+      jest.requireMock('../useProductFormData').useProductFormData.mockReturnValue({
         formData: {},
         errors: { name: '상품명 오류' },
         handleInputChange: jest.fn(),

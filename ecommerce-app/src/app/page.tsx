@@ -9,25 +9,14 @@ import { ReactElement } from 'react';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage(): Promise<ReactElement> {
+  let components: UIComponent[] | undefined;
+
   try {
     // 서버에서 헤더 생성
     const headers = await HeaderBuilderFactory.createForApiRequest().build();
 
     // 홈서비스 호출
-    const { components } = await homeService.getHomePageData({ headers });
-
-    return (
-      <div className={styles.homeContainer}>
-        <main className={styles.main}>
-          <h1 className={styles.srOnly}>SHOP - 온라인 쇼핑몰</h1>
-          <div className={styles.content}>
-            {components?.map((component: UIComponent, index: number) => (
-              <UIComponentRenderer key={component.id} component={component} index={index} />
-            ))}
-          </div>
-        </main>
-      </div>
-    );
+    ({ components } = await homeService.getHomePageData({ headers }));
   } catch (error) {
     console.error('Home page error:', error);
     return (
@@ -38,4 +27,17 @@ export default async function HomePage(): Promise<ReactElement> {
       </div>
     );
   }
+
+  return (
+    <div className={styles.homeContainer}>
+      <main className={styles.main}>
+        <h1 className={styles.srOnly}>SHOP - 온라인 쇼핑몰</h1>
+        <div className={styles.content}>
+          {components?.map((component: UIComponent, index: number) => (
+            <UIComponentRenderer key={component.id} component={component} index={index} />
+          ))}
+        </div>
+      </main>
+    </div>
+  );
 }

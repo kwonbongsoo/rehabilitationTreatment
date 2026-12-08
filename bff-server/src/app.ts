@@ -1,4 +1,4 @@
-import Fastify, { FastifyInstance } from 'fastify';
+import Fastify, { FastifyError, FastifyInstance } from 'fastify';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import compress from '@fastify/compress';
@@ -104,15 +104,14 @@ export async function buildApp(): Promise<FastifyInstance> {
   app.addHook('onRequest', requestLogger);
 
   // Global error handler
-  app.setErrorHandler(async (error, request, reply) => {
+  app.setErrorHandler(async (error: FastifyError, request, reply) => {
     const status = error.statusCode || 500;
     const message = error.message || 'Internal Server Error';
 
-    app.log.error(`Error ${status}: ${message}`, {
-      url: request.url,
-      method: request.method,
-      error: error.stack,
-    });
+    app.log.error(
+      { url: request.url, method: request.method, error: error.stack },
+      `Error ${status}: ${message}`,
+    );
 
     reply.status(status).send({
       error: {

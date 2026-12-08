@@ -10,9 +10,9 @@ jest.mock('@/domains/auth/hooks/useAuthForm', () => ({
 jest.mock('@/utils/errorHandling');
 jest.mock('@/utils/notifications');
 
-const { useRegisterForm } = require('@/domains/auth/hooks/useAuthForm');
-const mockErrorHandler = require('@/utils/errorHandling').ErrorHandler;
-const mockNotificationManager = require('@/utils/notifications').NotificationManager;
+const { useRegisterForm } = jest.requireMock('@/domains/auth/hooks/useAuthForm');
+const mockErrorHandler = jest.requireMock('@/utils/errorHandling').ErrorHandler;
+const mockNotificationManager = jest.requireMock('@/utils/notifications').NotificationManager;
 
 describe('RegisterForm', () => {
   const mockOnSubmit = jest.fn();

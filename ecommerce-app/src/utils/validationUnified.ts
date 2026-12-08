@@ -141,33 +141,31 @@ export default UnifiedValidationService;
 
 /**
  * 마이그레이션 가이드를 위한 타입 정의
+ *
+ * 기존 코드를 새로운 통합 시스템으로 마이그레이션하는 방법:
+ *
+ * 1. Auth 검증:
+ *    // 기존
+ *    import { authValidationService } from '@/domains/auth/services/ValidationService';
+ *
+ *    // 새로운 방식
+ *    import UnifiedValidation from '@/utils/validationUnified';
+ *    UnifiedValidation.auth.validateLogin(data);
+ *
+ * 2. Product 검증:
+ *    // 기존
+ *    import { validateField } from '@/domains/product/utils/productValidation';
+ *
+ *    // 새로운 방식
+ *    import UnifiedValidation from '@/utils/validationUnified';
+ *    await UnifiedValidation.product.validateField(name, value);
+ *
+ * 3. Cart 검증:
+ *    // 기존
+ *    import { CartValidationService } from '@/domains/cart/services/CartValidationService';
+ *
+ *    // 새로운 방식
+ *    import UnifiedValidation from '@/utils/validationUnified';
+ *    UnifiedValidation.cart.validateItem(item);
  */
-export interface MigrationGuide {
-  /**
-   * 기존 코드를 새로운 통합 시스템으로 마이그레이션하는 방법:
-   *
-   * 1. Auth 검증:
-   *    // 기존
-   *    import { authValidationService } from '@/domains/auth/services/ValidationService';
-   *
-   *    // 새로운 방식
-   *    import UnifiedValidation from '@/utils/validationUnified';
-   *    UnifiedValidation.auth.validateLogin(data);
-   *
-   * 2. Product 검증:
-   *    // 기존
-   *    import { validateField } from '@/domains/product/utils/productValidation';
-   *
-   *    // 새로운 방식
-   *    import UnifiedValidation from '@/utils/validationUnified';
-   *    await UnifiedValidation.product.validateField(name, value);
-   *
-   * 3. Cart 검증:
-   *    // 기존
-   *    import { CartValidationService } from '@/domains/cart/services/CartValidationService';
-   *
-   *    // 새로운 방식
-   *    import UnifiedValidation from '@/utils/validationUnified';
-   *    UnifiedValidation.cart.validateItem(item);
-   */
-}
+export type MigrationGuide = Record<string, never>;

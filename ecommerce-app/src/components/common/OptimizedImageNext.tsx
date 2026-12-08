@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 interface OptimizedImageNextProps {
   src: string;
@@ -29,11 +29,13 @@ export default function OptimizedImageNext({
   const [imgSrc, setImgSrc] = useState(src);
   const [hasError, setHasError] = useState(false);
 
-  // src가 변경될 때 imgSrc 업데이트 (hydration 안전성)
-  useEffect(() => {
+  // src가 변경되면 렌더 중에 상태를 초기화 (effect 에서 setState 하지 않는다)
+  const [prevSrc, setPrevSrc] = useState(src);
+  if (src !== prevSrc) {
+    setPrevSrc(src);
     setImgSrc(src);
     setHasError(false);
-  }, [src]);
+  }
 
   const handleError = () => {
     if (!hasError) {

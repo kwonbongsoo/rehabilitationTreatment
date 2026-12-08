@@ -31,6 +31,42 @@ interface AuthServiceResponse {
  */
 export class TokenService {
   /**
+   * 토큰 발급 + 쿠키 설정 통합 함수
+   *
+   * @description SSR 환경에서 게스트 토큰을 발급하고 쿠키로 설정합니다
+   * @param res - ServerResponse 객체
+   * @returns 토큰 발급 및 쿠키 설정 결과
+   */
+  async issueGuestTokenWithCookie(res: ServerResponse): Promise<TokenWithCookieResult> {
+    try {
+      // 1. 토큰 발급
+      const tokenResult = await this.fetchGuestToken();
+
+      // 2. 토큰 발급 실패 시 조기 반환
+      if (!this.isValidTokenResult(tokenResult)) {
+        return {
+          ...tokenResult,
+          cookieSet: false,
+        };
+      }
+
+      // 3. 쿠키 및 헤더 설정
+      this.setResponseHeaders(res, tokenResult);
+
+      // 4. 성공 결과 반환
+      return {
+        ...tokenResult,
+        cookieSet: true,
+      };
+    } catch (error) {
+      return {
+        ...this.createErrorResult(error, 'SSR: 토큰 발급 및 쿠키 설정 에러'),
+        cookieSet: false,
+      };
+    }
+  }
+
+  /**
    * 환경 변수 검증
    */
   private validateEnvironmentVariables(): { authServiceUrl: string; authPrefix: string } {
@@ -135,42 +171,6 @@ export class TokenService {
     const cookieHeaders = createTokenCookies(tokenResult);
 
     res.setHeader('Set-Cookie', cookieHeaders);
-  }
-
-  /**
-   * 토큰 발급 + 쿠키 설정 통합 함수
-   *
-   * @description SSR 환경에서 게스트 토큰을 발급하고 쿠키로 설정합니다
-   * @param res - ServerResponse 객체
-   * @returns 토큰 발급 및 쿠키 설정 결과
-   */
-  async issueGuestTokenWithCookie(res: ServerResponse): Promise<TokenWithCookieResult> {
-    try {
-      // 1. 토큰 발급
-      const tokenResult = await this.fetchGuestToken();
-
-      // 2. 토큰 발급 실패 시 조기 반환
-      if (!this.isValidTokenResult(tokenResult)) {
-        return {
-          ...tokenResult,
-          cookieSet: false,
-        };
-      }
-
-      // 3. 쿠키 및 헤더 설정
-      this.setResponseHeaders(res, tokenResult);
-
-      // 4. 성공 결과 반환
-      return {
-        ...tokenResult,
-        cookieSet: true,
-      };
-    } catch (error) {
-      return {
-        ...this.createErrorResult(error, 'SSR: 토큰 발급 및 쿠키 설정 에러'),
-        cookieSet: false,
-      };
-    }
   }
 }
 

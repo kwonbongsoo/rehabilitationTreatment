@@ -8,6 +8,77 @@ class CategoryService {
     // Product 도메인 클라이언트는 싱글톤으로 관리됨
   }
 
+  // See All 페이지용 - 컴포넌트 기반 구조로 반환
+  async getCategoryPageData(): Promise<{ success: boolean; data: CategoryPageData }> {
+    // Product domain에서 데이터 가져오기
+    const [domainCategories, domainProducts] = await Promise.all([
+      this.getCategoriesFromProductDomain(),
+      this.getProductsFromProductDomain(),
+    ]);
+
+    const categoriesWithProducts = this.groupProductsByCategory(domainCategories, domainProducts);
+    const filters = this.getDefaultFilters();
+    const sortOptions = this.getDefaultSortOptions();
+
+    // 컴포넌트 배열 구성
+    const components = [
+      {
+        id: 'category-grid',
+        type: 'categoryGrid' as const,
+        visible: true,
+        data: {
+          categories: categoriesWithProducts,
+        },
+      },
+      {
+        id: 'product-filters',
+        type: 'productFilters' as const,
+        visible: true,
+        data: {
+          filterOptions: filters,
+          sortOptions: sortOptions,
+        },
+      },
+      {
+        id: 'product-grid',
+        type: 'productGrid' as const,
+        visible: true,
+        data: {
+          allProducts: domainProducts.map((item) => ({
+            id: item.id,
+            name: item.name,
+            description: item.description,
+            price: item.price,
+            mainImage: item.mainImage,
+            rating: item.averageRating,
+            reviewCount: item.reviewCount,
+            isNew: item.isNew,
+            categoryId: item.categoryId,
+            tags: [
+              ...(item.isNew ? [{ name: 'NEW', color: TAGS_COLORS.NEW }] : []),
+              ...(item.isFeatured ? [{ name: '추천', color: TAGS_COLORS.RECOMMENDED }] : []),
+              ...(item.discountPercentage > 0
+                ? [{ name: '할인', color: TAGS_COLORS.DISCOUNT }]
+                : []),
+            ].filter(Boolean),
+            // 할인이 있을 때만 discount 속성 추가
+            ...(item.discountPercentage > 0 && {
+              discount: item.discountPercentage,
+              originalPrice: Math.round(item.price / (1 - item.discountPercentage / 100)),
+            }),
+          })),
+        },
+      },
+    ];
+
+    return {
+      success: true,
+      data: {
+        components,
+      },
+    };
+  }
+
   // Product Domain API 호출 메서드들
   private async getCategoriesFromProductDomain(): Promise<ProductDomainCategory[]> {
     return await productDomainClient.getCategories();
@@ -92,77 +163,6 @@ class CategoryService {
       },
       ...categoriesWithProducts,
     ];
-  }
-
-  // See All 페이지용 - 컴포넌트 기반 구조로 반환
-  async getCategoryPageData(): Promise<{ success: boolean; data: CategoryPageData }> {
-    // Product domain에서 데이터 가져오기
-    const [domainCategories, domainProducts] = await Promise.all([
-      this.getCategoriesFromProductDomain(),
-      this.getProductsFromProductDomain(),
-    ]);
-
-    const categoriesWithProducts = this.groupProductsByCategory(domainCategories, domainProducts);
-    const filters = this.getDefaultFilters();
-    const sortOptions = this.getDefaultSortOptions();
-
-    // 컴포넌트 배열 구성
-    const components = [
-      {
-        id: 'category-grid',
-        type: 'categoryGrid' as const,
-        visible: true,
-        data: {
-          categories: categoriesWithProducts,
-        },
-      },
-      {
-        id: 'product-filters',
-        type: 'productFilters' as const,
-        visible: true,
-        data: {
-          filterOptions: filters,
-          sortOptions: sortOptions,
-        },
-      },
-      {
-        id: 'product-grid',
-        type: 'productGrid' as const,
-        visible: true,
-        data: {
-          allProducts: domainProducts.map((item) => ({
-            id: item.id,
-            name: item.name,
-            description: item.description,
-            price: item.price,
-            mainImage: item.mainImage,
-            rating: item.averageRating,
-            reviewCount: item.reviewCount,
-            isNew: item.isNew,
-            categoryId: item.categoryId,
-            tags: [
-              ...(item.isNew ? [{ name: 'NEW', color: TAGS_COLORS.NEW }] : []),
-              ...(item.isFeatured ? [{ name: '추천', color: TAGS_COLORS.RECOMMENDED }] : []),
-              ...(item.discountPercentage > 0
-                ? [{ name: '할인', color: TAGS_COLORS.DISCOUNT }]
-                : []),
-            ].filter(Boolean),
-            // 할인이 있을 때만 discount 속성 추가
-            ...(item.discountPercentage > 0 && {
-              discount: item.discountPercentage,
-              originalPrice: Math.round(item.price / (1 - item.discountPercentage / 100)),
-            }),
-          })),
-        },
-      },
-    ];
-
-    return {
-      success: true,
-      data: {
-        components,
-      },
-    };
   }
 }
 

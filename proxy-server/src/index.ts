@@ -79,7 +79,10 @@ async function initializeServices() {
         }).catch(() => null);
         console.log('🔥 Server warmup completed');
       } catch (error) {
-        console.log('⚠️ Server warmup failed (expected):', error.message);
+        console.log(
+          '⚠️ Server warmup failed (expected):',
+          error instanceof Error ? error.message : error,
+        );
       }
     }, 1000); // 1초 후 웜업
   } catch (error) {

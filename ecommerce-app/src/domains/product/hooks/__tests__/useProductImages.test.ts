@@ -1,3 +1,4 @@
+/* eslint-disable no-await-in-loop -- act() 가 겹치지 않도록 업로드를 순차로 실행한다 */
 /**
  * useProductImages 훅 테스트
  *
@@ -183,7 +184,7 @@ describe('useProductImages', () => {
 
     it('5개 초과 업로드시 경고 메시지가 표시되고 업로드가 차단되어야 한다', async () => {
       const { result } = renderHook(() => useProductImages());
-      const { toast } = require('react-toastify');
+      const { toast } = jest.requireMock('react-toastify');
 
       // 먼저 4개 이미지 업로드
       const initialFiles = [

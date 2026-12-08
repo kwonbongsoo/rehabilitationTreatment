@@ -13,7 +13,7 @@ jest.mock('react-toastify', () => ({
   },
 }));
 
-const mockToast = require('react-toastify').toast;
+const mockToast = jest.requireMock('react-toastify').toast;
 
 describe('알림 관리자', () => {
   beforeEach(() => {

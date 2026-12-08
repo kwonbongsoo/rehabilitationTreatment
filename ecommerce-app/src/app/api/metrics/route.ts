@@ -1,3 +1,5 @@
+import { join } from 'path';
+import { pathToFileURL } from 'url';
 import { NextResponse } from 'next/server';
 
 // CPU 사용률 계산을 위한 저장소
@@ -16,12 +18,10 @@ async function initializeMetricsClient() {
   try {
     // Docker 환경에서 복사된 메트릭 모듈 우선 사용
     try {
-      const path = require('path');
-      const url = require('url');
-      const metricsPath = path.join(process.cwd(), 'monitoring', 'nextjs-metrics.mjs');
-      const metricsUrl = url.pathToFileURL(metricsPath).href;
+      const metricsPath = join(process.cwd(), 'monitoring', 'nextjs-metrics.mjs');
+      const metricsUrl = pathToFileURL(metricsPath).href;
       console.log('Attempting to load Docker metrics module from:', metricsUrl);
-      // @ts-ignore - Docker runtime에만 존재하는 파일
+      // Docker runtime에만 존재하는 파일
       const metricsModule = await import(metricsUrl);
       console.log('✅ Using Docker metrics module (already initialized)');
       globalMetricsClient = metricsModule.client;

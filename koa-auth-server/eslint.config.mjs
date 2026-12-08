@@ -33,7 +33,9 @@ export default tseslint.config(
       curly: ['error', 'all'],
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       'no-duplicate-imports': ['error', { allowSeparateTypeImports: true }],
-      'require-await': 'error',
+      // Fastify 플러그인·훅, Next 라우트 핸들러, Nest 컨트롤러처럼 프레임워크가 async 함수를
+      // 요구하는 자리가 많아, await 가 없다는 이유만으로 막지 않는다.
+      'require-await': 'off',
       'no-await-in-loop': 'error',
       '@typescript-eslint/no-unused-vars': [
         'warn',

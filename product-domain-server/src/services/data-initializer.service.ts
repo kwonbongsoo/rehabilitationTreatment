@@ -1,3 +1,4 @@
+/* eslint-disable no-await-in-loop -- 시드 데이터는 순서대로 넣고, 테이블 대기는 재시도 루프라 순차 실행이 맞다 */
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';

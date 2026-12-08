@@ -21,7 +21,7 @@ const mockConsoleError = jest.fn();
 global.console.error = mockConsoleError;
 
 describe('HomeService', () => {
-  const mockKongApiClient = require('@/infrastructure/clients/kongApiClient').default;
+  const mockKongApiClient = jest.requireMock('@/infrastructure/clients/kongApiClient').default;
 
   const mockComponentsData = [
     {

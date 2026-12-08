@@ -52,7 +52,7 @@ describe('Auth Store Index', () => {
   });
 
   it('모든 필요한 exports가 존재한다', () => {
-    const indexExports = require('../index');
+    const indexExports = jest.requireActual('../index');
 
     expect(indexExports).toHaveProperty('useAuthStore');
     expect(indexExports).toHaveProperty('useAuth');

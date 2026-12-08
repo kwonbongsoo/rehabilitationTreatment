@@ -18,7 +18,6 @@ class RedisClient {
         database: config.redis.db,
         socket: {
           connectTimeout: 10000,
-          lazyConnect: true,
           reconnectStrategy: (retries) => {
             if (retries > this.maxReconnectAttempts) {
               console.error(`Redis reconnection failed after ${retries} attempts`);
@@ -136,6 +135,63 @@ class RedisClient {
     }
   }
 
+  async del(key: string): Promise<boolean> {
+    if (!this.isReady()) {
+      console.warn('Redis not ready for DEL operation');
+      return false;
+    }
+
+    try {
+      const result = await this.client!.del(key);
+      return result > 0;
+    } catch (error) {
+      console.error('Redis DEL error:', error);
+      // 연결 문제인 경우 재연결 시도
+      if (this.isConnectionError(error)) {
+        this.handleConnectionError();
+      }
+      return false;
+    }
+  }
+
+  async ping(): Promise<boolean> {
+    if (!this.isReady()) {
+      return false;
+    }
+
+    try {
+      const result = await this.client!.ping();
+      return result === 'PONG';
+    } catch (error) {
+      console.error('Redis PING error:', error);
+      return false;
+    }
+  }
+
+  async disconnect(): Promise<void> {
+    if (this.client) {
+      try {
+        await this.client.quit();
+      } catch (error) {
+        console.error('Error during Redis disconnect:', error);
+      }
+      this.client = null;
+      this.isConnected = false;
+    }
+  }
+
+  isReady(): boolean {
+    return this.isConnected && this.client?.isReady === true;
+  }
+
+  getStatus(): { connected: boolean; ready: boolean; attempts: number } {
+    return {
+      connected: this.isConnected,
+      ready: this.client?.isReady === true,
+      attempts: this.reconnectAttempts,
+    };
+  }
+
   private async acquireLock(lockKey: string, lockValue: string, ttl: number): Promise<boolean> {
     if (!this.isReady()) {
       return false;
@@ -182,39 +238,6 @@ class RedisClient {
     }
   }
 
-  async del(key: string): Promise<boolean> {
-    if (!this.isReady()) {
-      console.warn('Redis not ready for DEL operation');
-      return false;
-    }
-
-    try {
-      const result = await this.client!.del(key);
-      return result > 0;
-    } catch (error) {
-      console.error('Redis DEL error:', error);
-      // 연결 문제인 경우 재연결 시도
-      if (this.isConnectionError(error)) {
-        this.handleConnectionError();
-      }
-      return false;
-    }
-  }
-
-  async ping(): Promise<boolean> {
-    if (!this.isReady()) {
-      return false;
-    }
-
-    try {
-      const result = await this.client!.ping();
-      return result === 'PONG';
-    } catch (error) {
-      console.error('Redis PING error:', error);
-      return false;
-    }
-  }
-
   private isConnectionError(error: any): boolean {
     return (
       error?.code === 'ECONNRESET' ||
@@ -226,30 +249,6 @@ class RedisClient {
   private handleConnectionError(): void {
     this.isConnected = false;
     console.log('Connection error detected, attempting reconnect...');
-  }
-
-  async disconnect(): Promise<void> {
-    if (this.client) {
-      try {
-        await this.client.quit();
-      } catch (error) {
-        console.error('Error during Redis disconnect:', error);
-      }
-      this.client = null;
-      this.isConnected = false;
-    }
-  }
-
-  isReady(): boolean {
-    return this.isConnected && this.client?.isReady === true;
-  }
-
-  getStatus(): { connected: boolean; ready: boolean; attempts: number } {
-    return {
-      connected: this.isConnected,
-      ready: this.client?.isReady === true,
-      attempts: this.reconnectAttempts,
-    };
   }
 }
 

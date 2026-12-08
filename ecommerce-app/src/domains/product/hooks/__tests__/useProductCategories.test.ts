@@ -21,8 +21,9 @@ const mockConsoleError = jest.fn();
 global.console.error = mockConsoleError;
 
 describe('useProductCategories', () => {
-  const mockFetchCategories =
-    require('@/domains/category/services/categoriesService').fetchCategories;
+  const mockFetchCategories = jest.requireMock(
+    '@/domains/category/services/categoriesService',
+  ).fetchCategories;
 
   const mockCategories: CategoryOption[] = [
     {

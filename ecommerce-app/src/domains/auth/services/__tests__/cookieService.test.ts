@@ -409,7 +409,7 @@ describe('CookieService', () => {
 
 describe('하위 호환성 함수', () => {
   it('createTokenCookies 함수가 올바르게 동작한다', () => {
-    const { createTokenCookies } = require('../cookieService');
+    const { createTokenCookies } = jest.requireActual('../cookieService');
     const tokenResult: TokenResult = {
       success: true,
       data: {
@@ -427,7 +427,7 @@ describe('하위 호환성 함수', () => {
   });
 
   it('setAuthCookies 함수가 올바르게 동작한다', () => {
-    const { setAuthCookies } = require('../cookieService');
+    const { setAuthCookies } = jest.requireActual('../cookieService');
     const mockRes = createMockNextApiResponse();
     const tokenData = {
       access_token: 'test-token',

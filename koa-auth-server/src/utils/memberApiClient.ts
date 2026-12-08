@@ -42,9 +42,9 @@ import { Config } from '../config/config';
  * @ecommerce/common HttpClient 활용 및 에러 핸들러 통합
  */
 export class MemberApiClient {
+  private static instance: MemberApiClient;
   private httpClient: HttpClient;
   private readonly SERVICE_NAME = 'member-service';
-  private static instance: MemberApiClient;
 
   constructor(config?: Config) {
     const configInstance = config || new Config();

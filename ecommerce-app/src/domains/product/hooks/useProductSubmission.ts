@@ -11,10 +11,34 @@ interface UseProductSubmissionReturn {
   idempotencyKey: string;
 }
 
+// 서버 에러 처리
+function handleSubmissionError(result: ProductActionResult): void {
+  if (result.errors) {
+    // 첫 번째 에러 필드로 스크롤
+    const firstErrorField = Object.keys(result.errors)[0];
+    if (firstErrorField) {
+      const element = document.querySelector(`[name="${firstErrorField}"]`) as HTMLElement;
+      element?.focus();
+    }
+    // 에러를 상위 컴포넌트에서 처리하도록 던짐
+    throw new Error(JSON.stringify(result.errors));
+  } else {
+    alert(result.message || '상품 등록에 실패했습니다.');
+  }
+}
+
+// 예상치 못한 에러 처리
+function handleUnexpectedError(error: unknown): void {
+  const errorMessage = error instanceof Error ? error.message : '상품 등록 중 오류가 발생했습니다.';
+  alert(`${errorMessage} 다시 시도해주세요.`);
+}
+
 export function useProductSubmission(): UseProductSubmissionReturn {
   const { user } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const idempotencyKeyRef = useRef<string>(uuidv4());
+  // 화면에 노출하는 값은 state 로, 제출 콜백이 읽는 최신 값은 ref 로 관리
+  const [idempotencyKey, setIdempotencyKey] = useState<string>(() => uuidv4());
+  const idempotencyKeyRef = useRef<string>(idempotencyKey);
 
   const handleSubmit = useCallback(
     async (data: ProductSubmissionData): Promise<void> => {
@@ -50,7 +74,9 @@ export function useProductSubmission(): UseProductSubmissionReturn {
         }
 
         // 성공 시 새로운 idempotency key 생성
-        idempotencyKeyRef.current = uuidv4();
+        const nextKey = uuidv4();
+        idempotencyKeyRef.current = nextKey;
+        setIdempotencyKey(nextKey);
       } catch (error) {
         console.error('상품 등록 실패:', error);
         handleUnexpectedError(error);
@@ -61,33 +87,10 @@ export function useProductSubmission(): UseProductSubmissionReturn {
     [user],
   );
 
-  // 서버 에러 처리
-  const handleSubmissionError = (result: ProductActionResult): void => {
-    if (result.errors) {
-      // 첫 번째 에러 필드로 스크롤
-      const firstErrorField = Object.keys(result.errors)[0];
-      if (firstErrorField) {
-        const element = document.querySelector(`[name="${firstErrorField}"]`) as HTMLElement;
-        element?.focus();
-      }
-      // 에러를 상위 컴포넌트에서 처리하도록 던짐
-      throw new Error(JSON.stringify(result.errors));
-    } else {
-      alert(result.message || '상품 등록에 실패했습니다.');
-    }
-  };
-
-  // 예상치 못한 에러 처리
-  const handleUnexpectedError = (error: unknown): void => {
-    const errorMessage =
-      error instanceof Error ? error.message : '상품 등록 중 오류가 발생했습니다.';
-    alert(`${errorMessage} 다시 시도해주세요.`);
-  };
-
   return {
     isSubmitting,
     handleSubmit,
-    idempotencyKey: idempotencyKeyRef.current,
+    idempotencyKey,
   };
 }
 

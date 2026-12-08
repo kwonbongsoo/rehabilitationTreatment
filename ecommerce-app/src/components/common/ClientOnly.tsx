@@ -1,6 +1,8 @@
 'use client';
 
-import React, { ReactElement, useEffect, useState } from 'react';
+import React, { ReactElement, useSyncExternalStore } from 'react';
+
+const subscribe = (): (() => void) => () => {};
 
 interface ClientOnlyProps {
   children: React.ReactNode;
@@ -8,11 +10,12 @@ interface ClientOnlyProps {
 }
 
 export function ClientOnly({ children, fallback = null }: ClientOnlyProps): ReactElement {
-  const [hasMounted, setHasMounted] = useState(false);
-
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
+  // 서버 렌더와 hydration 중에는 false, 클라이언트에서는 true
+  const hasMounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 
   if (!hasMounted) {
     return <>{fallback}</>;

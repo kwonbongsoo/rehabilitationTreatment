@@ -8,10 +8,10 @@ jest.mock('@/utils/errorHandling');
 jest.mock('@/utils/notifications');
 jest.mock('@/utils/validation');
 
-const mockUseFormState = require('@/hooks/useFormState').useFormState as jest.Mock;
-const mockErrorHandler = require('@/utils/errorHandling').ErrorHandler;
-const mockNotificationManager = require('@/utils/notifications').NotificationManager;
-const mockEmailValidator = require('@/utils/validation').EmailValidator;
+const mockUseFormState = jest.requireMock('@/hooks/useFormState').useFormState as jest.Mock;
+const mockErrorHandler = jest.requireMock('@/utils/errorHandling').ErrorHandler;
+const mockNotificationManager = jest.requireMock('@/utils/notifications').NotificationManager;
+const mockEmailValidator = jest.requireMock('@/utils/validation').EmailValidator;
 
 describe('ForgotPasswordForm', () => {
   const mockOnSubmit = jest.fn();

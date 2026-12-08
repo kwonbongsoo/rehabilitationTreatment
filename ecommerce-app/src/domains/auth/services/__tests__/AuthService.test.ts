@@ -146,7 +146,7 @@ describe('AuthService', () => {
 describe('AuthService 싱글톤', () => {
   it('authService 인스턴스가 올바르게 생성된다', () => {
     // authService는 AuthService.ts에서 export된 싱글톤 인스턴스
-    const { authService } = require('../AuthService');
+    const { authService } = jest.requireActual('../AuthService');
 
     expect(authService).toBeInstanceOf(AuthService);
     expect(authService.tokens).toBeInstanceOf(TokenService);

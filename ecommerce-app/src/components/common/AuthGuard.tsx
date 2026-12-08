@@ -2,7 +2,7 @@
 
 import { useAuth } from '@/domains/auth/stores';
 import { useRouter, usePathname } from 'next/navigation';
-import React, { ReactElement, useEffect, useState } from 'react';
+import React, { ReactElement, useEffect, useSyncExternalStore } from 'react';
 
 // 인증이 필요한 경로들
 const PROTECTED_ROUTES = [
@@ -17,6 +17,8 @@ const PROTECTED_ROUTES = [
 // 인증된 유저가 접근하면 안 되는 페이지들 (로그인/회원가입/비밀번호 찾기)
 const AUTH_RESTRICTED_ROUTES = ['/auth/login', '/auth/register', '/auth/forgot-password'];
 
+const subscribeNoop = (): (() => void) => () => {};
+
 interface AuthGuardProps {
   children: React.ReactNode;
 }
@@ -25,11 +27,12 @@ export function AuthGuard({ children }: AuthGuardProps): ReactElement {
   const router = useRouter();
   const pathname = usePathname();
   const { isGuest, isSessionInitialized } = useAuth();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
+  // 서버 렌더와 hydration 중에는 false, 클라이언트에서는 true
+  const isClient = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   // 현재 경로가 보호된 경로인지 확인
   const isProtectedRoute = PROTECTED_ROUTES.some(

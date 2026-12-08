@@ -7,6 +7,7 @@
     "dev": "bun run --watch src/index.ts",
     "start": "bun run src/index.ts",
     "test": "bun test",
+    "typecheck": "tsc --noEmit",
     "docker:dev": "docker-compose up proxy-server --build",
     "docker:logs": "docker logs proxy-server -f",
     "lint": "eslint \"src/**/*.ts\""

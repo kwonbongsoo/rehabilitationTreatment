@@ -128,6 +128,7 @@ export class RedisClient {
       let cursor = '0';
 
       do {
+        // eslint-disable-next-line no-await-in-loop -- SCAN 은 이전 호출의 커서로 다음 호출을 이어 간다
         const result = await this.client.scan(cursor, 'MATCH', pattern, 'COUNT', count);
         cursor = result[0];
         keys.push(...result[1]);

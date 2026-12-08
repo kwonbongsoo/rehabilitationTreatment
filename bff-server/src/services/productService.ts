@@ -80,30 +80,6 @@ export class ProductService {
     }
   }
 
-  private async uploadProductImages(
-    productId: number,
-    images: File[],
-  ): Promise<ImageUploadResult[]> {
-    try {
-      const uploadResult = await productDomainClient.uploadProductImages(productId, images);
-
-      return uploadResult.images.map((img: any, index: number) => ({
-        imageId: img.id,
-        imageUrl: img.imageUrl || img.url,
-        isMainImage: index === 0,
-      }));
-    } catch (error: unknown) {
-      if (error instanceof BaseError) {
-        throw error;
-      }
-
-      const errorMessage = error instanceof Error ? error.message : '알 수 없는 오류';
-      throw new BaseError(ErrorCode.EXTERNAL_SERVICE_ERROR, `이미지 업로드 실패: ${errorMessage}`, {
-        context: { productId, imageCount: images.length },
-      });
-    }
-  }
-
   /**
    * 상품 이미지만 별도 업로드 (기존 상품에 이미지 추가)
    */
@@ -169,6 +145,30 @@ export class ProductService {
       '상품 옵션 삭제 기능이 아직 구현되지 않았습니다.',
       { context: { productId, optionId } },
     );
+  }
+
+  private async uploadProductImages(
+    productId: number,
+    images: File[],
+  ): Promise<ImageUploadResult[]> {
+    try {
+      const uploadResult = await productDomainClient.uploadProductImages(productId, images);
+
+      return uploadResult.images.map((img: any, index: number) => ({
+        imageId: img.id,
+        imageUrl: img.imageUrl || img.url,
+        isMainImage: index === 0,
+      }));
+    } catch (error: unknown) {
+      if (error instanceof BaseError) {
+        throw error;
+      }
+
+      const errorMessage = error instanceof Error ? error.message : '알 수 없는 오류';
+      throw new BaseError(ErrorCode.EXTERNAL_SERVICE_ERROR, `이미지 업로드 실패: ${errorMessage}`, {
+        context: { productId, imageCount: images.length },
+      });
+    }
   }
 
   /**
