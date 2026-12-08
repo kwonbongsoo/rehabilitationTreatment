@@ -245,7 +245,9 @@ export class HtmlCacheService {
     if (this.cacheKeyMap.size > 1000) {
       // LRU 방식으로 오래된 키 제거
       const firstKey = this.cacheKeyMap.keys().next().value;
-      this.cacheKeyMap.delete(firstKey);
+      if (firstKey !== undefined) {
+        this.cacheKeyMap.delete(firstKey);
+      }
     }
 
     this.cacheKeyMap.set(cacheMapKey, cacheKey);
@@ -363,7 +365,9 @@ export class HtmlCacheService {
 
       // 폴백: 메트릭 모듈 동적 import 시도
       try {
-        const metricsModule = await import('/app/monitoring/bun-proxy-metrics.js');
+        // Docker 런타임에만 있는 파일이라 타입 해석 대상에서 빼기 위해 변수로 경로를 넘긴다
+        const metricsPath = '/app/monitoring/bun-proxy-metrics.js';
+        const metricsModule = await import(metricsPath);
         const ProxyMetrics = metricsModule.ProxyMetrics;
 
         if (!ProxyMetrics) {

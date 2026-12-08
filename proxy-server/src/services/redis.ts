@@ -18,7 +18,6 @@ class RedisClient {
         database: config.redis.db,
         socket: {
           connectTimeout: 10000,
-          lazyConnect: true,
           reconnectStrategy: (retries) => {
             if (retries > this.maxReconnectAttempts) {
               console.error(`Redis reconnection failed after ${retries} attempts`);

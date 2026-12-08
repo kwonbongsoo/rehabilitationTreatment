@@ -112,7 +112,7 @@ export class CacheMiddleware {
         await htmlCacheService.set(
           url,
           JSON.stringify(cacheData),
-          { ttl: options.ttl },
+          options.ttl !== undefined ? { ttl: options.ttl } : {},
           contentType,
         );
       } catch (cacheSetError) {

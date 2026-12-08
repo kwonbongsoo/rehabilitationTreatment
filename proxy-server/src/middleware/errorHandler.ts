@@ -38,10 +38,12 @@ export class RateLimitError extends ProxyError {
 }
 
 export function createErrorContext(request: Request): ErrorContext {
+  const userAgent = request.headers.get('user-agent');
+
   return {
     url: request.url,
     method: request.method,
-    userAgent: request.headers.get('user-agent') || undefined,
+    ...(userAgent && { userAgent }),
     ip: request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown',
     timestamp: new Date().toISOString(),
   };

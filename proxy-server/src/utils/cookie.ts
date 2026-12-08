@@ -34,7 +34,7 @@ export class CookieUtils {
     const cookies = cookieHeader.split(';');
     for (const cookie of cookies) {
       const [name, value] = cookie.trim().split('=');
-      if (name === 'access_token') {
+      if (name === 'access_token' && value !== undefined) {
         return decodeURIComponent(value);
       }
     }
