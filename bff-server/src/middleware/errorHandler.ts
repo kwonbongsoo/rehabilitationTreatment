@@ -12,11 +12,10 @@ export async function errorHandler(
   const status = error.statusCode || error.status || 500;
   const message = error.message || 'Internal Server Error';
 
-  request.log.error(`Error ${status}: ${message}`, {
-    url: request.url,
-    method: request.method,
-    error: error.stack,
-  });
+  request.log.error(
+    { url: request.url, method: request.method, error: error.stack },
+    `Error ${status}: ${message}`,
+  );
 
   reply.status(status).send({
     error: {
