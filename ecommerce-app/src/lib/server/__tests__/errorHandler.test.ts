@@ -207,13 +207,13 @@ describe('handleActionError', () => {
     });
   });
 
-  it('should not log errors to console', () => {
+  it('should log errors to console', () => {
     const error = new Error('Test error');
-    const consoleSpy = jest.spyOn(console, 'error');
+    const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => undefined);
 
     handleActionError(error);
 
-    expect(consoleSpy).not.toHaveBeenCalled();
+    expect(consoleSpy).toHaveBeenCalledWith('Server action error:', error);
     consoleSpy.mockRestore();
   });
 });

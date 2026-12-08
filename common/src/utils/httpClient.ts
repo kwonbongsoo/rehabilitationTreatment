@@ -61,7 +61,7 @@ class HttpClient {
       }
 
       if (process.env.NODE_ENV === 'development') {
-        console.log(`🔍 HTTP Request: ${method} ${url}`);
+        console.info(`🔍 HTTP Request: ${method} ${url}`);
       }
 
       const response = await fetch(url, requestOptions);
@@ -93,7 +93,7 @@ class HttpClient {
       const responseText = await response.text();
 
       if (process.env.NODE_ENV === 'development') {
-        console.log(`✅ HTTP Response: ${response.status}`);
+        console.info(`✅ HTTP Response: ${response.status}`);
       }
 
       if (!responseText) {
@@ -203,13 +203,18 @@ class HttpClient {
       const { default: FormDataLib } = await import('form-data');
       const form = new FormDataLib();
 
-      let fieldCount = 0;
-      for (const [key, value] of formData.entries()) {
-        fieldCount++;
+      // 파일은 한꺼번에 읽어 두고, 필드는 원래 순서대로 추가한다
+      const entries = Array.from(formData.entries());
+      const buffers = await Promise.all(
+        entries.map(([, value]) =>
+          value instanceof File ? value.arrayBuffer().then((data) => Buffer.from(data)) : null,
+        ),
+      );
 
-        if (value instanceof File) {
+      entries.forEach(([key, value], index) => {
+        const buffer = buffers[index];
+        if (value instanceof File && buffer) {
           // File 객체는 Buffer와 옵션으로 변환
-          const buffer = Buffer.from(await value.arrayBuffer());
           form.append(key, buffer, {
             filename: value.name,
             contentType: value.type,
@@ -217,7 +222,7 @@ class HttpClient {
         } else {
           form.append(key, value?.toString() || '');
         }
-      }
+      });
 
       // form-data의 헤더와 사용자 헤더 병합 (Content-Type 충돌 방지)
       const customHeaders = { ...headers };

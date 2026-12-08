@@ -197,4 +197,47 @@ describe('HttpClient', () => {
       expect(error.message).toBe('Network error: socket hang up');
     });
   });
+
+  describe('requestMultiPartServer', () => {
+    it('필드를 원래 순서대로, 파일은 이름과 형식을 붙여 multipart 본문으로 보낸다', async () => {
+      mockFetch.mockResolvedValue(response(200, '{"ok":true}'));
+      const formData = new FormData();
+      formData.append('name', '상품');
+      formData.append('image', new File(['file-content'], 'photo.png', { type: 'image/png' }));
+      formData.append('price', '8000');
+
+      const result = await new HttpClient('http://api.test').requestMultiPartServer(
+        '/products',
+        formData,
+      );
+
+      const [url, init] = lastCall();
+      const headers = init.headers as Record<string, string>;
+      const body = (init.body as unknown as Buffer).toString('utf8');
+
+      expect(result).toEqual({ ok: true });
+      expect(url).toBe('http://api.test/products');
+      expect(init.method).toBe('POST');
+      expect(headers['content-type']).toMatch(/^multipart\/form-data; boundary=/);
+      expect(headers).not.toHaveProperty('Content-Type');
+      expect(body).toContain('filename="photo.png"');
+      expect(body).toContain('Content-Type: image/png');
+      expect(body).toContain('file-content');
+      expect(body.indexOf('name="name"')).toBeLessThan(body.indexOf('name="image"'));
+      expect(body.indexOf('name="image"')).toBeLessThan(body.indexOf('name="price"'));
+    });
+
+    it('실패 응답은 상태 코드를 담은 오류로 바꾼다', async () => {
+      mockFetch.mockResolvedValue(response(413, '{"message":"파일이 너무 큽니다"}'));
+      const formData = new FormData();
+      formData.append('name', '상품');
+
+      const error = await catchError(
+        new HttpClient('http://api.test').requestMultiPartServer('/products', formData),
+      );
+
+      expect(error.statusCode).toBe(413);
+      expect(error.message).toBe('HTTP 413: 파일이 너무 큽니다');
+    });
+  });
 });
