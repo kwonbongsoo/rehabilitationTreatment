@@ -2,11 +2,20 @@ import { EnvValidationError, EnvValidator } from '../utils/envValidator';
 
 const env = process.env as Record<string, string | undefined>;
 
+const catchValidationError = (run: () => void): EnvValidationError => {
+  try {
+    run();
+  } catch (error) {
+    return error as EnvValidationError;
+  }
+  throw new Error('오류가 발생하지 않았습니다');
+};
+
 describe('EnvValidator', () => {
   const originalEnv = { ...process.env };
 
   beforeEach(() => {
-    jest.spyOn(console, 'log').mockImplementation(() => undefined);
+    jest.spyOn(console, 'info').mockImplementation(() => undefined);
     jest.spyOn(console, 'error').mockImplementation(() => undefined);
   });
 
@@ -33,14 +42,13 @@ describe('EnvValidator', () => {
       delete env.TEST_B;
       delete env.TEST_C;
 
-      expect.assertions(3);
-      try {
-        EnvValidator.validate({ required: ['TEST_A', 'TEST_B', 'TEST_C'] });
-      } catch (error) {
-        expect(error).toBeInstanceOf(EnvValidationError);
-        expect((error as EnvValidationError).missingVars).toEqual(['TEST_B', 'TEST_C']);
-        expect((error as EnvValidationError).message).toContain('TEST_B, TEST_C');
-      }
+      const error = catchValidationError(() =>
+        EnvValidator.validate({ required: ['TEST_A', 'TEST_B', 'TEST_C'] }),
+      );
+
+      expect(error).toBeInstanceOf(EnvValidationError);
+      expect(error.missingVars).toEqual(['TEST_B', 'TEST_C']);
+      expect(error.message).toContain('TEST_B, TEST_C');
     });
 
     it('공백만 있는 값은 누락으로 본다', () => {
@@ -54,12 +62,11 @@ describe('EnvValidator', () => {
       delete env.PROD_ONLY;
       delete env.DEV_ONLY;
 
-      expect.assertions(1);
-      try {
-        EnvValidator.validate({ production: ['PROD_ONLY'], development: ['DEV_ONLY'] });
-      } catch (error) {
-        expect((error as EnvValidationError).missingVars).toEqual(['PROD_ONLY']);
-      }
+      const error = catchValidationError(() =>
+        EnvValidator.validate({ production: ['PROD_ONLY'], development: ['DEV_ONLY'] }),
+      );
+
+      expect(error.missingVars).toEqual(['PROD_ONLY']);
     });
 
     it('NODE_ENV 가 없으면 development 로 본다', () => {

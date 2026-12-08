@@ -5,7 +5,7 @@ export class BaseError extends Error {
     public readonly code: ErrorCode,
     message: string,
     public readonly details?: ErrorDetails,
-    public readonly statusCode: number = 500
+    public readonly statusCode: number = 500,
   ) {
     super(message);
     this.name = this.constructor.name;
