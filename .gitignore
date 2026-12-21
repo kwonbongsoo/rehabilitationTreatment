@@ -59,3 +59,4 @@ src/generated/
 
 # Serena MCP 로컬 데이터
 .serena/
+.index/
